@@ -278,6 +278,44 @@
             border-color: var(--sh-primary) !important;
             box-shadow: 0 0 0 0.25rem rgba(120, 162, 47, 0.25) !important;
         }
+
+        /* Search Modal & Live Results Enhancement */
+        .modal-search-item {
+            transition: all .16s ease;
+            cursor: pointer;
+            border: 1px solid var(--bs-border-color);
+            text-decoration: none;
+            color: inherit;
+        }
+        .modal-search-item:hover {
+            background-color: rgba(120, 162, 47, 0.1) !important;
+            border-color: var(--sh-primary) !important;
+            transform: translateX(3px);
+        }
+        .modal-search-thumb {
+            width: 52px;
+            height: 52px;
+            object-fit: cover;
+            border-radius: 8px;
+            border: 1px solid rgba(0,0,0,0.1);
+            flex-shrink: 0;
+            background-color: var(--sh-box-bg, #f8fafc);
+        }
+        mark.search-highlight {
+            background: rgba(120, 162, 47, 0.28);
+            color: inherit;
+            font-weight: 700;
+            padding: 0 3px;
+            border-radius: 3px;
+        }
+        .product-highlight-pulse {
+            animation: highlightPulse 2.4s ease-out;
+        }
+        @keyframes highlightPulse {
+            0% { box-shadow: 0 0 0 0 rgba(120, 162, 47, 0.85), 0 0 24px rgba(120, 162, 47, 0.6); transform: scale(1.025); }
+            50% { box-shadow: 0 0 0 10px rgba(120, 162, 47, 0.35), 0 0 30px rgba(120, 162, 47, 0.3); transform: scale(1.025); }
+            100% { box-shadow: none; transform: scale(1); }
+        }
         .sh-input::placeholder {
             color: var(--bs-secondary-color) !important;
             opacity: 0.75;
@@ -3077,7 +3115,7 @@
                         </div>
                     </div>
                     @forelse ($products as $product)
-                        <div class="col product-item" data-category="{{ $product->category->name ?? 'Grains & Rice' }}">
+                        <div class="col product-item" id="product-card-{{ $product->id }}" data-id="{{ $product->id }}" data-category="{{ $product->category->name ?? 'Grains & Rice' }}">
                             <div class="sh-product-card h-100">
                                 <div class="sh-product-img">
                                     <a href="javascript:void(0)" class="quick-view-trigger" data-product="{{ $product->name }}" data-price="{{ $product->price > 0 ? '$' . number_format($product->price, 2) . ' / ' . ($product->unit == 'Metric Ton' ? 'MT' : $product->unit) : 'Direct Wholesale FOB / CIF' }}" data-raw-price="{{ (float)$product->price }}" data-image="{{ asset($product->image ?: 'img/service-1.jpg') }}" data-origin="{{ $product->origin ?? 'Brazil' }}" data-unit="{{ $product->unit ?? 'MT' }}">
@@ -4481,16 +4519,79 @@
     </div>
 
     <!-- Search Modal -->
-    <div class="modal fade" id="searchModal" tabindex="-1" aria-hidden="true">
+    <div class="modal fade" id="searchModal" tabindex="-1" aria-labelledby="searchModalLabel" aria-hidden="true">
         <div class="modal-dialog modal-dialog-centered modal-lg mx-2 mx-sm-auto my-2 my-sm-4">
-            <div class="modal-content border-0 shadow-lg rounded-4 overflow-hidden" style="background: var(--sh-surface); color: var(--bs-body-color);">
-                <div class="modal-header border-0 pb-0 pt-3 px-3 px-sm-4">
-                    <h5 class="modal-title fw-bold sh-text-title"><i class="bi bi-search me-2" style="color: var(--sh-primary);"></i>Search Commodities</h5>
+            <div class="modal-content border-0 shadow-lg rounded-4 overflow-hidden" style="background: var(--sh-surface); color: var(--bs-body-color); border: 1px solid var(--sh-border);">
+                <!-- Modal Header -->
+                <div class="modal-header border-bottom border-secondary border-opacity-10 py-3 px-3 px-sm-4">
+                    <div class="d-flex align-items-center gap-2">
+                        <div class="rounded-circle d-flex align-items-center justify-content-center" style="width: 38px; height: 38px; background: rgba(120, 162, 47, 0.15); color: var(--sh-primary);">
+                            <i class="bi bi-search fs-5"></i>
+                        </div>
+                        <div>
+                            <h5 class="modal-title fw-bold sh-text-title mb-0" id="searchModalLabel" style="font-size: 1.15rem;">Search Commodities</h5>
+                            <small class="text-muted" style="font-size: 0.74rem;">Direct Brazilian Agro Export Catalog (38 Commodities)</small>
+                        </div>
+                    </div>
                     <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
                 </div>
+
+                <!-- Modal Body -->
                 <div class="modal-body p-3 p-sm-4">
-                    <input type="text" id="modalSearchInput" class="form-control form-control-lg rounded-pill mb-3 sh-input" placeholder="Type commodity name, grade, or basin...">
-                    <div class="small sh-text-muted">Press <kbd class="sh-box-bg sh-text-title border border-secondary px-2 py-1">Esc</kbd> to exit.</div>
+                    <!-- Search Input Bar with Clear Button -->
+                    <div class="position-relative mb-3">
+                        <i class="bi bi-search position-absolute top-50 start-0 translate-middle-y ms-3 text-muted"></i>
+                        <input type="text" id="modalSearchInput" class="form-control form-control-lg rounded-pill ps-5 pe-5 sh-input" placeholder="Type commodity (e.g. Sunflower Oil, Soybeans, Corn, Chicken)..." autocomplete="off">
+                        <button type="button" id="modalSearchClear" class="btn btn-sm text-muted position-absolute top-50 end-0 translate-middle-y me-2 d-none" style="border: none; background: transparent;">
+                            <i class="bi bi-x-circle-fill fs-5"></i>
+                        </button>
+                    </div>
+
+                    <!-- Quick Suggestion Chips -->
+                    <div class="mb-3" id="modalSearchSuggestions">
+                        <small class="text-muted fw-bold text-uppercase d-block mb-1.5" style="font-size: 0.68rem; letter-spacing: 0.5px;">Quick Filter:</small>
+                        <div class="d-flex flex-wrap gap-1.5">
+                            <button type="button" class="btn btn-sm btn-outline-secondary rounded-pill py-0.5 px-2.5 modal-chip" data-search="Sunflower Oil" style="font-size: 0.78rem;">Sunflower Oil</button>
+                            <button type="button" class="btn btn-sm btn-outline-secondary rounded-pill py-0.5 px-2.5 modal-chip" data-search="Soybeans" style="font-size: 0.78rem;">Soybeans</button>
+                            <button type="button" class="btn btn-sm btn-outline-secondary rounded-pill py-0.5 px-2.5 modal-chip" data-search="Corn Oil" style="font-size: 0.78rem;">Corn Oil</button>
+                            <button type="button" class="btn btn-sm btn-outline-secondary rounded-pill py-0.5 px-2.5 modal-chip" data-search="Palm Oil" style="font-size: 0.78rem;">Palm Oil</button>
+                            <button type="button" class="btn btn-sm btn-outline-secondary rounded-pill py-0.5 px-2.5 modal-chip" data-search="Sugar" style="font-size: 0.78rem;">ICUMSA 45 Sugar</button>
+                            <button type="button" class="btn btn-sm btn-outline-secondary rounded-pill py-0.5 px-2.5 modal-chip" data-search="Chicken" style="font-size: 0.78rem;">Poultry Cuts</button>
+                            <button type="button" class="btn btn-sm btn-outline-secondary rounded-pill py-0.5 px-2.5 modal-chip" data-search="Coffee" style="font-size: 0.78rem;">Arabica Coffee</button>
+                            <button type="button" class="btn btn-sm btn-outline-secondary rounded-pill py-0.5 px-2.5 modal-chip" data-search="Nuts" style="font-size: 0.78rem;">Nuts &amp; Seeds</button>
+                        </div>
+                    </div>
+
+                    <!-- Results Count Header -->
+                    <div class="d-flex justify-content-between align-items-center mb-2 px-1">
+                        <span id="modalResultsCount" class="small fw-semibold text-muted">Showing all commodities</span>
+                        <span class="small text-muted d-none d-sm-inline">Click any item to view on storefront</span>
+                    </div>
+
+                    <!-- Scrollable Live Results Container -->
+                    <div id="modalSearchResultsList" class="d-flex flex-column gap-2" style="max-height: 400px; overflow-y: auto; padding-right: 4px;">
+                        <!-- Dynamically populated -->
+                    </div>
+
+                    <!-- Empty State -->
+                    <div id="modalSearchEmpty" class="text-center py-4 d-none">
+                        <i class="bi bi-search fs-1 text-muted d-block mb-2"></i>
+                        <h6 class="fw-bold sh-text-title mb-1">No Commodities Found</h6>
+                        <p class="text-muted small mb-3">No export lots match "<span id="modalSearchQueryText" class="fw-bold"></span>".</p>
+                        <button type="button" class="btn btn-sm btn-outline-success rounded-pill px-3" id="modalResetBtn">
+                            <i class="bi bi-arrow-clockwise me-1"></i>View All Commodities
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Modal Footer -->
+                <div class="modal-footer border-top border-secondary border-opacity-10 py-2 px-3 px-sm-4 d-flex justify-content-between align-items-center">
+                    <small class="text-muted" style="font-size: 0.75rem;">
+                        <kbd class="sh-box-bg sh-text-title border border-secondary px-1.5 py-0.5 rounded">Esc</kbd> to close
+                    </small>
+                    <a href="#products" class="btn btn-sm btn-success rounded-pill px-3 fw-semibold" id="modalViewFullCatalogBtn" data-bs-dismiss="modal">
+                        Browse Full Catalog &rarr;
+                    </a>
                 </div>
             </div>
         </div>
@@ -6002,13 +6103,154 @@
                 $('#catalogNoResults').addClass('d-none');
             });
 
-            // Modal Search Filter
-            $('#modalSearchInput').on('input', function () {
-                var val = $(this).val().toLowerCase();
-                $('.product-item').each(function () {
-                    var text = $(this).text().toLowerCase();
-                    $(this).toggle(text.indexOf(val) !== -1);
+            // =========================================================================
+            // Rich Interactive Storefront Commodity Search Modal Engine
+            // =========================================================================
+            var catalogProductsData = [];
+            $('.product-item').each(function () {
+                var $el = $(this);
+                var $trigger = $el.find('.quick-view-trigger').first();
+                catalogProductsData.push({
+                    id: $el.data('id') || $el.attr('id') || '',
+                    name: $trigger.data('product') || $el.find('.sh-card-name').text().trim(),
+                    category: $el.data('category') || '',
+                    origin: $trigger.data('origin') || 'Brazil',
+                    price: $trigger.data('price') || '',
+                    rawPrice: $trigger.data('raw-price') || 0,
+                    unit: $trigger.data('unit') || 'MT',
+                    image: $trigger.data('image') || $el.find('img').attr('src') || '',
+                    elementId: $el.attr('id') || ''
                 });
+            });
+
+            function renderModalSearchResults(query) {
+                query = (query || '').trim().toLowerCase();
+                var $list = $('#modalSearchResultsList');
+                var $empty = $('#modalSearchEmpty');
+                var $count = $('#modalResultsCount');
+                var $clearBtn = $('#modalSearchClear');
+                $list.empty();
+
+                if (query) {
+                    $clearBtn.removeClass('d-none');
+                } else {
+                    $clearBtn.addClass('d-none');
+                }
+
+                var matched = catalogProductsData.filter(function (p) {
+                    if (!query) return true;
+                    var combined = (p.name + ' ' + p.category + ' ' + p.origin + ' ' + p.unit).toLowerCase();
+                    return combined.indexOf(query) !== -1;
+                });
+
+                if (matched.length === 0) {
+                    $empty.removeClass('d-none');
+                    $('#modalSearchQueryText').text(query);
+                    $count.text('0 commodities found');
+                    return;
+                }
+
+                $empty.addClass('d-none');
+                $count.text(query ? (matched.length + ' commodity lot(s) matching "' + query + '"') : ('Showing all ' + matched.length + ' export commodities'));
+
+                matched.forEach(function (item) {
+                    var displayName = item.name;
+                    if (query) {
+                        var regex = new RegExp('(' + query.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + ')', 'gi');
+                        displayName = displayName.replace(regex, '<mark class="search-highlight">$1</mark>');
+                    }
+
+                    var html = '<div class="p-2.5 rounded-3 sh-box-bg modal-search-item d-flex align-items-center justify-content-between gap-3" data-target-id="' + item.elementId + '" data-product-name="' + $('<div>').text(item.name).html() + '">' +
+                        '<div class="d-flex align-items-center gap-3 min-w-0 flex-grow-1">' +
+                            '<img src="' + item.image + '" alt="' + $('<div>').text(item.name).html() + '" class="modal-search-thumb" loading="lazy">' +
+                            '<div class="min-w-0 flex-grow-1">' +
+                                '<div class="d-flex align-items-center gap-1.5 flex-wrap mb-0.5">' +
+                                    '<span class="badge bg-light text-dark border px-2 py-0.5" style="font-size: 0.68rem;">' + item.category + '</span>' +
+                                    '<span class="text-muted small" style="font-size: 0.72rem;">' + item.origin + '</span>' +
+                                '</div>' +
+                                '<div class="fw-bold sh-text-title text-truncate" style="font-size: 0.95rem;">' + displayName + '</div>' +
+                                '<div class="text-success fw-bold small">' + item.price + '</div>' +
+                            '</div>' +
+                        '</div>' +
+                        '<div class="flex-shrink-0 text-end d-flex align-items-center gap-2">' +
+                            '<button type="button" class="btn btn-sm btn-outline-success rounded-pill px-3 py-1 btn-search-quote" style="font-size: 0.78rem;">' +
+                                '<i class="bi bi-cart-plus me-1"></i>Order / RFQ' +
+                            '</button>' +
+                        '</div>' +
+                    '</div>';
+
+                    $list.append(html);
+                });
+            }
+
+            // Populate on modal open & auto focus
+            $('#searchModal').on('shown.bs.modal', function () {
+                $('#modalSearchInput').focus();
+                renderModalSearchResults($('#modalSearchInput').val());
+            });
+
+            // Live typing listener inside modal
+            $('#modalSearchInput').on('input', function () {
+                var q = $(this).val();
+                renderModalSearchResults(q);
+                applyQuickSearch(q);
+            });
+
+            // Clear button
+            $('#modalSearchClear, #modalResetBtn').on('click', function () {
+                $('#modalSearchInput').val('').focus();
+                renderModalSearchResults('');
+                applyQuickSearch('');
+            });
+
+            // Quick suggestion chips
+            $('.modal-chip').on('click', function () {
+                var term = $(this).data('search');
+                $('#modalSearchInput').val(term).focus();
+                renderModalSearchResults(term);
+                applyQuickSearch(term);
+            });
+
+            // Clicking any search result inside modal
+            $(document).on('click', '.modal-search-item', function (e) {
+                var targetId = $(this).data('target-id');
+                var productName = $(this).data('product-name');
+
+                // If user clicked the Order / RFQ button inside the item
+                if ($(e.target).closest('.btn-search-quote').length > 0) {
+                    var searchModalEl = document.getElementById('searchModal');
+                    if (searchModalEl) {
+                        var smInstance = bootstrap.Modal.getInstance(searchModalEl);
+                        if (smInstance) smInstance.hide();
+                    }
+                    var $targetCard = $('#' + targetId);
+                    if ($targetCard.length) {
+                        $targetCard.find('.quick-view-trigger').first().click();
+                    }
+                    return;
+                }
+
+                // Normal click: close modal, scroll smoothly to product card, and pulse highlight
+                var searchModalEl = document.getElementById('searchModal');
+                if (searchModalEl) {
+                    var smInstance = bootstrap.Modal.getInstance(searchModalEl);
+                    if (smInstance) smInstance.hide();
+                }
+
+                if (targetId) {
+                    var $targetEl = $('#' + targetId);
+                    if ($targetEl.length) {
+                        $('.agro-filter-btn[data-filter="all"]').click();
+                        $('html, body').animate({
+                            scrollTop: $targetEl.offset().top - 120
+                        }, 500, function () {
+                            $targetEl.find('.sh-product-card').addClass('product-highlight-pulse');
+                            setTimeout(function () {
+                                $targetEl.find('.sh-product-card').removeClass('product-highlight-pulse');
+                            }, 2400);
+                        });
+                    }
+                }
             });
 
             // Account Modal Helpers & Hash Listener
