@@ -905,24 +905,25 @@ body {
     background: linear-gradient(90deg, #d4e5d6, #c2dcc5);
 }
 
-/* ================= RESPONSIVE DUAL-PANEL LAYOUT (SCREEN <= 700px) ================= */
-/* Preserves the exact same dual-panel horizontal sliding layout on small screens */
+/* ================= RESPONSIVE AUTH LAYOUT (SCREEN <= 700px) ================= */
+/* Forms match desktop sizing, proportions, typography, and styling with ZERO overflow */
 @media (max-width: 700px) {
     .wrapper {
-        padding: 14px 8px;
+        padding: 18px 12px;
         min-height: 100vh;
         display: flex;
         flex-direction: column;
         justify-content: center;
         align-items: center;
         overflow-x: hidden;
+        box-sizing: border-box;
     }
 
     .top-nav-bar {
-        max-width: 600px;
+        max-width: 440px;
         width: 100%;
-        margin: 0 auto 10px;
-        padding: 0 4px;
+        margin: 0 auto 12px;
+        padding: 0 2px;
         display: flex;
         justify-content: space-between;
         align-items: center;
@@ -930,9 +931,9 @@ body {
     }
 
     .back-home-link {
-        font-size: 11px;
-        padding: 5px 12px;
-        gap: 4px;
+        font-size: 11.5px;
+        padding: 6px 13px;
+        gap: 5px;
     }
 
     .back-home-link i {
@@ -945,141 +946,127 @@ body {
         font-size: 16px;
     }
 
-    /* Container: Exactly the same horizontal dual-panel structure */
+    /* Container: Clean, standalone card sizing that fits mobile displays without clipping */
     .container {
-        position: relative;
-        width: 100%;
-        max-width: 600px;
-        height: 440px;
-        border-radius: 18px;
-        border: 2px solid #198754;
+        position: relative !important;
+        width: 100% !important;
+        max-width: 440px !important;
+        height: auto !important;
+        min-height: unset !important;
+        border-radius: 18px !important;
+        border: 2px solid #198754 !important;
         box-shadow: 0 16px 40px rgba(25, 135, 84, 0.18),
-                    0 0 24px rgba(234, 179, 8, 0.15);
-        overflow: hidden;
-        background: #ffffff;
+                    0 0 24px rgba(234, 179, 8, 0.15) !important;
+        overflow: hidden !important;
+        background: #ffffff !important;
+        margin: 0 auto !important;
+        box-sizing: border-box !important;
     }
 
-    /* Both curved shapes active and sliding identically to desktop */
-    .curved-shape {
-        display: block !important;
-        position: absolute;
-        right: 0;
-        top: -5px;
-        height: 480px;
-        width: 110%;
-        transform: rotate(10deg) skewY(40deg);
-        transform-origin: bottom right;
-        transition: 1.2s cubic-bezier(0.65, 0, 0.35, 1);
-        transition-delay: 1.0s;
-        z-index: 1;
+    /* Hide background diagonal shapes and info panels on small screens to prevent clipping and overlay */
+    .curved-shape,
+    .curved-shape2,
+    .info-text {
+        display: none !important;
     }
 
-    .container.active .curved-shape {
-        transform: rotate(0deg) skewY(0deg);
-        transition-delay: 0.3s;
-    }
-
-    .curved-shape2 {
-        display: block !important;
-        position: absolute;
-        left: 28%;
-        top: 100%;
-        height: 520px;
-        width: 110%;
-        border-top: 2.5px solid #198754;
-        transform: rotate(0deg) skewY(0deg);
-        transform-origin: bottom left;
-        transition: 1.2s cubic-bezier(0.65, 0, 0.35, 1);
-        transition-delay: 0.3s;
-        z-index: 2;
-    }
-
-    .container.active .curved-shape2 {
-        transform: rotate(-11deg) skewY(-41deg);
-        transition-delay: 0.9s;
-    }
-
-    /* Form Boxes: 50% width, side by side */
+    /* Form Boxes: Full width of the card, natural height, exact desktop spacing and typography */
     .form-box {
-        position: absolute !important;
-        top: 0 !important;
-        width: 50% !important;
-        height: 100% !important;
+        position: relative !important;
+        top: auto !important;
+        left: auto !important;
+        right: auto !important;
+        width: 100% !important;
+        height: auto !important;
+        min-height: unset !important;
         display: flex !important;
         flex-direction: column !important;
-        justify-content: center !important;
-        padding: 0 16px !important;
-        z-index: 10;
-        overflow: hidden !important;
-        box-sizing: border-box;
+        justify-content: flex-start !important;
+        padding: 30px 24px 26px !important;
+        box-sizing: border-box !important;
+        overflow: visible !important;
+        z-index: 5 !important;
     }
 
+    /* Clean mode switching between Login and Register */
     .form-box.Login {
-        left: 0 !important;
-        right: auto !important;
+        display: flex !important;
+        pointer-events: auto !important;
     }
 
     .form-box.Register {
-        right: 0 !important;
-        left: auto !important;
-        padding: 0 14px !important;
-        pointer-events: none;
-    }
-
-    .container.active .form-box.Register {
-        pointer-events: auto;
+        display: none !important;
+        pointer-events: none !important;
     }
 
     .container.active .form-box.Login {
-        pointer-events: none;
+        display: none !important;
+        pointer-events: none !important;
     }
 
+    .container.active .form-box.Register {
+        display: flex !important;
+        pointer-events: auto !important;
+    }
+
+    /* Form Title & Subtitle */
     .form-box h2 {
-        font-size: 20px !important;
+        font-family: "Comic Relief", system-ui, sans-serif !important;
+        font-size: 23px !important;
+        font-weight: 700 !important;
+        color: #198754 !important;
+        text-align: center !important;
         margin-bottom: 2px !important;
     }
 
-    /* Produce strip on Register */
-    .register-peppers-strip {
-        padding: 2px 4px !important;
-        gap: 5px !important;
-        margin-bottom: 2px !important;
+    .auth-subtitle {
+        font-size: 12px !important;
+        color: #6b7280 !important;
+        text-align: center !important;
+        margin-bottom: 8px !important;
     }
 
-    .peppers-strip-thumb {
-        width: 26px !important;
-        height: 26px !important;
-    }
-
-    .peppers-pill-group .pill {
-        font-size: 7.5px !important;
-        padding: 0 4px !important;
-    }
-
-    .peppers-subtitle {
-        font-size: 8.5px !important;
-    }
-
-    /* Input boxes inside 50% width on small screen */
+    /* Inputs: Exact desktop height, line-height, and padding */
     .input-box {
-        height: 36px !important;
-        margin: 8px 0 2px !important;
+        position: relative !important;
+        width: 100% !important;
+        height: 38px !important;
+        border-bottom: 2px solid #a3cfbb !important;
+        margin: 12px 0 2px !important;
+        box-sizing: border-box !important;
     }
 
     .form-box.Register .input-box {
-        height: 33px !important;
-        margin: 5px 0 2px !important;
+        height: 35px !important;
+        margin: 8px 0 2px !important;
     }
 
     .input-box input {
-        font-size: 12.5px !important;
-        padding: 10px 24px 2px 0 !important;
+        width: 100% !important;
+        height: 100% !important;
+        background: transparent !important;
+        border: none !important;
+        outline: none !important;
+        font-size: 13.5px !important;
+        color: #1f2937 !important;
+        font-weight: 500 !important;
+        padding: 11px 28px 2px 0 !important;
+        box-sizing: border-box !important;
     }
 
     .input-box label {
-        font-size: 12px !important;
+        position: absolute !important;
+        top: 50% !important;
+        left: 0 !important;
+        transform: translateY(-50%) !important;
+        font-size: 13px !important;
+        font-weight: 500 !important;
+        color: #198754 !important;
+        pointer-events: none !important;
+        transition: 0.25s cubic-bezier(0.4, 0, 0.2, 1) !important;
     }
 
+    /* Floating label state: strictly above input to avoid character overlap */
     .input-box input:focus ~ label,
     .input-box input:valid ~ label,
     .input-box input:not(:placeholder-shown) ~ label,
@@ -1087,192 +1074,259 @@ body {
     .input-box input:autofill ~ label,
     .input-box.has-val label {
         top: 0 !important;
-        transform: translateY(-5px) !important;
-        font-size: 10px !important;
+        transform: translateY(-6px) !important;
+        font-size: 11px !important;
+        font-weight: 700 !important;
+        color: #15803d !important;
     }
 
     .input-box i {
-        font-size: 15px !important;
+        position: absolute !important;
+        top: 50% !important;
+        right: 0 !important;
+        transform: translateY(-50%) !important;
+        font-size: 17px !important;
+        color: #198754 !important;
+        cursor: pointer !important;
     }
 
-    /* Strength meter */
-    .strength-container {
-        margin-top: 1px !important;
+    /* Produce strip on Register */
+    .register-peppers-strip {
+        display: flex !important;
+        align-items: center !important;
+        gap: 8px !important;
+        padding: 4px 8px !important;
+        border-radius: 8px !important;
+        background: rgba(25, 135, 84, 0.06) !important;
+        border: 1px solid rgba(25, 135, 84, 0.22) !important;
+        margin-bottom: 6px !important;
+        width: 100% !important;
+        box-sizing: border-box !important;
+    }
+
+    .peppers-strip-thumb {
+        width: 32px !important;
+        height: 32px !important;
+        border-radius: 6px !important;
+        object-fit: cover !important;
+        flex-shrink: 0 !important;
+    }
+
+    .peppers-strip-text {
+        display: flex !important;
+        flex-direction: column !important;
+        line-height: 1.15 !important;
+    }
+
+    .peppers-pill-group {
+        display: flex !important;
+        gap: 4px !important;
         margin-bottom: 2px !important;
     }
 
+    .peppers-pill-group .pill {
+        font-size: 8px !important;
+        font-weight: 700 !important;
+        padding: 1px 5px !important;
+        border-radius: 4px !important;
+        text-transform: uppercase !important;
+        letter-spacing: 0.3px !important;
+    }
+
+    .peppers-subtitle {
+        font-size: 9.5px !important;
+        font-weight: 600 !important;
+        color: #4b5563 !important;
+    }
+
+    /* Password Strength Meter */
+    .strength-container {
+        width: 100% !important;
+        margin-top: 3px !important;
+        margin-bottom: 4px !important;
+    }
+
     .strength-bar-track {
+        width: 100% !important;
         height: 3px !important;
+        background: #e2ece3 !important;
+        border-radius: 4px !important;
+        overflow: hidden !important;
     }
 
     .strength-meta {
-        font-size: 8.5px !important;
+        display: flex !important;
+        justify-content: space-between !important;
+        align-items: center !important;
+        font-size: 10px !important;
+        min-height: 14px !important;
+        margin-top: 2px !important;
     }
 
-    /* Buttons */
+    /* Primary Action Button */
     .btn-box {
+        position: relative !important;
+        width: 100% !important;
+        height: 38px !important;
+        margin-top: 10px !important;
+    }
+
+    .form-box.Register .btn-box {
         height: 36px !important;
         margin-top: 6px !important;
     }
 
-    .form-box.Register .btn-box {
-        height: 34px !important;
-        margin-top: 4px !important;
-    }
-
     .btn {
-        height: 100% !important;
-        font-size: 12.5px !important;
-        border-radius: 20px !important;
-    }
-
-    .oauth-box {
-        margin-top: 6px !important;
-    }
-
-    .form-box.Register .oauth-box {
-        margin-top: 4px !important;
-    }
-
-    .oauth-divider {
-        margin: 3px 0 !important;
-    }
-
-    .oauth-divider span {
-        font-size: 9.5px !important;
-        padding: 0 6px !important;
-    }
-
-    .btn-google {
-        height: 32px !important;
-        font-size: 11px !important;
-        padding: 0 8px !important;
-        gap: 6px !important;
-        border-radius: 20px !important;
-    }
-
-    .btn-google svg {
-        width: 14px !important;
-        height: 14px !important;
-    }
-
-    .logreg-link {
-        margin-top: 8px !important;
-        font-size: 11px !important;
-    }
-
-    .form-box.Register .logreg-link {
-        margin-top: 5px !important;
-        font-size: 10.5px !important;
-    }
-
-    /* Info Text: 50% width, side by side with the form */
-    .info-text {
-        position: absolute !important;
-        top: 0 !important;
-        width: 50% !important;
-        height: 100% !important;
-        display: flex !important;
-        flex-direction: column !important;
-        justify-content: center !important;
-        z-index: 10 !important;
-        pointer-events: none !important;
-        overflow: hidden !important;
-        border-radius: 0 !important;
-        box-shadow: none !important;
-        background: transparent !important;
-    }
-
-    .info-text.Login {
-        right: 0 !important;
-        left: auto !important;
-        text-align: right !important;
-        padding: 0 16px 0 10px !important;
-        align-items: flex-end !important;
-    }
-
-    .info-text.Register {
-        left: 0 !important;
-        right: auto !important;
-        text-align: left !important;
-        padding: 0 10px 0 16px !important;
-        align-items: flex-start !important;
-    }
-
-    .produce-preview-card {
-        position: relative !important;
-        width: 120px !important;
-        height: 56px !important;
-        border-radius: 8px !important;
-        margin-bottom: 6px !important;
-        border: 1px solid rgba(255, 255, 255, 0.4) !important;
-        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3) !important;
-    }
-
-    .produce-card-img {
         width: 100% !important;
         height: 100% !important;
-        object-fit: cover !important;
+        background: linear-gradient(90deg, #157347 0%, #198754 55%, #1e9b62 100%) !important;
+        border: 1.5px solid rgba(245, 158, 11, 0.45) !important;
+        border-radius: 36px !important;
+        font-size: 14.5px !important;
+        font-weight: 700 !important;
+        color: #ffffff !important;
+        display: flex !important;
+        align-items: center !important;
+        justify-content: center !important;
+        cursor: pointer !important;
+        box-sizing: border-box !important;
     }
 
-    .produce-card-badge {
-        font-size: 8.5px !important;
-        padding: 2px 6px !important;
-        bottom: 4px !important;
-        left: 4px !important;
-        right: 4px !important;
-    }
-
-    .info-text h2 {
-        font-size: 15px !important;
-        line-height: 1.15 !important;
-        margin-bottom: 3px !important;
-        letter-spacing: 0.3px !important;
-    }
-
-    .info-text p {
-        font-size: 10px !important;
-        line-height: 1.35 !important;
-        max-width: 155px !important;
-    }
-}
-
-/* On very narrow phones (width <= 400px), optimize proportions so everything breathes */
-@media (max-width: 400px) {
-    .container {
-        height: 430px;
-    }
-
-    .form-box {
-        padding: 0 10px !important;
-    }
-
-    .info-text.Login {
-        padding: 0 10px 0 6px !important;
-    }
-
-    .info-text.Register {
-        padding: 0 6px 0 10px !important;
-    }
-
-    .produce-preview-card {
-        width: 105px !important;
-        height: 50px !important;
-    }
-
-    .info-text h2 {
+    .form-box.Register .btn {
         font-size: 13.5px !important;
     }
 
-    .info-text p {
-        font-size: 9px !important;
-        max-width: 135px !important;
+    /* OAuth Divider and Google Button */
+    .oauth-box {
+        width: 100% !important;
+        margin-top: 8px !important;
+    }
+
+    .form-box.Register .oauth-box {
+        margin-top: 5px !important;
+    }
+
+    .oauth-divider {
+        display: flex !important;
+        align-items: center !important;
+        justify-content: center !important;
+        margin: 6px 0 !important;
+        text-align: center !important;
+        position: relative !important;
+    }
+
+    .oauth-divider::before {
+        content: '' !important;
+        position: absolute !important;
+        left: 0 !important;
+        right: 0 !important;
+        top: 50% !important;
+        height: 1px !important;
+        background: #e5e7eb !important;
+        z-index: 1 !important;
+    }
+
+    .oauth-divider span {
+        position: relative !important;
+        z-index: 2 !important;
+        padding: 0 10px !important;
+        background: #ffffff !important;
+        color: #6b7280 !important;
+        font-size: 11px !important;
+        font-weight: 600 !important;
+        text-transform: uppercase !important;
+        letter-spacing: 0.5px !important;
+    }
+
+    .btn-google {
+        display: inline-flex !important;
+        align-items: center !important;
+        justify-content: center !important;
+        gap: 9px !important;
+        width: 100% !important;
+        height: 36px !important;
+        background: #ffffff !important;
+        color: #374151 !important;
+        border: 1.5px solid #d1d5db !important;
+        border-radius: 36px !important;
+        font-size: 13px !important;
+        font-weight: 600 !important;
+        text-decoration: none !important;
+        box-sizing: border-box !important;
+        white-space: nowrap !important;
+        overflow: visible !important;
+    }
+
+    .form-box.Register .btn-google {
+        height: 35px !important;
+        font-size: 12.5px !important;
+    }
+
+    .btn-google svg {
+        width: 18px !important;
+        height: 18px !important;
+        flex-shrink: 0 !important;
     }
 
     .btn-google span {
-        white-space: nowrap;
-        overflow: hidden;
-        text-overflow: ellipsis;
+        white-space: nowrap !important;
+        overflow: visible !important;
+        text-overflow: clip !important;
+    }
+
+    /* Switch links */
+    .logreg-link {
+        font-size: 12px !important;
+        text-align: center !important;
+        margin-top: 10px !important;
+        color: #4b5563 !important;
+        width: 100% !important;
+    }
+
+    .form-box.Register .logreg-link {
+        font-size: 11px !important;
+        margin-top: 6px !important;
+    }
+
+    .logreg-link p {
+        display: inline !important;
+        margin: 0 !important;
+    }
+
+    .logreg-link a {
+        color: #198754 !important;
+        font-weight: 700 !important;
+        text-decoration: none !important;
+        margin-left: 4px !important;
+    }
+
+    /* Eliminate translation offsets on small screen */
+    .form-box .animation {
+        transform: none !important;
+        opacity: 1 !important;
+        filter: none !important;
+        transition: none !important;
+    }
+}
+
+/* Extra small screen adjustments (e.g. <= 360px) */
+@media (max-width: 360px) {
+    .container {
+        max-width: 100% !important;
+        border-radius: 14px !important;
+    }
+
+    .form-box {
+        padding: 24px 16px 20px !important;
+    }
+
+    .form-box h2 {
+        font-size: 21px !important;
+    }
+
+    .btn-google {
+        font-size: 12px !important;
+        gap: 6px !important;
     }
 }
 
@@ -1550,5 +1604,90 @@ html[data-theme="dark"] .auth-meta-badge {
         border-color: #16a34a !important;
         box-shadow: 0 16px 40px rgba(0, 0, 0, 0.75),
                     0 0 24px rgba(22, 163, 74, 0.25) !important;
+    }
+
+    html[data-theme="dark"] .form-box h2 {
+        color: #4ade80 !important;
+    }
+
+    html[data-theme="dark"] .auth-subtitle {
+        color: #9ca3af !important;
+    }
+
+    html[data-theme="dark"] .input-box {
+        border-bottom-color: rgba(22, 163, 74, 0.55) !important;
+    }
+
+    html[data-theme="dark"] .input-box input {
+        color: #f3f4f6 !important;
+        background: transparent !important;
+        -webkit-text-fill-color: #f3f4f6 !important;
+    }
+
+    html[data-theme="dark"] .input-box input:-webkit-autofill,
+    html[data-theme="dark"] .input-box input:-webkit-autofill:hover,
+    html[data-theme="dark"] .input-box input:-webkit-autofill:focus {
+        -webkit-box-shadow: 0 0 0px 1000px #0b111a inset !important;
+        -webkit-text-fill-color: #f3f4f6 !important;
+    }
+
+    html[data-theme="dark"] .input-box label {
+        color: #86efac !important;
+    }
+
+    html[data-theme="dark"] .input-box input:focus ~ label,
+    html[data-theme="dark"] .input-box input:valid ~ label,
+    html[data-theme="dark"] .input-box input:not(:placeholder-shown) ~ label,
+    html[data-theme="dark"] .input-box input:-webkit-autofill ~ label,
+    html[data-theme="dark"] .input-box input:autofill ~ label,
+    html[data-theme="dark"] .input-box.has-val label {
+        color: #4ade80 !important;
+    }
+
+    html[data-theme="dark"] .input-box i {
+        color: #4ade80 !important;
+    }
+
+    html[data-theme="dark"] .register-peppers-strip {
+        background: rgba(22, 163, 74, 0.12) !important;
+        border-color: rgba(22, 163, 74, 0.35) !important;
+    }
+
+    html[data-theme="dark"] .peppers-subtitle {
+        color: #d1d5db !important;
+    }
+
+    html[data-theme="dark"] .btn {
+        background: linear-gradient(90deg, #166534 0%, #16a34a 55%, #22c55e 100%) !important;
+        border-color: rgba(234, 179, 8, 0.55) !important;
+        color: #ffffff !important;
+    }
+
+    html[data-theme="dark"] .oauth-divider::before {
+        background: #1f2937 !important;
+    }
+
+    html[data-theme="dark"] .oauth-divider span {
+        background: #0b111a !important;
+        color: #9ca3af !important;
+    }
+
+    html[data-theme="dark"] .btn-google {
+        background: #111827 !important;
+        color: #f3f4f6 !important;
+        border-color: #374151 !important;
+    }
+
+    html[data-theme="dark"] .btn-google:hover {
+        background: #1f2937 !important;
+        border-color: #4b5563 !important;
+    }
+
+    html[data-theme="dark"] .logreg-link {
+        color: #9ca3af !important;
+    }
+
+    html[data-theme="dark"] .logreg-link a {
+        color: #4ade80 !important;
     }
 }
