@@ -51,8 +51,8 @@
     <link rel="stylesheet" href="{{ asset('lib/boxicons/boxicons.min.css') }}">
     <link rel="stylesheet" href="{{ asset('fonts/comic-relief.css') }}">
     <link rel="stylesheet" href="{{ asset('fonts/open-sans.css') }}">
-    <link rel="stylesheet" href="{{ asset('css/auth.css') }}?v=4.2">
-    <link rel="stylesheet" href="{{ asset('style.css') }}?v=4.2">
+    <link rel="stylesheet" href="{{ asset('css/auth.css') }}?v=4.3">
+    <link rel="stylesheet" href="{{ asset('style.css') }}?v=4.3">
 </head>
 
 <body>
@@ -244,8 +244,8 @@
         </div>
     </div>
 
-    <script src="{{ asset('js/auth.js') }}?v=4.2"></script>
-    <script src="{{ asset('script.js') }}?v=4.2"></script>
+    <script src="{{ asset('js/auth.js') }}?v=4.3"></script>
+    <script src="{{ asset('script.js') }}?v=4.3"></script>
 </body>
 
 </html>
