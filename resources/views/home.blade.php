@@ -1,10 +1,17 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="csrf-token" content="{{ csrf_token() }}">
+
+    <!-- Theme State Initializer (Fast, prevent theme flash) -->
+    <script>
+        try {
+            document.documentElement.setAttribute('data-theme', localStorage.getItem('sh-theme') || 'dark');
+        } catch (e) {}
+    </script>
     <title>{{ ($initialMode ?? 'login') === 'register' ? 'Register Buyer Account — BRX AGRO GLOBAL' : 'Sign In — BRX AGRO GLOBAL' }}</title>
     <meta name="description" content="Sign in or register an institutional commodity buyer account with BRX AGRO GLOBAL IMPORTAÇÃO E EXPORTAÇÃO LTDA to place sample orders, request FOB/CIF quotes, and track export shipments.">
     <meta name="robots" content="index, follow">
@@ -51,8 +58,8 @@
     <link rel="stylesheet" href="{{ asset('lib/boxicons/boxicons.min.css') }}">
     <link rel="stylesheet" href="{{ asset('fonts/comic-relief.css') }}">
     <link rel="stylesheet" href="{{ asset('fonts/open-sans.css') }}">
-    <link rel="stylesheet" href="{{ asset('css/auth.css') }}?v=4.3">
-    <link rel="stylesheet" href="{{ asset('style.css') }}?v=4.3">
+    <link rel="stylesheet" href="{{ asset('css/auth.css') }}?v=4.4">
+    <link rel="stylesheet" href="{{ asset('style.css') }}?v=4.4">
 </head>
 
 <body>
@@ -68,6 +75,10 @@
             <a href="{{ route('home') }}" class="back-home-link">
                 <i class='bx bx-left-arrow-alt'></i> Back to Homepage
             </a>
+            <button type="button" class="theme-toggle-btn" id="themeToggleBtn" aria-label="Toggle dark/light theme" title="Toggle theme">
+                <i class='bx bx-sun theme-icon-sun'></i>
+                <i class='bx bx-moon theme-icon-moon'></i>
+            </button>
         </div>
 
         <div class="container {{ ($initialMode ?? 'login') === 'register' ? 'active' : '' }}" id="container">
@@ -244,8 +255,8 @@
         </div>
     </div>
 
-    <script src="{{ asset('js/auth.js') }}?v=4.3"></script>
-    <script src="{{ asset('script.js') }}?v=4.3"></script>
+    <script src="{{ asset('js/auth.js') }}?v=4.4"></script>
+    <script src="{{ asset('script.js') }}?v=4.4"></script>
 </body>
 
 </html>

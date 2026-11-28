@@ -376,3 +376,17 @@ btnLogout.addEventListener('click', async () => {
     clearInputs();
     showToast('You have been signed out safely. Have a great day!', 'info');
 });
+
+// ================= 9. THEME TOGGLE (DARK / LIGHT) =================
+const themeToggleBtn = document.getElementById('themeToggleBtn');
+if (themeToggleBtn) {
+    themeToggleBtn.addEventListener('click', () => {
+        const root = document.documentElement;
+        const current = root.getAttribute('data-theme') || 'dark';
+        const next = current === 'dark' ? 'light' : 'dark';
+        root.setAttribute('data-theme', next);
+        try {
+            localStorage.setItem('sh-theme', next);
+        } catch (e) {}
+    });
+}

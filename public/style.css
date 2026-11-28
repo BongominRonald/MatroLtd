@@ -31,7 +31,8 @@ body {
     width: 100%;
     max-width: 660px;
     display: flex;
-    justify-content: flex-start;
+    justify-content: space-between;
+    align-items: center;
     margin: 0 auto 12px;
 }
 
@@ -1199,5 +1200,292 @@ body {
 
     .container {
         border-radius: 14px;
+    }
+}
+
+/* =========================================================================
+   THEME TOGGLE BUTTON & DARK THEME RULES (MATCHING INDEX DATA-THEME="DARK")
+   ========================================================================= */
+
+.theme-toggle-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.92);
+    border: 1.5px solid rgba(25, 135, 84, 0.35);
+    color: #198754;
+    cursor: pointer;
+    font-size: 18px;
+    box-shadow: 0 4px 14px rgba(25, 135, 84, 0.12);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    transition: all 0.25s ease;
+    flex-shrink: 0;
+}
+
+.theme-toggle-btn:hover {
+    color: #ffffff;
+    background: #198754;
+    border-color: #198754;
+    transform: translateY(-1px) rotate(15deg);
+    box-shadow: 0 6px 18px rgba(25, 135, 84, 0.3);
+}
+
+/* Icon visibility based on theme */
+html[data-theme="dark"] .theme-icon-moon { display: none !important; }
+html[data-theme="dark"] .theme-icon-sun { display: inline-block !important; color: #fbbf24; }
+
+html[data-theme="light"] .theme-icon-sun { display: none !important; }
+html[data-theme="light"] .theme-icon-moon { display: inline-block !important; color: #198754; }
+
+/* Dark Theme Global Body & Canvas */
+html[data-theme="dark"] body {
+    background: radial-gradient(circle at center, #0f172a 0%, #09130e 55%, #050a07 100%) !important;
+    color: #f1f5f9 !important;
+}
+
+/* Dark Top Navigation */
+html[data-theme="dark"] .back-home-link {
+    color: #86efac;
+    background: rgba(15, 23, 42, 0.92);
+    border-color: rgba(34, 197, 94, 0.4);
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.45);
+}
+
+html[data-theme="dark"] .back-home-link i {
+    color: #4ade80;
+}
+
+html[data-theme="dark"] .back-home-link:hover {
+    color: #ffffff;
+    background: #16a34a;
+    border-color: #16a34a;
+    box-shadow: 0 6px 20px rgba(22, 163, 74, 0.4);
+}
+
+html[data-theme="dark"] .back-home-link:hover i {
+    color: #ffffff;
+}
+
+html[data-theme="dark"] .theme-toggle-btn {
+    background: rgba(15, 23, 42, 0.92);
+    border-color: rgba(34, 197, 94, 0.4);
+    color: #fbbf24;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.45);
+}
+
+html[data-theme="dark"] .theme-toggle-btn:hover {
+    background: #1e293b;
+    border-color: #4ade80;
+    box-shadow: 0 6px 18px rgba(34, 197, 94, 0.3);
+}
+
+/* Dark Container */
+html[data-theme="dark"] .container {
+    background: #0b111a !important;
+    border-color: #16a34a !important;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.75),
+                0 0 35px rgba(22, 163, 74, 0.25),
+                inset 0 0 15px rgba(34, 197, 94, 0.08) !important;
+}
+
+html[data-theme="dark"] .container::before {
+    background-image: linear-gradient(135deg, rgba(11, 17, 26, 0.95) 0%, rgba(6, 20, 12, 0.93) 100%),
+                      url('../img/sunflower-bg.jpg') !important;
+}
+
+html[data-theme="dark"] .container::after {
+    background-image: linear-gradient(135deg, rgba(11, 17, 26, 0.95) 0%, rgba(6, 20, 12, 0.93) 100%),
+                      url('../img/banner-container-cargo.jpg') !important;
+}
+
+/* Dark Desktop Curved Shapes */
+html[data-theme="dark"] .curved-shape {
+    background: linear-gradient(135deg, rgba(6, 44, 20, 0.96) 0%, rgba(13, 74, 38, 0.92) 45%, rgba(180, 83, 9, 0.90) 100%),
+                url('../img/sunflower-bg.jpg') center/cover no-repeat !important;
+}
+
+html[data-theme="dark"] .container.active .curved-shape {
+    background: linear-gradient(180deg, rgba(6, 26, 14, 0.94) 0%, rgba(3, 14, 8, 0.96) 100%),
+                url('../img/banner-container-cargo.jpg') center/cover no-repeat !important;
+}
+
+html[data-theme="dark"] .curved-shape2 {
+    background: linear-gradient(135deg, rgba(11, 17, 26, 0.96) 0%, rgba(7, 14, 22, 0.98) 100%) !important;
+    border-top-color: #16a34a !important;
+}
+
+/* Dark Form Typography & Inputs */
+html[data-theme="dark"] .form-box h2 {
+    color: #4ade80 !important;
+    text-shadow: 0 0 16px rgba(74, 222, 128, 0.25) !important;
+}
+
+html[data-theme="dark"] .auth-subtitle {
+    color: #94a3b8 !important;
+}
+
+html[data-theme="dark"] .input-box {
+    border-bottom-color: rgba(74, 222, 128, 0.35) !important;
+}
+
+html[data-theme="dark"] .input-box input {
+    color: #f8fafc !important;
+}
+
+html[data-theme="dark"] .input-box input:-webkit-autofill,
+html[data-theme="dark"] .input-box input:-webkit-autofill:hover, 
+html[data-theme="dark"] .input-box input:-webkit-autofill:focus {
+    -webkit-text-fill-color: #f8fafc !important;
+    -webkit-box-shadow: 0 0 0px 1000px #0b111a inset !important;
+}
+
+html[data-theme="dark"] .input-box label {
+    color: #94a3b8 !important;
+}
+
+html[data-theme="dark"] .input-box input:focus ~ label,
+html[data-theme="dark"] .input-box input:valid ~ label,
+html[data-theme="dark"] .input-box input:not(:placeholder-shown) ~ label,
+html[data-theme="dark"] .input-box input:-webkit-autofill ~ label,
+html[data-theme="dark"] .input-box input:autofill ~ label,
+html[data-theme="dark"] .input-box.has-val label {
+    color: #4ade80 !important;
+    text-shadow: 0 0 8px rgba(74, 222, 128, 0.3) !important;
+}
+
+html[data-theme="dark"] .input-box input:focus {
+    border-bottom-color: #4ade80 !important;
+    box-shadow: 0 2px 0 rgba(74, 222, 128, 0.3) !important;
+}
+
+html[data-theme="dark"] .input-box i {
+    color: #4ade80 !important;
+}
+
+html[data-theme="dark"] .input-box i.toggle-pass:hover {
+    color: #86efac !important;
+}
+
+html[data-theme="dark"] .input-box input:focus ~ i,
+html[data-theme="dark"] .input-box input:valid ~ i {
+    color: #4ade80 !important;
+}
+
+/* Dark Buttons & OAuth */
+html[data-theme="dark"] .btn {
+    background: linear-gradient(90deg, #15803d, #16a34a) !important;
+    box-shadow: 0 4px 16px rgba(22, 163, 74, 0.35) !important;
+    color: #ffffff !important;
+}
+
+html[data-theme="dark"] .btn:hover {
+    background: linear-gradient(90deg, #16a34a, #22c55e) !important;
+    box-shadow: 0 6px 22px rgba(34, 197, 94, 0.45) !important;
+}
+
+html[data-theme="dark"] .oauth-divider span {
+    color: #64748b !important;
+}
+
+html[data-theme="dark"] .oauth-divider span::before,
+html[data-theme="dark"] .oauth-divider span::after {
+    background: #334155 !important;
+}
+
+html[data-theme="dark"] .btn-google {
+    background: rgba(30, 41, 59, 0.7) !important;
+    border-color: #334155 !important;
+    color: #f1f5f9 !important;
+}
+
+html[data-theme="dark"] .btn-google:hover {
+    background: #334155 !important;
+    border-color: #475569 !important;
+    color: #ffffff !important;
+}
+
+html[data-theme="dark"] .logreg-link p {
+    color: #94a3b8 !important;
+}
+
+html[data-theme="dark"] .logreg-link a {
+    color: #4ade80 !important;
+}
+
+html[data-theme="dark"] .logreg-link a:hover {
+    color: #86efac !important;
+    text-shadow: 0 0 8px rgba(74, 222, 128, 0.4) !important;
+}
+
+/* Dark Register Strip & Strength Meter */
+html[data-theme="dark"] .register-peppers-strip {
+    background: rgba(34, 197, 94, 0.12) !important;
+    border-color: rgba(34, 197, 94, 0.3) !important;
+}
+
+html[data-theme="dark"] .peppers-subtitle {
+    color: #86efac !important;
+}
+
+html[data-theme="dark"] .strength-bar-track {
+    background: #1e293b !important;
+}
+
+html[data-theme="dark"] .strength-hint {
+    color: #94a3b8 !important;
+}
+
+/* Dark Lockout & Success Overlay */
+html[data-theme="dark"] .lockout-notice {
+    background: rgba(239, 68, 68, 0.15) !important;
+    border-color: rgba(239, 68, 68, 0.35) !important;
+    color: #fca5a5 !important;
+}
+
+html[data-theme="dark"] .auth-overlay {
+    background: rgba(3, 7, 18, 0.88) !important;
+}
+
+html[data-theme="dark"] .auth-card {
+    background: #0f172a !important;
+    border-color: #16a34a !important;
+    color: #f8fafc !important;
+}
+
+html[data-theme="dark"] .auth-card h2 {
+    color: #ffffff !important;
+}
+
+html[data-theme="dark"] .auth-user-msg {
+    color: #94a3b8 !important;
+}
+
+html[data-theme="dark"] .auth-meta-badge {
+    background: rgba(34, 197, 94, 0.15) !important;
+    border-color: rgba(34, 197, 94, 0.4) !important;
+    color: #86efac !important;
+}
+
+/* Mobile Showcase in Dark Theme */
+@media (max-width: 700px) {
+    html[data-theme="dark"] .container {
+        background: #0b111a !important;
+        border-color: #16a34a !important;
+        box-shadow: 0 16px 40px rgba(0, 0, 0, 0.75),
+                    0 0 24px rgba(22, 163, 74, 0.25) !important;
+    }
+
+    html[data-theme="dark"] .info-text.Login {
+        background: linear-gradient(135deg, rgba(6, 44, 20, 0.96) 0%, rgba(13, 74, 38, 0.92) 45%, rgba(180, 83, 9, 0.90) 100%),
+                    url('../img/sunflower-bg.jpg') center/cover no-repeat !important;
+    }
+
+    html[data-theme="dark"] .info-text.Register {
+        background: linear-gradient(180deg, rgba(6, 26, 14, 0.94) 0%, rgba(3, 14, 8, 0.96) 100%),
+                    url('../img/banner-container-cargo.jpg') center/cover no-repeat !important;
     }
 }
