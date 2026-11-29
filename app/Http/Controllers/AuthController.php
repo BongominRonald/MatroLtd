@@ -150,17 +150,18 @@ class AuthController extends Controller
         $request->session()->regenerate();
 
         $redirectUrl = $user->isAdmin() ? route('admin.dashboard') : route('home');
+        $intendedUrl = $request->input('redirect_to') ?: session()->pull('url.intended', $redirectUrl);
 
         if ($request->expectsJson()) {
             return response()->json([
                 'status' => 'success',
-                'message' => 'Welcome back! You have signed in successfully.',
+                'message' => "Welcome back, {$user->name}! You have signed in successfully.",
                 'username' => $user->name,
-                'redirect_url' => $redirectUrl,
+                'redirect_url' => $intendedUrl,
             ]);
         }
 
-        return redirect()->to($redirectUrl)->with('toast_success', 'Welcome back! You have signed in successfully.');
+        return redirect()->intended($redirectUrl)->with('toast_success', "Welcome back, {$user->name}! You have signed in successfully.");
     }
 
     /**

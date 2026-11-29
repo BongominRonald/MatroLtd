@@ -1682,6 +1682,7 @@
             font-size: .95rem;
             font-weight: 700;
             line-height: 1.3;
+            min-height: 2.6rem;
             display: -webkit-box;
             -webkit-line-clamp: 2;
             -webkit-box-orient: vertical;
@@ -3127,7 +3128,10 @@
                                         <span class="sh-badge-new">NEW CROP</span>
                                     @endif
                                 </div>
-                                <div class="sh-card-body">
+                                <div class="sh-card-body d-flex flex-column p-3">
+                                    <div class="text-uppercase fw-semibold text-muted mb-1" style="font-size: 0.68rem; letter-spacing: 0.6px;">
+                                        {{ $product->category->name ?? 'Agro Commodities' }}
+                                    </div>
                                     <a href="javascript:void(0)" class="text-decoration-none quick-view-trigger" data-product="{{ $product->name }}" data-price="{{ $product->price > 0 ? '$' . number_format($product->price, 2) . ' / ' . ($product->unit == 'Metric Ton' ? 'MT' : $product->unit) : 'Direct Wholesale FOB / CIF' }}" data-raw-price="{{ (float)$product->price }}" data-image="{{ asset($product->image ?: 'img/service-1.jpg') }}" data-origin="{{ $product->origin ?? 'Brazil' }}" data-unit="{{ $product->unit ?? 'MT' }}">
                                         <h6 class="sh-card-name mb-0">{{ $product->name }}</h6>
                                     </a>
@@ -3136,31 +3140,26 @@
                                         $ratingScore = 4.8 + (($product->id * 3) % 3) * 0.1;
                                         $reviewCount = 18 + (($product->id * 7) % 65);
                                     @endphp
-                                    <div class="d-flex align-items-center gap-1 mt-1" style="font-size: 0.74rem;">
-                                        <div class="text-warning d-inline-flex align-items-center">
-                                            <i class="bi bi-star-fill"></i>
-                                            <i class="bi bi-star-fill"></i>
-                                            <i class="bi bi-star-fill"></i>
-                                            <i class="bi bi-star-fill"></i>
-                                            <i class="bi bi-star-fill"></i>
+                                    <div class="d-flex align-items-center justify-content-between mt-2 pt-1">
+                                        <div class="sh-card-price my-0">
+                                            @if($product->price > 0)
+                                                <span class="price-now text-success fw-bold" style="font-size: 1.05rem;">${{ number_format($product->price, 2) }}</span>
+                                                <span class="text-muted small">/ {{ $product->unit == 'Metric Ton' ? 'MT' : $product->unit }}</span>
+                                            @else
+                                                <span class="price-now text-success fw-bold" style="font-size: 0.95rem;">Wholesale Quote</span>
+                                                <span class="text-muted small">/ MT</span>
+                                            @endif
                                         </div>
-                                        <span class="fw-bold text-body-secondary ms-1">{{ number_format($ratingScore, 1) }}</span>
-                                        <span class="text-muted">({{ $reviewCount }})</span>
+                                        <div class="d-flex align-items-center gap-1" style="font-size: 0.74rem;">
+                                            <span class="text-warning"><i class="bi bi-star-fill"></i></span>
+                                            <span class="fw-bold text-body-secondary">{{ number_format($ratingScore, 1) }}</span>
+                                            <span class="text-muted">({{ $reviewCount }})</span>
+                                        </div>
                                     </div>
-                                    <div class="sh-card-price mt-1">
-                                        @if($product->price > 0)
-                                            <span class="price-now text-success fw-bold" style="font-size: 1.05rem;">${{ number_format($product->price, 2) }}</span>
-                                            <span class="text-muted small">/ {{ $product->unit == 'Metric Ton' ? 'MT' : $product->unit }}</span>
-                                        @else
-                                            <span class="price-now text-success fw-bold" style="font-size: 0.95rem;">Wholesale Quote</span>
-                                            <span class="text-muted small">/ MT</span>
-                                        @endif
-                                    </div>
-                                    <div class="d-flex align-items-center justify-content-between flex-wrap gap-1 py-1 border-top border-secondary border-opacity-10 mt-1">
+                                    <div class="d-flex align-items-center justify-content-between flex-wrap gap-1 py-1 border-top border-secondary border-opacity-10 mt-2">
                                         <span class="sh-badge-sgs">
                                             <i class="bi bi-patch-check-fill me-1"></i>SGS Assayed
                                         </span>
-                                        <!-- Inventory Stock Status: High / Low / Pre-Order -->
                                         @if($product->stock > 1000)
                                             <span class="sh-stock-badge sh-stock-high">
                                                 <i class="bi bi-check-circle-fill me-1"></i>High Stock
@@ -3175,9 +3174,9 @@
                                             </span>
                                         @endif
                                     </div>
-                                    <div class="d-flex align-items-center justify-content-between flex-wrap gap-1 small mb-1" style="font-size: 0.74rem;">
+                                    <div class="d-flex align-items-center justify-content-between flex-wrap gap-1 small my-1" style="font-size: 0.74rem;">
                                         <span class="text-muted"><i class="bi bi-box-seam text-success me-1"></i>Available</span>
-                                        <span class="sh-stock-qty">{{ number_format($product->stock) }} {{ $product->unit == 'Metric Ton' ? 'MT' : 'units' }}</span>
+                                        <span class="sh-stock-qty fw-semibold">{{ number_format($product->stock) }} {{ $product->unit == 'Metric Ton' ? 'MT' : 'units' }}</span>
                                     </div>
                                     <div class="mt-auto pt-2">
                                         <button type="button" class="sh-card-cart-btn btn-add-cart w-100" data-name="{{ $product->name }}" data-price="{{ (float)$product->price }}" data-unit="{{ $product->unit ?? 'MT' }}" data-image="{{ asset($product->image ?: 'img/service-1.jpg') }}" data-origin="{{ $product->origin ?? 'Brazil' }}">
@@ -3195,17 +3194,31 @@
                                     <img src="{{ asset('img/service-1.jpg') }}" alt="Brazilian Non-GMO Soybeans" loading="lazy" decoding="async">
                                     <span class="sh-badge-sale">BULK ALLOCATION</span>
                                 </div>
-                                <div class="sh-card-body">
+                                <div class="sh-card-body d-flex flex-column p-3">
+                                    <div class="text-uppercase fw-semibold text-muted mb-1" style="font-size: 0.68rem; letter-spacing: 0.6px;">Grains &amp; Rice</div>
                                     <h6 class="sh-card-name mb-0">Brazilian Non-GMO Soybeans</h6>
-                                    <div class="d-flex align-items-center justify-content-between flex-wrap gap-1 py-1 border-top border-secondary border-opacity-10 mt-1">
+                                    <div class="d-flex align-items-center justify-content-between mt-2 pt-1">
+                                        <div class="sh-card-price my-0">
+                                            <span class="price-now text-success fw-bold" style="font-size: 1.05rem;">$315.00</span>
+                                            <span class="text-muted small">/ MT</span>
+                                        </div>
+                                        <div class="d-flex align-items-center gap-1" style="font-size: 0.74rem;">
+                                            <span class="text-warning"><i class="bi bi-star-fill"></i></span>
+                                            <span class="fw-bold text-body-secondary">4.9</span>
+                                            <span class="text-muted">(48)</span>
+                                        </div>
+                                    </div>
+                                    <div class="d-flex align-items-center justify-content-between flex-wrap gap-1 py-1 border-top border-secondary border-opacity-10 mt-2">
                                         <span class="sh-badge-sgs">
                                             <i class="bi bi-patch-check-fill me-1"></i>SGS Assayed
                                         </span>
-                                        <span class="sh-stock-badge sh-stock-high">FOB / CIF</span>
+                                        <span class="sh-stock-badge sh-stock-high">
+                                            <i class="bi bi-check-circle-fill me-1"></i>High Stock
+                                        </span>
                                     </div>
-                                    <div class="d-flex align-items-center justify-content-between flex-wrap gap-1 small mb-1" style="font-size: 0.74rem;">
+                                    <div class="d-flex align-items-center justify-content-between flex-wrap gap-1 small my-1" style="font-size: 0.74rem;">
                                         <span class="text-muted"><i class="bi bi-box-seam text-success me-1"></i>Available</span>
-                                        <span class="sh-stock-qty">100,000 MT Spot</span>
+                                        <span class="sh-stock-qty fw-semibold">100,000 MT Spot</span>
                                     </div>
                                     <div class="mt-auto pt-2">
                                         <button class="sh-card-cart-btn btn-add-cart w-100" data-name="Brazilian Non-GMO Soybeans" data-price="315" data-unit="MT" data-image="{{ asset('img/service-1.jpg') }}" data-origin="Mato Grosso">
@@ -3221,17 +3234,31 @@
                                     <img src="{{ asset('img/service-2.jpg') }}" alt="Refined Cane Sugar ICUMSA 45" loading="lazy" decoding="async">
                                     <span class="sh-badge-sale">EXPORT LOT</span>
                                 </div>
-                                <div class="sh-card-body">
+                                <div class="sh-card-body d-flex flex-column p-3">
+                                    <div class="text-uppercase fw-semibold text-muted mb-1" style="font-size: 0.68rem; letter-spacing: 0.6px;">Sugar &amp; Ethanol</div>
                                     <h6 class="sh-card-name mb-0">Refined Cane Sugar (ICUMSA 45)</h6>
-                                    <div class="d-flex align-items-center justify-content-between flex-wrap gap-1 py-1 border-top border-secondary border-opacity-10 mt-1">
+                                    <div class="d-flex align-items-center justify-content-between mt-2 pt-1">
+                                        <div class="sh-card-price my-0">
+                                            <span class="price-now text-success fw-bold" style="font-size: 1.05rem;">$465.00</span>
+                                            <span class="text-muted small">/ MT</span>
+                                        </div>
+                                        <div class="d-flex align-items-center gap-1" style="font-size: 0.74rem;">
+                                            <span class="text-warning"><i class="bi bi-star-fill"></i></span>
+                                            <span class="fw-bold text-body-secondary">4.9</span>
+                                            <span class="text-muted">(62)</span>
+                                        </div>
+                                    </div>
+                                    <div class="d-flex align-items-center justify-content-between flex-wrap gap-1 py-1 border-top border-secondary border-opacity-10 mt-2">
                                         <span class="sh-badge-sgs">
                                             <i class="bi bi-patch-check-fill me-1"></i>SGS Assayed
                                         </span>
-                                        <span class="sh-stock-badge sh-stock-high">FOB / CIF</span>
+                                        <span class="sh-stock-badge sh-stock-high">
+                                            <i class="bi bi-check-circle-fill me-1"></i>High Stock
+                                        </span>
                                     </div>
-                                    <div class="d-flex align-items-center justify-content-between flex-wrap gap-1 small mb-1" style="font-size: 0.74rem;">
+                                    <div class="d-flex align-items-center justify-content-between flex-wrap gap-1 small my-1" style="font-size: 0.74rem;">
                                         <span class="text-muted"><i class="bi bi-box-seam text-success me-1"></i>Available</span>
-                                        <span class="sh-stock-qty">50,000 MT Vessel</span>
+                                        <span class="sh-stock-qty fw-semibold">50,000 MT Vessel</span>
                                     </div>
                                     <div class="mt-auto pt-2">
                                         <button class="sh-card-cart-btn btn-add-cart w-100" data-name="Refined Cane Sugar (ICUMSA 45)" data-price="465" data-unit="MT" data-image="{{ asset('img/service-2.jpg') }}" data-origin="São Paulo">
@@ -3247,17 +3274,31 @@
                                     <img src="{{ asset('img/service-3.jpg') }}" alt="Yellow Corn Maize Grade 2" loading="lazy" decoding="async">
                                     <span class="sh-badge-new">NEW CROP</span>
                                 </div>
-                                <div class="sh-card-body">
+                                <div class="sh-card-body d-flex flex-column p-3">
+                                    <div class="text-uppercase fw-semibold text-muted mb-1" style="font-size: 0.68rem; letter-spacing: 0.6px;">Grains &amp; Rice</div>
                                     <h6 class="sh-card-name mb-0">Yellow Corn (Maize Grade 2)</h6>
-                                    <div class="d-flex align-items-center justify-content-between flex-wrap gap-1 py-1 border-top border-secondary border-opacity-10 mt-1">
+                                    <div class="d-flex align-items-center justify-content-between mt-2 pt-1">
+                                        <div class="sh-card-price my-0">
+                                            <span class="price-now text-success fw-bold" style="font-size: 1.05rem;">$415.00</span>
+                                            <span class="text-muted small">/ MT</span>
+                                        </div>
+                                        <div class="d-flex align-items-center gap-1" style="font-size: 0.74rem;">
+                                            <span class="text-warning"><i class="bi bi-star-fill"></i></span>
+                                            <span class="fw-bold text-body-secondary">4.8</span>
+                                            <span class="text-muted">(35)</span>
+                                        </div>
+                                    </div>
+                                    <div class="d-flex align-items-center justify-content-between flex-wrap gap-1 py-1 border-top border-secondary border-opacity-10 mt-2">
                                         <span class="sh-badge-sgs">
                                             <i class="bi bi-patch-check-fill me-1"></i>SGS Assayed
                                         </span>
-                                        <span class="sh-stock-badge sh-stock-high">FOB / CIF</span>
+                                        <span class="sh-stock-badge sh-stock-high">
+                                            <i class="bi bi-check-circle-fill me-1"></i>High Stock
+                                        </span>
                                     </div>
-                                    <div class="d-flex align-items-center justify-content-between flex-wrap gap-1 small mb-1" style="font-size: 0.74rem;">
+                                    <div class="d-flex align-items-center justify-content-between flex-wrap gap-1 small my-1" style="font-size: 0.74rem;">
                                         <span class="text-muted"><i class="bi bi-box-seam text-success me-1"></i>Available</span>
-                                        <span class="sh-stock-qty">75,000 MT Spot</span>
+                                        <span class="sh-stock-qty fw-semibold">75,000 MT Spot</span>
                                     </div>
                                     <div class="mt-auto pt-2">
                                         <button class="sh-card-cart-btn btn-add-cart w-100" data-name="Yellow Corn (Maize Grade 2)" data-price="415" data-unit="MT" data-image="{{ asset('img/service-3.jpg') }}" data-origin="Goiás">
@@ -3273,20 +3314,34 @@
                                     <img src="{{ asset('img/service-5.jpg') }}" alt="Arabica Green Coffee Beans" loading="lazy" decoding="async">
                                     <span class="sh-badge-sale">SPECIALTY</span>
                                 </div>
-                                <div class="sh-card-body">
+                                <div class="sh-card-body d-flex flex-column p-3">
+                                    <div class="text-uppercase fw-semibold text-muted mb-1" style="font-size: 0.68rem; letter-spacing: 0.6px;">Spices &amp; Specialty</div>
                                     <h6 class="sh-card-name mb-0">Arabica Green Coffee Beans</h6>
-                                    <div class="d-flex align-items-center justify-content-between flex-wrap gap-1 py-1 border-top border-secondary border-opacity-10 mt-1">
+                                    <div class="d-flex align-items-center justify-content-between mt-2 pt-1">
+                                        <div class="sh-card-price my-0">
+                                            <span class="price-now text-success fw-bold" style="font-size: 1.05rem;">$4,250.00</span>
+                                            <span class="text-muted small">/ MT</span>
+                                        </div>
+                                        <div class="d-flex align-items-center gap-1" style="font-size: 0.74rem;">
+                                            <span class="text-warning"><i class="bi bi-star-fill"></i></span>
+                                            <span class="fw-bold text-body-secondary">5.0</span>
+                                            <span class="text-muted">(29)</span>
+                                        </div>
+                                    </div>
+                                    <div class="d-flex align-items-center justify-content-between flex-wrap gap-1 py-1 border-top border-secondary border-opacity-10 mt-2">
                                         <span class="sh-badge-sgs">
                                             <i class="bi bi-patch-check-fill me-1"></i>SGS Assayed
                                         </span>
-                                        <span class="sh-stock-badge sh-stock-high">FOB / CIF</span>
+                                        <span class="sh-stock-badge sh-stock-high">
+                                            <i class="bi bi-check-circle-fill me-1"></i>High Stock
+                                        </span>
                                     </div>
-                                    <div class="d-flex align-items-center justify-content-between flex-wrap gap-1 small mb-1" style="font-size: 0.74rem;">
+                                    <div class="d-flex align-items-center justify-content-between flex-wrap gap-1 small my-1" style="font-size: 0.74rem;">
                                         <span class="text-muted"><i class="bi bi-box-seam text-success me-1"></i>Available</span>
-                                        <span class="sh-stock-qty">25,000 Bags Specialty</span>
+                                        <span class="sh-stock-qty fw-semibold">12,000 MT Spot</span>
                                     </div>
                                     <div class="mt-auto pt-2">
-                                        <button class="sh-card-cart-btn btn-add-cart w-100" data-name="Arabica Green Coffee Beans" data-price="9850" data-unit="MT" data-image="{{ asset('img/service-5.jpg') }}" data-origin="Minas Gerais">
+                                        <button class="sh-card-cart-btn btn-add-cart w-100" data-name="Arabica Green Coffee Beans" data-price="4250" data-unit="MT" data-image="{{ asset('img/service-5.jpg') }}" data-origin="Minas Gerais">
                                             <i class="bi bi-bag-plus"></i> Add to Cart
                                         </button>
                                     </div>
@@ -4905,6 +4960,23 @@
                 }, 3800);
             }
             window.triggerToast = triggerToast;
+
+            // Immediate Login or Action Feedback Display
+            try {
+                var pendingLoginMsg = sessionStorage.getItem('sh_login_toast');
+                if (pendingLoginMsg) {
+                    sessionStorage.removeItem('sh_login_toast');
+                    setTimeout(function() {
+                        triggerToast(pendingLoginMsg, 0, 'Welcome Back', 'success');
+                    }, 350);
+                }
+            } catch (e) {}
+
+            @if(session('toast_success'))
+                setTimeout(function() {
+                    triggerToast("{{ session('toast_success') }}", 0, 'Welcome Back', 'success');
+                }, 350);
+            @endif
 
             // Universal In-Frame Confirmation Helper (Replaces window.confirm)
             window.showUniversalConfirm = function(options) {

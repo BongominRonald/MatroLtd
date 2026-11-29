@@ -332,21 +332,31 @@ loginForm.addEventListener('submit', async (e) => {
         }
 
         lockoutNotice.style.display = 'none';
+        btnLogin.textContent = '✓ Signed In!';
+        btnLogin.style.background = '#15803d';
+        btnLogin.style.borderColor = '#15803d';
+        btnLogin.style.color = '#ffffff';
         showToast(data.message || 'Welcome back! You have signed in successfully.', 'success');
-        displayActiveSession(data.username || username, data.redirect_url);
-
-        if (data.redirect_url) {
-            setTimeout(() => {
-                window.location.href = data.redirect_url;
-            }, 900);
+        
+        try {
+            sessionStorage.setItem('sh_login_toast', data.message || ('Welcome back, ' + (data.username || username) + '! You are signed in.'));
+        } catch (e) {
+            // sessionStorage fallback
         }
+
+        const targetUrl = data.redirect_url || '/';
+        setTimeout(() => {
+            window.location.href = targetUrl;
+        }, 500);
     } catch {
         showToast('Unable to connect to the server. Please check your internet connection and try again.', 'error');
-    } finally {
-        if (lockoutNotice.style.display === 'none') {
-            btnLogin.disabled = false;
-        }
+        btnLogin.disabled = false;
         btnLogin.textContent = 'Login';
+    } finally {
+        if (lockoutNotice.style.display === 'none' && !btnLogin.textContent.includes('✓')) {
+            btnLogin.disabled = false;
+            btnLogin.textContent = 'Login';
+        }
     }
 });
 
