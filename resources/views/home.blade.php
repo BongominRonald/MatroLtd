@@ -58,8 +58,8 @@
     <link rel="stylesheet" href="{{ asset('lib/boxicons/boxicons.min.css') }}">
     <link rel="stylesheet" href="{{ asset('fonts/comic-relief.css') }}">
     <link rel="stylesheet" href="{{ asset('fonts/open-sans.css') }}">
-    <link rel="stylesheet" href="{{ asset('css/auth.css') }}?v=4.6">
-    <link rel="stylesheet" href="{{ asset('style.css') }}?v=4.6">
+    <link rel="stylesheet" href="{{ asset('css/auth.css') }}?v=4.7">
+    <link rel="stylesheet" href="{{ asset('style.css') }}?v=4.7">
 </head>
 
 <body>
@@ -130,8 +130,7 @@
                     </div>
 
                     <div class="logreg-link animation" style="--li: 0.4s; --lo: 0.1s;">
-                        <p>Don't have an account?</p>
-                        <a href="javascript:void(0)" class="SignUpLink">Sign Up</a>
+                        <p>Don't have an account? <a href="javascript:void(0)" class="SignUpLink">Sign&nbsp;Up</a></p>
                     </div>
                 </form>
             </div>
@@ -211,13 +210,12 @@
                                 <path fill="#FBBC05" d="M5.28 14.27c-.25-.72-.38-1.49-.38-2.27s.13-1.55.38-2.27V6.58H1.25C.45 8.18 0 9.99 0 12s.45 3.82 1.25 5.42l4.03-3.15z"/>
                                 <path fill="#EA4335" d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.33 0 3.26 2.64 1.25 6.58l4.03 3.15c.95-2.83 3.6-4.98 6.72-4.98z"/>
                             </svg>
-                            <span>Sign up with Google</span>
+                            <span>Sign&nbsp;up with Google</span>
                         </a>
                     </div>
 
                     <div class="logreg-link animation" style="--li: 0.48s; --lo: 0.1s;">
-                        <p>Already have an account?</p>
-                        <a href="javascript:void(0)" class="SignInLink">Sign In</a>
+                        <p>Already have an account? <a href="javascript:void(0)" class="SignInLink">Sign&nbsp;In</a></p>
                     </div>
                 </form>
             </div>
@@ -255,8 +253,8 @@
         </div>
     </div>
 
-    <script src="{{ asset('js/auth.js') }}?v=4.6"></script>
-    <script src="{{ asset('script.js') }}?v=4.6"></script>
+    <script src="{{ asset('js/auth.js') }}?v=4.7"></script>
+    <script src="{{ asset('script.js') }}?v=4.7"></script>
 </body>
 
 </html>
