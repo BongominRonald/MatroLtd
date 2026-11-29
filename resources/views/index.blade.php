@@ -243,6 +243,50 @@
             --bs-link-color: #5e8024;
         }
 
+        /* Clean, Modern Proportional Typography - Reduced Size & Enhanced Whitespace */
+        body {
+            font-size: 0.92rem;
+            line-height: 1.55;
+            letter-spacing: -0.01em;
+        }
+
+        h1, .h1 {
+            font-size: clamp(1.65rem, 2.2vw + 0.5rem, 2.4rem) !important;
+            line-height: 1.2 !important;
+            letter-spacing: -0.025em;
+        }
+
+        h2, .h2, .sh-title {
+            font-size: clamp(1.25rem, 1.3vw + 0.4rem, 1.65rem) !important;
+            line-height: 1.25 !important;
+            letter-spacing: -0.02em;
+        }
+
+        h3, .h3 {
+            font-size: clamp(1.08rem, 0.9vw + 0.35rem, 1.3rem) !important;
+            line-height: 1.3 !important;
+        }
+
+        h4, .h4 {
+            font-size: 1.05rem !important;
+            line-height: 1.35 !important;
+        }
+
+        h5, .h5 {
+            font-size: 0.95rem !important;
+        }
+
+        h6, .h6 {
+            font-size: 0.88rem !important;
+        }
+
+        p.lead, .lead {
+            font-size: clamp(0.92rem, 0.35vw + 0.82rem, 1.05rem) !important;
+            line-height: 1.55 !important;
+            font-weight: 400 !important;
+            max-width: 680px;
+        }
+
         /* Universal Theme Visibility Helpers */
         .sh-text-title { color: var(--bs-emphasis-color) !important; }
         .sh-text-body { color: var(--bs-body-color) !important; }
@@ -1469,8 +1513,8 @@
         .sh-hero h1,
         .sh-hero h2.h1 {
             color: #fff;
-            font-size: clamp(2.2rem, 4.5vw + .5rem, 3.8rem);
-            line-height: 1.15;
+            font-size: clamp(1.65rem, 2.2vw + 0.5rem, 2.4rem);
+            line-height: 1.2;
             text-shadow: 0 2px 24px rgba(0, 0, 0, 0.6);
         }
         .sh-hero h1 span,
@@ -1479,7 +1523,8 @@
         }
         .sh-hero p.lead {
             color: rgba(255, 255, 255, 0.88);
-            font-size: clamp(1rem, .5vw + .85rem, 1.25rem);
+            font-size: clamp(0.92rem, 0.35vw + 0.82rem, 1.05rem);
+            line-height: 1.5;
         }
         .sh-hero-stats > div {
             border-left: 2px solid var(--sh-primary);
@@ -1717,116 +1762,15 @@
         .sh-eyebrow {
             color: var(--sh-primary);
             font-weight: 700;
-            letter-spacing: 2px;
+            letter-spacing: 1.5px;
             text-transform: uppercase;
-            font-size: 0.8rem;
+            font-size: 0.72rem;
             margin-bottom: .25rem;
         }
         .sh-title {
             font-weight: 800;
+            font-size: clamp(1.25rem, 1.3vw + 0.4rem, 1.65rem);
             color: var(--bs-emphasis-color);
-        }
-
-        /* ===== Category Cards (Harvest Categories / Agro Basins) ===== */
-        .sh-cat-card {
-            position: relative;
-            border-radius: 14px;
-            overflow: hidden;
-            height: 220px;
-            display: flex;
-            align-items: flex-end;
-            text-decoration: none;
-            border: 1px solid var(--bs-border-color);
-            box-shadow: 0 4px 14px rgba(0, 0, 0, 0.08);
-            transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.35s ease, border-color 0.3s ease;
-        }
-        .sh-cat-card:hover {
-            transform: translateY(-4px);
-            box-shadow: 0 12px 28px rgba(0, 0, 0, 0.25);
-            border-color: rgba(163, 230, 53, 0.55);
-        }
-        .sh-cat-card picture {
-            position: absolute;
-            inset: 0;
-            width: 100%;
-            height: 100%;
-            z-index: 1;
-            display: block;
-        }
-        .sh-cat-card img {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-            transition: transform .5s cubic-bezier(0.16, 1, 0.3, 1);
-            display: block;
-        }
-        .sh-cat-card:hover img {
-            transform: scale(1.08);
-        }
-        .sh-cat-card::before {
-            content: "";
-            position: absolute;
-            inset: 0;
-            background: linear-gradient(180deg, rgba(8, 10, 14, 0.15) 0%, rgba(8, 10, 14, 0.55) 45%, rgba(8, 10, 14, 0.92) 100%);
-            z-index: 2;
-            pointer-events: none;
-            transition: background 0.3s ease;
-        }
-        .sh-cat-card:hover::before {
-            background: linear-gradient(180deg, rgba(8, 10, 14, 0.25) 0%, rgba(8, 10, 14, 0.68) 45%, rgba(8, 10, 14, 0.96) 100%);
-        }
-        .sh-cat-card .label {
-            position: relative;
-            z-index: 3;
-            width: calc(100% - 1.2rem);
-            margin: 0.6rem;
-            padding: 0.75rem 1rem;
-            background: rgba(12, 14, 18, 0.88);
-            backdrop-filter: blur(10px);
-            -webkit-backdrop-filter: blur(10px);
-            border: 1px solid rgba(255, 255, 255, 0.16);
-            border-radius: 11px;
-            box-shadow: 0 4px 18px rgba(0, 0, 0, 0.65);
-            transition: background 0.3s ease, border-color 0.3s ease, transform 0.3s ease;
-            text-align: center;
-        }
-        .sh-cat-card:hover .label {
-            background: rgba(18, 22, 28, 0.95);
-            border-color: rgba(163, 230, 53, 0.5);
-            transform: translateY(-2px);
-        }
-        .sh-cat-card .label h5 {
-            font-weight: 800;
-            font-size: 1.02rem;
-            margin-bottom: 0;
-            color: #ffffff !important;
-            letter-spacing: -0.01em;
-            line-height: 1.25;
-            text-shadow: 0 1px 3px rgba(0, 0, 0, 0.95);
-        }
-        .sh-cat-card .label span {
-            color: #bef264 !important;
-            font-weight: 700;
-            font-size: .82rem;
-            letter-spacing: 0.02em;
-            display: block;
-            text-shadow: 0 1px 2px rgba(0, 0, 0, 0.95);
-        }
-        @media (max-width: 575.98px) {
-            .sh-cat-card {
-                height: 195px;
-            }
-            .sh-cat-card .label {
-                width: calc(100% - 0.8rem);
-                margin: 0.4rem;
-                padding: 0.65rem 0.75rem;
-            }
-            .sh-cat-card .label h5 {
-                font-size: 0.92rem;
-            }
-            .sh-cat-card .label span {
-                font-size: 0.75rem;
-            }
         }
 
         /* ===== Promo Banner ===== */
