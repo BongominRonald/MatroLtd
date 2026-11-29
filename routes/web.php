@@ -285,8 +285,21 @@ Route::get('/offline', function () {
 
     return response(file_get_contents($path), 200, [
         'Content-Type' => 'text/html; charset=utf-8',
+        'Cache-Control' => 'public, max-age=86400',
     ]);
 })->name('offline');
+
+Route::get('/offline.html', function () {
+    $path = public_path('offline.html');
+    if (! file_exists($path)) {
+        abort(404);
+    }
+
+    return response(file_get_contents($path), 200, [
+        'Content-Type' => 'text/html; charset=utf-8',
+        'Cache-Control' => 'public, max-age=86400',
+    ]);
+})->name('offline.html');
 
 // Session Management & Device Security Routes
 Route::get('/session/status', [SessionController::class, 'status'])->name('session.status');

@@ -55,7 +55,11 @@
       "dest": "/public/script.js"
     },
     {
-      "src": "/(.*\\.(?:ico|png|jpg|jpeg|svg|webp|css|js|woff|woff2|ttf|eot|gif|map|json|webmanifest))",
+      "src": "/offline.html",
+      "dest": "/public/offline.html"
+    },
+    {
+      "src": "/(.*\\.(?:ico|png|jpg|jpeg|svg|webp|css|js|woff|woff2|ttf|eot|gif|map|json|webmanifest|html))",
       "dest": "/public/$1"
     },
     {

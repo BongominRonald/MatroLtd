@@ -295,4 +295,17 @@ class ExampleTest extends TestCase
         $response->assertHeader('Content-Type', 'text/plain; charset=utf-8');
         $response->assertSee('google.com, pub-2252067205687343, DIRECT, f08c47fec0942fa0', false);
     }
+
+    public function test_offline_routes_serve_pwa_offline_page_successfully(): void
+    {
+        $offlineResp = $this->get('/offline');
+        $offlineResp->assertStatus(200);
+        $offlineResp->assertHeader('Content-Type', 'text/html; charset=utf-8');
+        $offlineResp->assertSee('Offline Mode');
+
+        $offlineHtmlResp = $this->get('/offline.html');
+        $offlineHtmlResp->assertStatus(200);
+        $offlineHtmlResp->assertHeader('Content-Type', 'text/html; charset=utf-8');
+        $offlineHtmlResp->assertSee('Offline Mode');
+    }
 }
