@@ -197,7 +197,9 @@
     <!-- Theme State Initializer (Fast, prevent flash) -->
     <script>
         try {
-            document.documentElement.setAttribute('data-theme', localStorage.getItem('sh-theme') || 'dark');
+            var savedTheme = localStorage.getItem('sh-theme') || 'dark';
+            document.documentElement.setAttribute('data-theme', savedTheme);
+            document.documentElement.setAttribute('data-bs-theme', savedTheme);
         } catch (e) {}
     </script>
 
@@ -282,6 +284,96 @@
             color: var(--bs-body-color) !important;
             border-color: var(--sh-primary) !important;
             box-shadow: 0 0 0 0.25rem rgba(120, 162, 47, 0.25) !important;
+        }
+
+        /* High-Contrast Product Stock & Quality Badges (Light & Dark Theme Visibility) */
+        .sh-stock-badge {
+            display: inline-flex;
+            align-items: center;
+            font-size: 0.68rem !important;
+            font-weight: 700 !important;
+            letter-spacing: 0.02em;
+            padding: 0.2rem 0.55rem !important;
+            border-radius: 50rem !important;
+            line-height: 1.2;
+            white-space: nowrap !important;
+            flex-shrink: 0;
+        }
+
+        .sh-stock-low {
+            background-color: #fef3c7 !important;
+            color: #92400e !important;
+            border: 1px solid #f59e0b !important;
+        }
+        html[data-theme="dark"] .sh-stock-low {
+            background-color: rgba(245, 158, 11, 0.22) !important;
+            color: #fbbf24 !important;
+            border: 1px solid rgba(245, 158, 11, 0.45) !important;
+        }
+
+        .sh-stock-high {
+            background-color: #dbeafe !important;
+            color: #1e40af !important;
+            border: 1px solid #60a5fa !important;
+        }
+        html[data-theme="dark"] .sh-stock-high {
+            background-color: rgba(59, 130, 246, 0.22) !important;
+            color: #60a5fa !important;
+            border: 1px solid rgba(59, 130, 246, 0.45) !important;
+        }
+
+        .sh-stock-preorder {
+            background-color: #f1f5f9 !important;
+            color: #334155 !important;
+            border: 1px solid #cbd5e1 !important;
+        }
+        html[data-theme="dark"] .sh-stock-preorder {
+            background-color: rgba(148, 163, 184, 0.2) !important;
+            color: #e2e8f0 !important;
+            border: 1px solid rgba(148, 163, 184, 0.35) !important;
+        }
+
+        .sh-badge-sgs {
+            display: inline-flex;
+            align-items: center;
+            font-size: 0.70rem !important;
+            font-weight: 700 !important;
+            padding: 0.2rem 0.55rem !important;
+            border-radius: 50rem !important;
+            background-color: #dcfce7 !important;
+            color: #14532d !important;
+            border: 1px solid #4ade80 !important;
+            line-height: 1.2;
+            white-space: nowrap !important;
+            flex-shrink: 0;
+        }
+        html[data-theme="dark"] .sh-badge-sgs {
+            background-color: rgba(34, 197, 94, 0.2) !important;
+            color: #4ade80 !important;
+            border: 1px solid rgba(34, 197, 94, 0.45) !important;
+        }
+
+        .sh-stock-qty {
+            font-weight: 700 !important;
+            color: #0f172a !important;
+        }
+        html[data-theme="dark"] .sh-stock-qty {
+            color: #f1f5f9 !important;
+        }
+
+        @media (max-width: 575.98px) {
+            .sh-card-body {
+                padding: 10px 10px 12px !important;
+                gap: 0.35rem !important;
+            }
+            .sh-stock-badge,
+            .sh-badge-sgs {
+                font-size: 0.64rem !important;
+                padding: 0.16rem 0.45rem !important;
+            }
+            .sh-card-name {
+                font-size: 0.88rem !important;
+            }
         }
         .sh-input::placeholder {
             color: var(--bs-secondary-color) !important;
@@ -2608,7 +2700,7 @@
                         </a>
                         <ul class="dropdown-menu shadow">
                             <li><a class="dropdown-item py-2" href="#about"><i class="bi bi-building text-success me-2"></i>About BRX Agro</a></li>
-                            <li><a class="dropdown-item py-2" href="#insights"><i class="bi bi-geo-alt text-success me-2"></i>Agro Basins &amp; Insights</a></li>
+                            <li><a class="dropdown-item py-2" href="#products"><i class="bi bi-grid text-success me-2"></i>Commodities Catalog</a></li>
                             <li><a class="dropdown-item py-2" href="#blog"><i class="bi bi-newspaper text-success me-2"></i>Market Blog</a></li>
                             <li><a class="dropdown-item py-2" href="#faq"><i class="bi bi-question-circle text-success me-2"></i>Frequently Asked Questions</a></li>
                             <li><hr class="dropdown-divider border-secondary my-1"></li>
@@ -3120,28 +3212,28 @@
                                             <span class="text-muted small">/ MT</span>
                                         @endif
                                     </div>
-                                    <div class="d-flex align-items-center justify-content-between text-muted small py-1 border-top border-secondary border-opacity-10 mt-1">
-                                        <span class="badge rounded-pill bg-success-subtle text-success border border-success-subtle px-2 py-1" style="font-size: 0.72rem; font-weight: 600;">
+                                    <div class="d-flex align-items-center justify-content-between flex-wrap gap-1 py-1 border-top border-secondary border-opacity-10 mt-1">
+                                        <span class="sh-badge-sgs">
                                             <i class="bi bi-patch-check-fill me-1"></i>SGS Assayed
                                         </span>
-                                        <!-- Inventory Stock Status: High / Low / In Stock -->
+                                        <!-- Inventory Stock Status: High / Low / Pre-Order -->
                                         @if($product->stock > 1000)
-                                            <span class="badge rounded-pill bg-primary-subtle text-primary border border-primary-subtle px-2 py-0.5" style="font-size: 0.70rem; font-weight: 600;">
+                                            <span class="sh-stock-badge sh-stock-high">
                                                 <i class="bi bi-check-circle-fill me-1"></i>High Stock
                                             </span>
                                         @elseif($product->stock > 0)
-                                            <span class="badge rounded-pill bg-warning-subtle text-warning-emphasis border border-warning-subtle px-2 py-0.5" style="font-size: 0.70rem; font-weight: 600;">
+                                            <span class="sh-stock-badge sh-stock-low">
                                                 <i class="bi bi-clock-history me-1"></i>Low Stock
                                             </span>
                                         @else
-                                            <span class="badge rounded-pill bg-secondary-subtle text-muted border border-secondary-subtle px-2 py-0.5" style="font-size: 0.70rem; font-weight: 600;">
+                                            <span class="sh-stock-badge sh-stock-preorder">
                                                 Pre-Order
                                             </span>
                                         @endif
                                     </div>
-                                    <div class="d-flex align-items-center justify-content-between text-muted small mb-1" style="font-size: 0.74rem;">
-                                        <span><i class="bi bi-box-seam text-success me-1"></i>Available</span>
-                                        <strong class="text-secondary">{{ number_format($product->stock) }} {{ $product->unit == 'Metric Ton' ? 'MT' : 'units' }}</strong>
+                                    <div class="d-flex align-items-center justify-content-between flex-wrap gap-1 small mb-1" style="font-size: 0.74rem;">
+                                        <span class="text-muted"><i class="bi bi-box-seam text-success me-1"></i>Available</span>
+                                        <span class="sh-stock-qty">{{ number_format($product->stock) }} {{ $product->unit == 'Metric Ton' ? 'MT' : 'units' }}</span>
                                     </div>
                                     <div class="mt-auto pt-2">
                                         <button type="button" class="sh-card-cart-btn btn-add-cart w-100" data-name="{{ $product->name }}" data-price="{{ (float)$product->price }}" data-unit="{{ $product->unit ?? 'MT' }}" data-image="{{ asset($product->image ?: 'img/service-1.jpg') }}" data-origin="{{ $product->origin ?? 'Brazil' }}">
@@ -3161,15 +3253,15 @@
                                 </div>
                                 <div class="sh-card-body">
                                     <h6 class="sh-card-name mb-0">Brazilian Non-GMO Soybeans</h6>
-                                    <div class="d-flex align-items-center justify-content-between text-muted small py-1 border-top border-secondary border-opacity-10 mt-1">
-                                        <span class="badge rounded-pill bg-success-subtle text-success border border-success-subtle px-2 py-1" style="font-size: 0.72rem; font-weight: 600;">
+                                    <div class="d-flex align-items-center justify-content-between flex-wrap gap-1 py-1 border-top border-secondary border-opacity-10 mt-1">
+                                        <span class="sh-badge-sgs">
                                             <i class="bi bi-patch-check-fill me-1"></i>SGS Assayed
                                         </span>
-                                        <span class="small text-muted" style="font-size: 0.72rem;">FOB / CIF</span>
+                                        <span class="sh-stock-badge sh-stock-high">FOB / CIF</span>
                                     </div>
-                                    <div class="d-flex align-items-center justify-content-between text-muted small mb-1" style="font-size: 0.74rem;">
-                                        <span><i class="bi bi-box-seam text-success me-1"></i>Available</span>
-                                        <strong class="text-secondary">100,000 MT Spot</strong>
+                                    <div class="d-flex align-items-center justify-content-between flex-wrap gap-1 small mb-1" style="font-size: 0.74rem;">
+                                        <span class="text-muted"><i class="bi bi-box-seam text-success me-1"></i>Available</span>
+                                        <span class="sh-stock-qty">100,000 MT Spot</span>
                                     </div>
                                     <div class="mt-auto pt-2">
                                         <button class="sh-card-cart-btn btn-add-cart w-100" data-name="Brazilian Non-GMO Soybeans" data-price="315" data-unit="MT" data-image="{{ asset('img/service-1.jpg') }}" data-origin="Mato Grosso">
@@ -3187,15 +3279,15 @@
                                 </div>
                                 <div class="sh-card-body">
                                     <h6 class="sh-card-name mb-0">Refined Cane Sugar (ICUMSA 45)</h6>
-                                    <div class="d-flex align-items-center justify-content-between text-muted small py-1 border-top border-secondary border-opacity-10 mt-1">
-                                        <span class="badge rounded-pill bg-success-subtle text-success border border-success-subtle px-2 py-1" style="font-size: 0.72rem; font-weight: 600;">
+                                    <div class="d-flex align-items-center justify-content-between flex-wrap gap-1 py-1 border-top border-secondary border-opacity-10 mt-1">
+                                        <span class="sh-badge-sgs">
                                             <i class="bi bi-patch-check-fill me-1"></i>SGS Assayed
                                         </span>
-                                        <span class="small text-muted" style="font-size: 0.72rem;">FOB / CIF</span>
+                                        <span class="sh-stock-badge sh-stock-high">FOB / CIF</span>
                                     </div>
-                                    <div class="d-flex align-items-center justify-content-between text-muted small mb-1" style="font-size: 0.74rem;">
-                                        <span><i class="bi bi-box-seam text-success me-1"></i>Available</span>
-                                        <strong class="text-secondary">50,000 MT Vessel</strong>
+                                    <div class="d-flex align-items-center justify-content-between flex-wrap gap-1 small mb-1" style="font-size: 0.74rem;">
+                                        <span class="text-muted"><i class="bi bi-box-seam text-success me-1"></i>Available</span>
+                                        <span class="sh-stock-qty">50,000 MT Vessel</span>
                                     </div>
                                     <div class="mt-auto pt-2">
                                         <button class="sh-card-cart-btn btn-add-cart w-100" data-name="Refined Cane Sugar (ICUMSA 45)" data-price="465" data-unit="MT" data-image="{{ asset('img/service-2.jpg') }}" data-origin="São Paulo">
@@ -3213,15 +3305,15 @@
                                 </div>
                                 <div class="sh-card-body">
                                     <h6 class="sh-card-name mb-0">Yellow Corn (Maize Grade 2)</h6>
-                                    <div class="d-flex align-items-center justify-content-between text-muted small py-1 border-top border-secondary border-opacity-10 mt-1">
-                                        <span class="badge rounded-pill bg-success-subtle text-success border border-success-subtle px-2 py-1" style="font-size: 0.72rem; font-weight: 600;">
+                                    <div class="d-flex align-items-center justify-content-between flex-wrap gap-1 py-1 border-top border-secondary border-opacity-10 mt-1">
+                                        <span class="sh-badge-sgs">
                                             <i class="bi bi-patch-check-fill me-1"></i>SGS Assayed
                                         </span>
-                                        <span class="small text-muted" style="font-size: 0.72rem;">FOB / CIF</span>
+                                        <span class="sh-stock-badge sh-stock-high">FOB / CIF</span>
                                     </div>
-                                    <div class="d-flex align-items-center justify-content-between text-muted small mb-1" style="font-size: 0.74rem;">
-                                        <span><i class="bi bi-box-seam text-success me-1"></i>Available</span>
-                                        <strong class="text-secondary">75,000 MT Spot</strong>
+                                    <div class="d-flex align-items-center justify-content-between flex-wrap gap-1 small mb-1" style="font-size: 0.74rem;">
+                                        <span class="text-muted"><i class="bi bi-box-seam text-success me-1"></i>Available</span>
+                                        <span class="sh-stock-qty">75,000 MT Spot</span>
                                     </div>
                                     <div class="mt-auto pt-2">
                                         <button class="sh-card-cart-btn btn-add-cart w-100" data-name="Yellow Corn (Maize Grade 2)" data-price="415" data-unit="MT" data-image="{{ asset('img/service-3.jpg') }}" data-origin="Goiás">
@@ -3239,15 +3331,15 @@
                                 </div>
                                 <div class="sh-card-body">
                                     <h6 class="sh-card-name mb-0">Arabica Green Coffee Beans</h6>
-                                    <div class="d-flex align-items-center justify-content-between text-muted small py-1 border-top border-secondary border-opacity-10 mt-1">
-                                        <span class="badge rounded-pill bg-success-subtle text-success border border-success-subtle px-2 py-1" style="font-size: 0.72rem; font-weight: 600;">
+                                    <div class="d-flex align-items-center justify-content-between flex-wrap gap-1 py-1 border-top border-secondary border-opacity-10 mt-1">
+                                        <span class="sh-badge-sgs">
                                             <i class="bi bi-patch-check-fill me-1"></i>SGS Assayed
                                         </span>
-                                        <span class="small text-muted" style="font-size: 0.72rem;">FOB / CIF</span>
+                                        <span class="sh-stock-badge sh-stock-high">FOB / CIF</span>
                                     </div>
-                                    <div class="d-flex align-items-center justify-content-between text-muted small mb-1" style="font-size: 0.74rem;">
-                                        <span><i class="bi bi-box-seam text-success me-1"></i>Available</span>
-                                        <strong class="text-secondary">25,000 Bags Specialty</strong>
+                                    <div class="d-flex align-items-center justify-content-between flex-wrap gap-1 small mb-1" style="font-size: 0.74rem;">
+                                        <span class="text-muted"><i class="bi bi-box-seam text-success me-1"></i>Available</span>
+                                        <span class="sh-stock-qty">25,000 Bags Specialty</span>
                                     </div>
                                     <div class="mt-auto pt-2">
                                         <button class="sh-card-cart-btn btn-add-cart w-100" data-name="Arabica Green Coffee Beans" data-price="9850" data-unit="MT" data-image="{{ asset('img/service-5.jpg') }}" data-origin="Minas Gerais">
@@ -3280,107 +3372,7 @@
             </div>
         @endif
 
-        <!-- 6. CATEGORY CARDS & BASIN INSIGHTS -->
-        <section class="py-5 py-lg-6" id="insights" style="background: var(--sh-surface-alt); border-top: 1px solid var(--bs-border-color); border-bottom: 1px solid var(--bs-border-color);">
-            <div class="container py-3">
-                <div class="d-flex justify-content-between align-items-end mb-4 mb-md-5 flex-wrap gap-3">
-                    <div>
-                        <div class="sh-eyebrow">Agro Basins</div>
-                        <h2 class="sh-title mb-0">Harvest Categories</h2>
-                    </div>
-                </div>
-                <div class="row g-3 g-md-4">
-                    <div class="col-6 col-md-3">
-                        <a href="#products" class="sh-cat-card" onclick="$('.agro-filter-btn[data-filter=\'Grains & Rice\']').click();">
-                            <picture>
-                                <source srcset="{{ asset('img/white-rice.webp') }}" type="image/webp">
-                                <img src="{{ asset('img/white-rice.jpg') }}" alt="Grains & Rice" loading="lazy" decoding="async">
-                            </picture>
-                            <div class="label">
-                                <h5 class="mb-0">Grains &amp; Rice</h5>
-                            </div>
-                        </a>
-                    </div>
-                    <div class="col-6 col-md-3">
-                        <a href="#products" class="sh-cat-card" onclick="$('.agro-filter-btn[data-filter=\'Oil & Sugar\']').click();">
-                            <picture>
-                                <source srcset="{{ asset('img/sunflower-oil.webp') }}" type="image/webp">
-                                <img src="{{ asset('img/sunflower-oil.jpg') }}" alt="Cooking Oils & Sugar" loading="lazy" decoding="async">
-                            </picture>
-                            <div class="label">
-                                <h5 class="mb-0">Cooking Oils &amp; Sugar</h5>
-                            </div>
-                        </a>
-                    </div>
-                    <div class="col-6 col-md-3">
-                        <a href="#products" class="sh-cat-card" onclick="$('.agro-filter-btn[data-filter=\'Poultry & Meat\']').click();">
-                            <picture>
-                                <source srcset="{{ asset('img/chicken-meat.webp') }}" type="image/webp">
-                                <img src="{{ asset('img/chicken-meat.jpg') }}" alt="Poultry & Chicken" loading="lazy" decoding="async">
-                            </picture>
-                            <div class="label">
-                                <h5 class="mb-0">Poultry &amp; Halal Meat</h5>
-                            </div>
-                        </a>
-                    </div>
-                    <div class="col-6 col-md-3">
-                        <a href="#products" class="sh-cat-card" onclick="$('.agro-filter-btn[data-filter=\'Meat & Seafood\']').click();">
-                            <picture>
-                                <source srcset="{{ asset('img/beef-meat.webp') }}" type="image/webp">
-                                <img src="{{ asset('img/beef-meat.jpg') }}" alt="Beef & Seafood" loading="lazy" decoding="async">
-                            </picture>
-                            <div class="label">
-                                <h5 class="mb-0">Beef &amp; Seafood</h5>
-                            </div>
-                        </a>
-                    </div>
-                    <div class="col-6 col-md-3">
-                        <a href="#products" class="sh-cat-card" onclick="$('.agro-filter-btn[data-filter=\'Nuts & Seeds\']').click();">
-                            <picture>
-                                <source srcset="{{ asset('img/almonds-nuts.webp') }}" type="image/webp">
-                                <img src="{{ asset('img/almonds-nuts.jpg') }}" alt="Almonds, Cashews & Brazil Nuts" loading="lazy" decoding="async">
-                            </picture>
-                            <div class="label">
-                                <h5 class="mb-0">Nuts &amp; Kernels</h5>
-                            </div>
-                        </a>
-                    </div>
-                    <div class="col-6 col-md-3">
-                        <a href="#products" class="sh-cat-card" onclick="$('.agro-filter-btn[data-filter=\'Lentils & Pulses\']').click();">
-                            <picture>
-                                <source srcset="{{ asset('img/green-mung-beans.webp') }}" type="image/webp">
-                                <img src="{{ asset('img/green-mung-beans.jpg') }}" alt="Green Mung Beans & Pulses" loading="lazy" decoding="async">
-                            </picture>
-                            <div class="label">
-                                <h5 class="mb-0">Lentils &amp; Pulses</h5>
-                            </div>
-                        </a>
-                    </div>
-                    <div class="col-6 col-md-3">
-                        <a href="#products" class="sh-cat-card" onclick="$('.agro-filter-btn[data-filter=\'Spices & Specialty\']').click();">
-                            <picture>
-                                <source srcset="{{ asset('img/cardamom.webp') }}" type="image/webp">
-                                <img src="{{ asset('img/cardamom.jpg') }}" alt="Cardamom, Coffee & Spices" loading="lazy" decoding="async">
-                            </picture>
-                            <div class="label">
-                                <h5 class="mb-0">Spices &amp; Coffee</h5>
-                            </div>
-                        </a>
-                    </div>
-                    <div class="col-6 col-md-3">
-                        <a href="#products" class="sh-cat-card" onclick="$('.agro-filter-btn[data-filter=\'Dairy Products\']').click();">
-                            <picture>
-                                <source srcset="{{ asset('img/milk-powder.webp') }}" type="image/webp">
-                                <img src="{{ asset('img/milk-powder.jpg') }}" alt="Dairy Products" loading="lazy" decoding="async">
-                            </picture>
-                            <div class="label">
-                                <h5 class="mb-0">Dairy &amp; Milk Powder</h5>
-                            </div>
-                        </a>
-                    </div>
-                </div>
-            </div>
-        </section>
+
 
         <!-- 7. PROMO BANNER (Exact fume-main layout with Arovia color) -->
         <section class="py-5 py-lg-6">
@@ -3869,7 +3861,7 @@
                     <ul class="list-unstyled small mb-0">
                         <li class="mb-2"><a href="#about">About BRX Agro Global</a></li>
                         <li class="mb-2"><a href="#rfq-desk">Brazilian Trade Desk</a></li>
-                        <li class="mb-2"><a href="#insights">Agro Basins</a></li>
+                        <li class="mb-2"><a href="#products">Commodity Catalog</a></li>
                         <li class="mb-2"><a href="#rfq-desk">Contact Us</a></li>
                     </ul>
                 </div>
@@ -4881,6 +4873,7 @@
                     var current = root.getAttribute('data-theme') || 'dark';
                     var next = current === 'light' ? 'dark' : 'light';
                     root.setAttribute('data-theme', next);
+                    root.setAttribute('data-bs-theme', next);
                     try { localStorage.setItem('sh-theme', next); } catch (e) {}
                     updateThemeIcons();
                 });

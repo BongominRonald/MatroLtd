@@ -9,7 +9,9 @@
     <!-- Theme State Initializer (Fast, prevent theme flash) -->
     <script>
         try {
-            document.documentElement.setAttribute('data-theme', localStorage.getItem('sh-theme') || 'dark');
+            var savedTheme = localStorage.getItem('sh-theme') || 'dark';
+            document.documentElement.setAttribute('data-theme', savedTheme);
+            document.documentElement.setAttribute('data-bs-theme', savedTheme);
         } catch (e) {}
     </script>
     <title>{{ ($initialMode ?? 'login') === 'register' ? 'Register Buyer Account — BRX AGRO GLOBAL' : 'Sign In — BRX AGRO GLOBAL' }}</title>
@@ -58,8 +60,7 @@
     <link rel="stylesheet" href="{{ asset('lib/boxicons/boxicons.min.css') }}">
     <link rel="stylesheet" href="{{ asset('fonts/comic-relief.css') }}">
     <link rel="stylesheet" href="{{ asset('fonts/open-sans.css') }}">
-    <link rel="stylesheet" href="{{ asset('css/auth.css') }}?v=4.7">
-    <link rel="stylesheet" href="{{ asset('style.css') }}?v=4.7">
+    <link rel="stylesheet" href="{{ asset('css/auth.css') }}?v=4.8">
 </head>
 
 <body>
@@ -76,8 +77,8 @@
                 <i class='bx bx-left-arrow-alt'></i> Back to Homepage
             </a>
             <button type="button" class="theme-toggle-btn" id="themeToggleBtn" aria-label="Toggle dark/light theme" title="Toggle theme">
-                <i class='bx bx-sun theme-icon-sun'></i>
-                <i class='bx bx-moon theme-icon-moon'></i>
+                <i class='bx bxs-sun theme-icon-sun'></i>
+                <i class='bx bxs-moon theme-icon-moon'></i>
             </button>
         </div>
 
@@ -253,8 +254,7 @@
         </div>
     </div>
 
-    <script src="{{ asset('js/auth.js') }}?v=4.7"></script>
-    <script src="{{ asset('script.js') }}?v=4.7"></script>
+    <script src="{{ asset('js/auth.js') }}?v=4.8"></script>
 </body>
 
 </html>
