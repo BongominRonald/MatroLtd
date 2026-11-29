@@ -2824,29 +2824,25 @@
                             </picture>
                             <div class="sh-hero-scrim"></div>
                             <div class="container sh-hero-content">
-                                <div class="eyebrow mb-3">Maritime Logistics</div>
+                                <div class="eyebrow mb-3">Ocean Logistics</div>
                                 <h1 class="mb-4">Global Container Cargo &amp; <span style="color: var(--sh-primary);">Ocean Freight Direct</span></h1>
-                                <p class="lead mb-4">Direct container and bulk ocean logistics operating through Santos and Paranaguá terminals.</p>
+                                <p class="lead mb-4">Direct bulk and container shipping operating through Santos and Paranaguá deepwater terminals.</p>
                                 <div class="d-flex gap-3 flex-wrap">
-                                    <a href="#products" class="btn btn-sh-primary btn-lg">Explore Export Commodities</a>
-                                    <a href="#rfq-desk" class="btn btn-sh-outline-white btn-lg">Request Freight &amp; RFQ</a>
+                                    <a href="#products" class="btn btn-sh-primary btn-lg">Explore Products</a>
+                                    <a href="#rfq-desk" class="btn btn-sh-outline-white btn-lg">Request RFQ</a>
                                 </div>
                                 <div class="d-flex gap-4 mt-5 flex-wrap sh-hero-stats">
                                     <div>
                                         <div class="fs-4 fw-bold text-white">40ft &amp; 20ft</div>
-                                        <small class="text-white-50">Container Capacity</small>
+                                        <small class="text-white-50">Container Fleet</small>
                                     </div>
                                     <div>
                                         <div class="fs-4 fw-bold text-white">100% SGS</div>
-                                        <small class="text-white-50">Pre-Shipment Tested</small>
-                                    </div>
-                                    <div>
-                                        <div class="fs-4 fw-bold text-white">Zero Risk</div>
-                                        <small class="text-white-50">Global Port Discharge</small>
+                                        <small class="text-white-50">Quality Tested</small>
                                     </div>
                                     <div>
                                         <div class="fs-4 fw-bold text-white">Santos &amp; Paranaguá</div>
-                                        <small class="text-white-50">Deepwater Exit Ports</small>
+                                        <small class="text-white-50">Exit Terminals</small>
                                     </div>
                                 </div>
                             </div>
@@ -2864,34 +2860,30 @@
                             <div class="container sh-hero-content">
                                 <div class="eyebrow mb-3">Origin Sourcing</div>
                                 <h1 class="mb-4">From Brazilian Farms to <span style="color: var(--sh-primary);">Global Tables</span></h1>
-                                <p class="lead mb-4">Direct bulk origination of Brazilian non-GMO grains, sugar, and protein with certified SGS assays.</p>
+                                <p class="lead mb-4">Direct institutional supply of Brazilian non-GMO grains, sugar, and proteins worldwide.</p>
                                 <div class="d-flex gap-3 flex-wrap">
-                                    <a href="#products" class="btn btn-sh-primary btn-lg">Explore Agricultural Products</a>
-                                    <a href="#rfq-desk" class="btn btn-sh-outline-white btn-lg">Request Bulk RFQ</a>
+                                    <a href="#products" class="btn btn-sh-primary btn-lg">Explore Products</a>
+                                    <a href="#rfq-desk" class="btn btn-sh-outline-white btn-lg">Request RFQ</a>
                                 </div>
                                 <div class="d-flex gap-4 mt-5 flex-wrap sh-hero-stats">
                                     <div>
                                         <div class="fs-4 fw-bold text-white">{{ number_format($totalStock ?? 18500) }}+ MT</div>
-                                        <small class="text-white-50">Active Supply</small>
+                                        <small class="text-white-50">Active Volume</small>
                                     </div>
                                     <div>
                                         <div class="fs-4 fw-bold text-white">100% SGS</div>
-                                        <small class="text-white-50">Pre-Shipment Tested</small>
+                                        <small class="text-white-50">Assayed Lots</small>
                                     </div>
                                     <div>
-                                        <div class="fs-4 fw-bold text-white">Zero Risk</div>
-                                        <small class="text-white-50">Global Port Discharge</small>
-                                    </div>
-                                    <div>
-                                        <div class="fs-4 fw-bold text-white">Santos &amp; Paranaguá</div>
-                                        <small class="text-white-50">Deepwater Exit Ports</small>
+                                        <div class="fs-4 fw-bold text-white">CIF &amp; FOB</div>
+                                        <small class="text-white-50">Incoterms 2020</small>
                                     </div>
                                 </div>
                             </div>
                         </div>
                     </div>
 
-                    <!-- Slide 2: Certified Harvests & Direct Co-ops -->
+                    <!-- Slide 3: Certified Harvests & Direct Co-ops -->
                     <div class="carousel-item">
                         <div class="sh-hero-slide">
                             <picture>
@@ -2900,36 +2892,32 @@
                             </picture>
                             <div class="sh-hero-scrim"></div>
                             <div class="container sh-hero-content">
-                                <div class="eyebrow mb-3">Direct Farm Co-ops</div>
+                                <div class="eyebrow mb-3">Farm Cooperatives</div>
                                 <h1 class="mb-4">Source Certified Grains, <span style="color: var(--sh-primary);">Sugar &amp; Specialty</span></h1>
-                                <p class="lead mb-4">Direct farm cooperative sourcing across Mato Grosso, Paraná, and Goiás with full origin traceability.</p>
+                                <p class="lead mb-4">Direct farm cooperative contracts with full origin traceability across Brazil.</p>
                                 <div class="d-flex gap-3 flex-wrap">
-                                    <a href="#products" class="btn btn-sh-primary btn-lg">Explore Agricultural Products</a>
-                                    <a href="#rfq-desk" class="btn btn-sh-outline-white btn-lg">Request Bulk RFQ</a>
+                                    <a href="#products" class="btn btn-sh-primary btn-lg">Explore Products</a>
+                                    <a href="#rfq-desk" class="btn btn-sh-outline-white btn-lg">Request RFQ</a>
                                 </div>
                                 <div class="d-flex gap-4 mt-5 flex-wrap sh-hero-stats">
                                     <div>
                                         <div class="fs-4 fw-bold text-white">10 Sectors</div>
-                                        <small class="text-white-50">Commodity Categories</small>
+                                        <small class="text-white-50">Commodity Lines</small>
                                     </div>
                                     <div>
                                         <div class="fs-4 fw-bold text-white">FOB &amp; CIF</div>
-                                        <small class="text-white-50">Global IncoTerms</small>
+                                        <small class="text-white-50">Global Terms</small>
                                     </div>
                                     <div>
                                         <div class="fs-4 fw-bold text-white">&lt; 4 Hours</div>
-                                        <small class="text-white-50">Quote Turnaround</small>
-                                    </div>
-                                    <div>
-                                        <div class="fs-4 fw-bold text-white">USD / EUR / BRL</div>
-                                        <small class="text-white-50">Settlement Currency</small>
+                                        <small class="text-white-50">RFQ Response</small>
                                     </div>
                                 </div>
                             </div>
                         </div>
                     </div>
 
-                    <!-- Slide 3: Export Packaging, Cold Chain & 5 Continents -->
+                    <!-- Slide 4: Export Packaging, Cold Chain & 5 Continents -->
                     <div class="carousel-item">
                         <div class="sh-hero-slide">
                             <picture>
@@ -2940,27 +2928,23 @@
                             <div class="container sh-hero-content">
                                 <div class="eyebrow mb-3">Global Distribution</div>
                                 <h1 class="mb-4">Supplying Worldwide Across <span style="color: var(--sh-primary);">5 Continents</span></h1>
-                                <p class="lead mb-4">Flexible export packaging and temperature-controlled logistics delivered worldwide.</p>
+                                <p class="lead mb-4">Flexible bulk packaging and cold-chain logistics dispatched to international ports.</p>
                                 <div class="d-flex gap-3 flex-wrap">
-                                    <a href="#products" class="btn btn-sh-primary btn-lg">Explore All 20 Products</a>
-                                    <a href="#rfq-desk" class="btn btn-sh-outline-white btn-lg">Request Trade Desk RFQ</a>
+                                    <a href="#products" class="btn btn-sh-primary btn-lg">Explore Products</a>
+                                    <a href="#rfq-desk" class="btn btn-sh-outline-white btn-lg">Request RFQ</a>
                                 </div>
                                 <div class="d-flex gap-4 mt-5 flex-wrap sh-hero-stats">
                                     <div>
                                         <div class="fs-4 fw-bold text-white">5 Continents</div>
-                                        <small class="text-white-50">Global Distribution</small>
+                                        <small class="text-white-50">Global Reach</small>
                                     </div>
                                     <div>
                                         <div class="fs-4 fw-bold text-white">25kg - Bulk</div>
-                                        <small class="text-white-50">Customized Packaging</small>
+                                        <small class="text-white-50">Packaging Range</small>
                                     </div>
                                     <div>
                                         <div class="fs-4 fw-bold text-white">-18°C Reefer</div>
-                                        <small class="text-white-50">Cold Chain Integrity</small>
-                                    </div>
-                                    <div>
-                                        <div class="fs-4 fw-bold text-white">MAPA / SIF</div>
-                                        <small class="text-white-50">Sanitary Clearance</small>
+                                        <small class="text-white-50">Cold Chain</small>
                                     </div>
                                 </div>
                             </div>
@@ -2976,29 +2960,25 @@
                             </picture>
                             <div class="sh-hero-scrim"></div>
                             <div class="container sh-hero-content">
-                                <div class="eyebrow mb-3">Top Commodities</div>
+                                <div class="eyebrow mb-3">Fast-Track Commodities</div>
                                 <h1 class="mb-4">Top-Selling Sugar, Edible Oils &amp; <span style="color: var(--sh-primary);">Brazilian Long Grain Rice</span></h1>
-                                <p class="lead mb-4">Fast-track vessel allocations for refined sugar, cooking oils, and long-grain rice with SGS assays.</p>
+                                <p class="lead mb-4">High-demand export lines with verified SGS assays and priority vessel dispatch.</p>
                                 <div class="d-flex gap-3 flex-wrap">
-                                    <a href="#products" class="btn btn-sh-primary btn-lg">Order Top-Selling Commodities</a>
-                                    <a href="#rfq-desk" class="btn btn-sh-outline-white btn-lg">Instant Trade Desk RFQ</a>
+                                    <a href="#products" class="btn btn-sh-primary btn-lg">Explore Products</a>
+                                    <a href="#rfq-desk" class="btn btn-sh-outline-white btn-lg">Request RFQ</a>
                                 </div>
                                 <div class="d-flex gap-4 mt-5 flex-wrap sh-hero-stats">
                                     <div>
                                         <div class="fs-4 fw-bold text-white">6 Top Lines</div>
-                                        <small class="text-white-50">High Demand Exports</small>
-                                    </div>
-                                    <div>
-                                        <div class="fs-4 fw-bold text-white">$295 - $1,100</div>
-                                        <small class="text-white-50">Transparent Per MT</small>
+                                        <small class="text-white-50">High Demand</small>
                                     </div>
                                     <div>
                                         <div class="fs-4 fw-bold text-white">100% SGS</div>
-                                        <small class="text-white-50">Certified Quality</small>
+                                        <small class="text-white-50">Quality Tested</small>
                                     </div>
                                     <div>
                                         <div class="fs-4 fw-bold text-white">CIF &amp; FOB</div>
-                                        <small class="text-white-50">Global Port Delivery</small>
+                                        <small class="text-white-50">Port Delivery</small>
                                     </div>
                                 </div>
                             </div>

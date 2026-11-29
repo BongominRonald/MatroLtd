@@ -249,7 +249,7 @@ class ExampleTest extends TestCase
         $response->assertSee('Sunflower Oil');
         $response->assertSee('Soybean Oil');
         $response->assertSee('Corn Oil');
-        $response->assertSee('Palm Olein');
+        $response->assertSee('Palm Oil');
         $response->assertSee('Brazilian Long Grain White Rice');
 
         // Verify Hero Slide for Top-Selling Commodities

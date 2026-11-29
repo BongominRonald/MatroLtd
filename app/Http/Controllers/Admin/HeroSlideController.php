@@ -85,6 +85,14 @@ class HeroSlideController extends Controller
         return back()->with('status', "Carousel slide \"{$heroSlide->title}\" is now {$state}.");
     }
 
+    public function resetDefaults()
+    {
+        (new HeroSlideSeeder)->run();
+
+        return redirect()->route('admin.hero-slides.index')
+            ->with('status', 'All hero slides have been reset to clean, concise copy.');
+    }
+
     private function validateSlide(Request $request, ?HeroSlide $existingSlide = null): array
     {
         $validated = $request->validate([

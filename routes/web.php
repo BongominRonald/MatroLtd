@@ -612,6 +612,7 @@ Route::prefix('admin')->middleware(['auth', 'admin'])->name('admin.')->group(fun
     Route::resource('categories', CategoryController::class)->only(['index', 'store', 'update', 'destroy']);
 
     // Hero Carousel Slides Management
+    Route::post('hero-slides/reset-defaults', [HeroSlideController::class, 'resetDefaults'])->name('hero-slides.reset-defaults');
     Route::resource('hero-slides', HeroSlideController::class)->except(['show']);
     Route::post('hero-slides/{hero_slide}/toggle-active', [HeroSlideController::class, 'toggleActive'])->name('hero-slides.toggle-active');
 
