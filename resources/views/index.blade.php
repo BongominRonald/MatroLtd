@@ -1310,6 +1310,14 @@
             filter: none;
         }
 
+        /* ===== Whitespace & Section Spacing ===== */
+        @media (min-width: 992px) {
+            .py-lg-6 {
+                padding-top: 5.5rem !important;
+                padding-bottom: 5.5rem !important;
+            }
+        }
+
         /* ===== Hero Carousel ===== */
         .sh-hero {
             background: var(--sh-black);
@@ -1680,7 +1688,7 @@
             z-index: 3;
             width: calc(100% - 1.2rem);
             margin: 0.6rem;
-            padding: 0.85rem 1rem;
+            padding: 0.75rem 1rem;
             background: rgba(12, 14, 18, 0.88);
             backdrop-filter: blur(10px);
             -webkit-backdrop-filter: blur(10px);
@@ -1688,6 +1696,7 @@
             border-radius: 11px;
             box-shadow: 0 4px 18px rgba(0, 0, 0, 0.65);
             transition: background 0.3s ease, border-color 0.3s ease, transform 0.3s ease;
+            text-align: center;
         }
         .sh-cat-card:hover .label {
             background: rgba(18, 22, 28, 0.95);
@@ -1697,7 +1706,7 @@
         .sh-cat-card .label h5 {
             font-weight: 800;
             font-size: 1.02rem;
-            margin-bottom: .25rem;
+            margin-bottom: 0;
             color: #ffffff !important;
             letter-spacing: -0.01em;
             line-height: 1.25;
@@ -2836,9 +2845,9 @@
                             </picture>
                             <div class="sh-hero-scrim"></div>
                             <div class="container sh-hero-content">
-                                <div class="eyebrow mb-3">Maritime Logistics &amp; Deepwater Berths</div>
+                                <div class="eyebrow mb-3">Maritime Logistics</div>
                                 <h1 class="mb-4">Global Container Cargo &amp; <span style="color: var(--sh-primary);">Ocean Freight Direct</span></h1>
-                                <p class="lead mb-4">Direct containerized and bulk ocean logistics operating through Santos and Paranaguá terminals. Full-scale intermodal vessel loading, MAPA/SIF phytosanitary clearance, and guaranteed shipping schedules.</p>
+                                <p class="lead mb-4">Direct container and bulk ocean logistics operating through Santos and Paranaguá terminals.</p>
                                 <div class="d-flex gap-3 flex-wrap">
                                     <a href="#products" class="btn btn-sh-primary btn-lg">Explore Export Commodities</a>
                                     <a href="#rfq-desk" class="btn btn-sh-outline-white btn-lg">Request Freight &amp; RFQ</a>
@@ -2874,9 +2883,9 @@
                             </picture>
                             <div class="sh-hero-scrim"></div>
                             <div class="container sh-hero-content">
-                                <div class="eyebrow mb-3">Direct Harvest Basin Sourcing</div>
+                                <div class="eyebrow mb-3">Origin Sourcing</div>
                                 <h1 class="mb-4">From Brazilian Farms to <span style="color: var(--sh-primary);">Global Tables</span></h1>
-                                <p class="lead mb-4">Direct bulk origination of Brazilian Non-GMO Soybeans, Refined Cane Sugar (ICUMSA 45), Yellow Corn, Poultry, Meats, and Pulses. Backed by MAPA phytosanitary clearance, independent SGS assays, and certified origin discharge documentation.</p>
+                                <p class="lead mb-4">Direct bulk origination of Brazilian non-GMO grains, sugar, and protein with certified SGS assays.</p>
                                 <div class="d-flex gap-3 flex-wrap">
                                     <a href="#products" class="btn btn-sh-primary btn-lg">Explore Agricultural Products</a>
                                     <a href="#rfq-desk" class="btn btn-sh-outline-white btn-lg">Request Bulk RFQ</a>
@@ -2912,9 +2921,9 @@
                             </picture>
                             <div class="sh-hero-scrim"></div>
                             <div class="container sh-hero-content">
-                                <div class="eyebrow mb-3">Bulk Contracts &amp; Spot Lots</div>
+                                <div class="eyebrow mb-3">Direct Farm Co-ops</div>
                                 <h1 class="mb-4">Source Certified Grains, <span style="color: var(--sh-primary);">Sugar &amp; Specialty</span></h1>
-                                <p class="lead mb-4">Eliminate trading middlemen with accredited farm cooperatives across Mato Grosso, Paraná, and Goiás. Complete origin traceability and guaranteed international loading schedules.</p>
+                                <p class="lead mb-4">Direct farm cooperative sourcing across Mato Grosso, Paraná, and Goiás with full origin traceability.</p>
                                 <div class="d-flex gap-3 flex-wrap">
                                     <a href="#products" class="btn btn-sh-primary btn-lg">Explore Agricultural Products</a>
                                     <a href="#rfq-desk" class="btn btn-sh-outline-white btn-lg">Request Bulk RFQ</a>
@@ -2950,9 +2959,9 @@
                             </picture>
                             <div class="sh-hero-scrim"></div>
                             <div class="container sh-hero-content">
-                                <div class="eyebrow mb-3">Export Packaging &amp; Cold-Chain Fleet</div>
+                                <div class="eyebrow mb-3">Global Distribution</div>
                                 <h1 class="mb-4">Supplying Worldwide Across <span style="color: var(--sh-primary);">5 Continents</span></h1>
-                                <p class="lead mb-4">From 25kg / 50kg multi-wall bags and bulk container liners to -18°C refrigerated containers. Certified supply chains across Poultry, Meats, Dairy, Pulses, Grains, Sugar, Spices, and Fresh Fruits with 24/7 Trade Desk support.</p>
+                                <p class="lead mb-4">Flexible export packaging and temperature-controlled logistics delivered worldwide.</p>
                                 <div class="d-flex gap-3 flex-wrap">
                                     <a href="#products" class="btn btn-sh-primary btn-lg">Explore All 20 Products</a>
                                     <a href="#rfq-desk" class="btn btn-sh-outline-white btn-lg">Request Trade Desk RFQ</a>
@@ -2988,9 +2997,9 @@
                             </picture>
                             <div class="sh-hero-scrim"></div>
                             <div class="container sh-hero-content">
-                                <div class="eyebrow mb-3">🔥 Top-Selling Fast-Track Commodities</div>
+                                <div class="eyebrow mb-3">Top Commodities</div>
                                 <h1 class="mb-4">Top-Selling Sugar, Edible Oils &amp; <span style="color: var(--sh-primary);">Brazilian Long Grain Rice</span></h1>
-                                <p class="lead mb-4">Direct container vessel and breakbulk origination for high-demand export lines: Refined Sugar ICUMSA 45 ($465/MT), Refined Sunflower Oil ($915/MT), Pure Soybean Oil ($950/MT), Corn Oil ($1,100/MT), Palm Olein Oil ($920/MT), and Type 1 White Rice ($295/MT). Full SGS &amp; MAPA assay guarantees.</p>
+                                <p class="lead mb-4">Fast-track vessel allocations for refined sugar, cooking oils, and long-grain rice with SGS assays.</p>
                                 <div class="d-flex gap-3 flex-wrap">
                                     <a href="#products" class="btn btn-sh-primary btn-lg">Order Top-Selling Commodities</a>
                                     <a href="#rfq-desk" class="btn btn-sh-outline-white btn-lg">Instant Trade Desk RFQ</a>
@@ -3084,11 +3093,11 @@
         </section>
 
         <!-- 3. SEARCH BAR STRIP (Under Hero, exact fume-main layout) -->
-        <section class="py-4" style="background: var(--sh-surface-alt); border-bottom: 1px solid var(--bs-border-color);">
+        <section class="py-4 py-md-5" style="background: var(--sh-surface-alt); border-bottom: 1px solid var(--bs-border-color);">
             <div class="container">
                 <form id="quickSearchForm" action="#products" method="GET" class="mx-auto" style="max-width: 620px;">
                     <div class="input-group position-relative shadow-sm">
-                        <input type="text" id="quickSearchInput" class="form-control form-control-lg sh-input" placeholder="Search Brazilian commodities, grades, harvest basins..." style="border-radius: 8px 0 0 8px; font-size: 1rem;">
+                        <input type="text" id="quickSearchInput" class="form-control form-control-lg sh-input" placeholder="Search commodities (e.g. Sugar, Soybeans, Corn)..." style="border-radius: 8px 0 0 8px; font-size: 1rem;">
                         <button type="submit" class="btn btn-sh-primary btn-lg" style="border-radius: 0 8px 8px 0;">
                             <i class="bi bi-search"></i> Search
                         </button>
@@ -3117,33 +3126,33 @@
         @endif
 
         <!-- 4. SERVICES / FEATURE STRIP (Clean Negative Space & Card Affordance) -->
-        <section class="sh-strip py-4 py-md-5" id="services">
-            <div class="container">
-                <div class="row text-center g-3 g-md-4">
+        <section class="sh-strip py-5 py-lg-6" id="services">
+            <div class="container py-2">
+                <div class="row text-center g-4 g-md-5">
                     <div class="col-6 col-md-3 item">
-                        <div class="sh-service-item d-flex flex-column align-items-center">
-                            <i class="bi bi-truck fs-3 mb-2" style="color: var(--sh-primary);"></i>
+                        <div class="sh-service-item d-flex flex-column align-items-center p-2">
+                            <i class="bi bi-truck fs-2 mb-3" style="color: var(--sh-primary);"></i>
                             <strong class="sh-text-title mb-1">Bulk &amp; Port Freight</strong>
                             <small class="sh-text-muted">Deepwater vessel &amp; container loading</small>
                         </div>
                     </div>
                     <div class="col-6 col-md-3 item">
-                        <div class="sh-service-item d-flex flex-column align-items-center">
-                            <i class="bi bi-shield-check fs-3 mb-2" style="color: var(--sh-primary);"></i>
+                        <div class="sh-service-item d-flex flex-column align-items-center p-2">
+                            <i class="bi bi-shield-check fs-2 mb-3" style="color: var(--sh-primary);"></i>
                             <strong class="sh-text-title mb-1">Counterparty Safety</strong>
                             <small class="sh-text-muted">Direct cooperative export contracts</small>
                         </div>
                     </div>
                     <div class="col-6 col-md-3 item">
-                        <div class="sh-service-item d-flex flex-column align-items-center">
-                            <i class="bi bi-award fs-3 mb-2" style="color: var(--sh-primary);"></i>
+                        <div class="sh-service-item d-flex flex-column align-items-center p-2">
+                            <i class="bi bi-award fs-2 mb-3" style="color: var(--sh-primary);"></i>
                             <strong class="sh-text-title mb-1">SGS &amp; MAPA Assays</strong>
                             <small class="sh-text-muted">Certified pre-loading lab testing</small>
                         </div>
                     </div>
                     <div class="col-6 col-md-3 item">
-                        <div class="sh-service-item d-flex flex-column align-items-center">
-                            <i class="bi bi-headset fs-3 mb-2" style="color: var(--sh-primary);"></i>
+                        <div class="sh-service-item d-flex flex-column align-items-center p-2">
+                            <i class="bi bi-headset fs-2 mb-3" style="color: var(--sh-primary);"></i>
                             <strong class="sh-text-title mb-1">24/7 Trade Desk</strong>
                             <small class="sh-text-muted">Direct WhatsApp &amp; São Paulo HQ</small>
                         </div>
@@ -3153,9 +3162,9 @@
         </section>
 
         <!-- 5. FEATURED PRODUCTS (Exact fume-main product grid architecture) -->
-        <section class="py-5" id="products">
+        <section class="py-5 py-lg-6" id="products">
             <div class="container py-3">
-                <div class="d-flex justify-content-between align-items-end mb-4 flex-wrap gap-3">
+                <div class="d-flex justify-content-between align-items-end mb-5 flex-wrap gap-3">
                     <div>
                         <div class="sh-eyebrow">Export Catalog</div>
                         <h2 class="sh-title mb-0">Featured Agro Products</h2>
@@ -3391,9 +3400,9 @@
         @endif
 
         <!-- 6. CATEGORY CARDS & BASIN INSIGHTS -->
-        <section class="py-5" id="insights" style="background: var(--sh-surface-alt); border-top: 1px solid var(--bs-border-color); border-bottom: 1px solid var(--bs-border-color);">
+        <section class="py-5 py-lg-6" id="insights" style="background: var(--sh-surface-alt); border-top: 1px solid var(--bs-border-color); border-bottom: 1px solid var(--bs-border-color);">
             <div class="container py-3">
-                <div class="d-flex justify-content-between align-items-end mb-4 flex-wrap gap-3">
+                <div class="d-flex justify-content-between align-items-end mb-4 mb-md-5 flex-wrap gap-3">
                     <div>
                         <div class="sh-eyebrow">Agro Basins</div>
                         <h2 class="sh-title mb-0">Harvest Categories</h2>
@@ -3407,8 +3416,7 @@
                                 <img src="{{ asset('img/white-rice.jpg') }}" alt="Grains & Rice" loading="lazy" decoding="async">
                             </picture>
                             <div class="label">
-                                <h5>Grains &amp; Rice</h5>
-                                <span>Soybeans, Rice &amp; Yellow Corn</span>
+                                <h5 class="mb-0">Grains &amp; Rice</h5>
                             </div>
                         </a>
                     </div>
@@ -3419,8 +3427,7 @@
                                 <img src="{{ asset('img/sunflower-oil.jpg') }}" alt="Cooking Oils & Sugar" loading="lazy" decoding="async">
                             </picture>
                             <div class="label">
-                                <h5>Cooking Oils &amp; Sugar</h5>
-                                <span>Sunflower, Corn, Palm &amp; ICUMSA 45</span>
+                                <h5 class="mb-0">Cooking Oils &amp; Sugar</h5>
                             </div>
                         </a>
                     </div>
@@ -3431,8 +3438,7 @@
                                 <img src="{{ asset('img/chicken-meat.jpg') }}" alt="Poultry & Chicken" loading="lazy" decoding="async">
                             </picture>
                             <div class="label">
-                                <h5>Poultry &amp; Halal Meat</h5>
-                                <span>Paraná Processing SIF</span>
+                                <h5 class="mb-0">Poultry &amp; Halal Meat</h5>
                             </div>
                         </a>
                     </div>
@@ -3443,8 +3449,7 @@
                                 <img src="{{ asset('img/beef-meat.jpg') }}" alt="Beef & Seafood" loading="lazy" decoding="async">
                             </picture>
                             <div class="label">
-                                <h5>Beef &amp; Seafood</h5>
-                                <span>Mato Grosso &amp; Atlantic</span>
+                                <h5 class="mb-0">Beef &amp; Seafood</h5>
                             </div>
                         </a>
                     </div>
@@ -3455,8 +3460,7 @@
                                 <img src="{{ asset('img/almonds-nuts.jpg') }}" alt="Almonds, Cashews & Brazil Nuts" loading="lazy" decoding="async">
                             </picture>
                             <div class="label">
-                                <h5>Nuts &amp; Kernels</h5>
-                                <span>Almonds, Brazil Nuts &amp; Cashews</span>
+                                <h5 class="mb-0">Nuts &amp; Kernels</h5>
                             </div>
                         </a>
                     </div>
@@ -3467,8 +3471,7 @@
                                 <img src="{{ asset('img/green-mung-beans.jpg') }}" alt="Green Mung Beans & Pulses" loading="lazy" decoding="async">
                             </picture>
                             <div class="label">
-                                <h5>Lentils &amp; Pulses</h5>
-                                <span>Green Mung, Black Beans &amp; Pulses</span>
+                                <h5 class="mb-0">Lentils &amp; Pulses</h5>
                             </div>
                         </a>
                     </div>
@@ -3479,8 +3482,7 @@
                                 <img src="{{ asset('img/cardamom.jpg') }}" alt="Cardamom, Coffee & Spices" loading="lazy" decoding="async">
                             </picture>
                             <div class="label">
-                                <h5>Spices &amp; Coffee</h5>
-                                <span>Cardamom, Arabica Beans &amp; Pepper</span>
+                                <h5 class="mb-0">Spices &amp; Coffee</h5>
                             </div>
                         </a>
                     </div>
@@ -3491,8 +3493,7 @@
                                 <img src="{{ asset('img/milk-powder.jpg') }}" alt="Dairy Products" loading="lazy" decoding="async">
                             </picture>
                             <div class="label">
-                                <h5>Dairy &amp; Milk Powder</h5>
-                                <span>26-28% Full Cream 25kg</span>
+                                <h5 class="mb-0">Dairy &amp; Milk Powder</h5>
                             </div>
                         </a>
                     </div>
@@ -3501,13 +3502,13 @@
         </section>
 
         <!-- 7. PROMO BANNER (Exact fume-main layout with Arovia color) -->
-        <section class="py-5">
+        <section class="py-5 py-lg-6">
             <div class="container py-3">
-                <div class="sh-promo p-4 p-md-5">
+                <div class="sh-promo p-4 p-md-5 rounded-4">
                     <div class="row align-items-center">
                         <div class="col-lg-8">
-                            <h3 class="mb-2">Bulk Commercial Agro Allocations — FOB &amp; CIF Terms</h3>
-                            <p class="mb-0">Trade directly with accredited Brazilian farm cooperatives. All shipments are backed by MAPA phytosanitary clearance and certified pre-loading SGS assays.</p>
+                            <h3 class="mb-2">Bulk Agro Allocations — FOB &amp; CIF Terms</h3>
+                            <p class="mb-0 text-white-50">Direct cooperative trade backed by certified SGS assays.</p>
                         </div>
                         <div class="col-lg-4 text-lg-end mt-4 mt-lg-0">
                             <a href="#rfq-desk" class="btn btn-light btn-lg fw-bold text-dark">Request Trade RFQ</a>
@@ -3518,12 +3519,12 @@
         </section>
 
         <!-- 8. PROCESS: 4-Step Bulk Fulfillment Architecture -->
-        <section class="py-5" id="process" style="background: var(--sh-surface-alt); border-top: 1px solid var(--bs-border-color);">
+        <section class="py-5 py-lg-6" id="process" style="background: var(--sh-surface-alt); border-top: 1px solid var(--bs-border-color);">
             <div class="container py-3">
-                <div class="d-flex justify-content-between align-items-end mb-4 flex-wrap gap-3">
+                <div class="d-flex justify-content-between align-items-end mb-4 mb-md-5 flex-wrap gap-3">
                     <div>
-                        <div class="sh-eyebrow">Institutional Workflow</div>
-                        <h2 class="sh-title mb-0">End-to-End Trade Fulfillment Process</h2>
+                        <div class="sh-eyebrow">Workflow</div>
+                        <h2 class="sh-title mb-0">End-to-End Fulfillment Process</h2>
                     </div>
                     <span class="badge bg-success px-3 py-2 fs-6">SGS &amp; MAPA Certified</span>
                 </div>
@@ -3532,28 +3533,28 @@
                         <div class="p-4 rounded-3 h-100 sh-card-bg" style="border: 1px solid var(--bs-border-color);">
                             <div class="d-inline-flex align-items-center justify-content-center rounded-circle mb-3 fw-bold" style="width: 42px; height: 42px; background: rgba(120, 162, 47, 0.16); color: var(--sh-primary);">01</div>
                             <h5 class="fw-bold sh-text-title mb-2">Basin Sourcing</h5>
-                            <p class="small sh-text-muted mb-0">Contract allocations secured directly from certified agricultural cooperatives across Mato Grosso, Paraná, and São Paulo.</p>
+                            <p class="small sh-text-muted mb-0">Direct allocations secured from certified farm cooperatives across Brazil.</p>
                         </div>
                     </div>
                     <div class="col-md-3">
                         <div class="p-4 rounded-3 h-100 sh-card-bg" style="border: 1px solid var(--bs-border-color);">
                             <div class="d-inline-flex align-items-center justify-content-center rounded-circle mb-3 fw-bold" style="width: 42px; height: 42px; background: rgba(120, 162, 47, 0.16); color: var(--sh-primary);">02</div>
                             <h5 class="fw-bold sh-text-title mb-2">SGS Lab Assays</h5>
-                            <p class="small sh-text-muted mb-0">Independent pre-shipment sampling for moisture, protein, foreign matter, and MAPA phytosanitary compliance.</p>
+                            <p class="small sh-text-muted mb-0">Independent pre-shipment sampling and MAPA phytosanitary compliance.</p>
                         </div>
                     </div>
                     <div class="col-md-3">
                         <div class="p-4 rounded-3 h-100 sh-card-bg" style="border: 1px solid var(--bs-border-color);">
                             <div class="d-inline-flex align-items-center justify-content-center rounded-circle mb-3 fw-bold" style="width: 42px; height: 42px; background: rgba(120, 162, 47, 0.16); color: var(--sh-primary);">03</div>
                             <h5 class="fw-bold sh-text-title mb-2">Incoterms Delivery</h5>
-                            <p class="small sh-text-muted mb-0">Flexible shipment execution under FOB Santos / Paranaguá or CIF Destination Port based on international standards.</p>
+                            <p class="small sh-text-muted mb-0">Contract execution on FOB Santos/Paranaguá or CIF worldwide port terms.</p>
                         </div>
                     </div>
                     <div class="col-md-3">
                         <div class="p-4 rounded-3 h-100 sh-card-bg" style="border: 1px solid var(--bs-border-color);">
                             <div class="d-inline-flex align-items-center justify-content-center rounded-circle mb-3 fw-bold" style="width: 42px; height: 42px; background: rgba(120, 162, 47, 0.16); color: var(--sh-primary);">04</div>
                             <h5 class="fw-bold sh-text-title mb-2">Port Vessel Dispatch</h5>
-                            <p class="small sh-text-muted mb-0">Terminal berth coordination at Port of Santos and Paranaguá with live vessel tracking until discharge.</p>
+                            <p class="small sh-text-muted mb-0">Dedicated berth coordination and live vessel tracking through discharge.</p>
                         </div>
                     </div>
                 </div>
@@ -3561,9 +3562,9 @@
         </section>
 
         <!-- 9. BLOG / TRADE INSIGHTS -->
-        <section class="py-5" id="blog" style="background: var(--bs-body-bg); border-top: 1px solid var(--bs-border-color);">
+        <section class="py-5 py-lg-6" id="blog" style="background: var(--bs-body-bg); border-top: 1px solid var(--bs-border-color);">
             <div class="container py-3">
-                <div class="d-flex justify-content-between align-items-end mb-4 flex-wrap gap-3">
+                <div class="d-flex justify-content-between align-items-end mb-4 mb-md-5 flex-wrap gap-3">
                     <div>
                         <div class="sh-eyebrow">Trade Digest</div>
                         <h2 class="sh-title mb-0">Market Reports &amp; Commodity Insights</h2>
@@ -3573,25 +3574,25 @@
                     <div class="col-md-4">
                         <div class="p-4 rounded-3 h-100 d-flex flex-column sh-card-bg" style="border: 1px solid var(--bs-border-color);">
                             <span class="badge bg-secondary align-self-start mb-2">Crop Outlook</span>
-                            <h5 class="fw-bold sh-text-title mb-2">2026/27 Brazilian Soybean Crop Forecast</h5>
-                            <p class="small sh-text-muted mb-3 flex-grow-1">Mato Grosso record yields and favorable moisture levels drive high export availability for early vessel bookings.</p>
-                            <a href="#rfq-desk" class="text-success small fw-semibold text-decoration-none">Inquire Basin Availability <i class="bi bi-arrow-right"></i></a>
+                            <h5 class="fw-bold sh-text-title mb-2">Brazilian Soybean Crop Forecast</h5>
+                            <p class="small sh-text-muted mb-3 flex-grow-1">Record regional harvest yields and export allocations across Mato Grosso.</p>
+                            <a href="#rfq-desk" class="text-success small fw-semibold text-decoration-none">Inquire Availability <i class="bi bi-arrow-right"></i></a>
                         </div>
                     </div>
                     <div class="col-md-4">
                         <div class="p-4 rounded-3 h-100 d-flex flex-column sh-card-bg" style="border: 1px solid var(--bs-border-color);">
                             <span class="badge bg-secondary align-self-start mb-2">Trade Guide</span>
                             <h5 class="fw-bold sh-text-title mb-2">IncoTerms 2020: CIF vs FOB Port Risk</h5>
-                            <p class="small sh-text-muted mb-3 flex-grow-1">Analyzing demurrage responsibility, marine insurance clauses, and title handover protocols for bulk buyers.</p>
-                            <a href="#rfq-desk" class="text-success small fw-semibold text-decoration-none">Inquire Terms Guide <i class="bi bi-arrow-right"></i></a>
+                            <p class="small sh-text-muted mb-3 flex-grow-1">Demurrage guidelines, marine insurance clauses, and title handover protocols.</p>
+                            <a href="#rfq-desk" class="text-success small fw-semibold text-decoration-none">View Terms Guide <i class="bi bi-arrow-right"></i></a>
                         </div>
                     </div>
                     <div class="col-md-4">
                         <div class="p-4 rounded-3 h-100 d-flex flex-column sh-card-bg" style="border: 1px solid var(--bs-border-color);">
                             <span class="badge bg-secondary align-self-start mb-2">Logistics</span>
-                            <h5 class="fw-bold sh-text-title mb-2">Raw Sugar (ICUMSA 45) Port Allocations</h5>
-                            <p class="small sh-text-muted mb-3 flex-grow-1">Santos terminal conveyor upgrade schedule and containerized pallet shipment lead times for Middle East ports.</p>
-                            <a href="#rfq-desk" class="text-success small fw-semibold text-decoration-none">Inquire Port Schedules <i class="bi bi-arrow-right"></i></a>
+                            <h5 class="fw-bold sh-text-title mb-2">Raw Sugar (ICUMSA 45) Allocations</h5>
+                            <p class="small sh-text-muted mb-3 flex-grow-1">Santos berth conveyor upgrades and containerized transit lead times.</p>
+                            <a href="#rfq-desk" class="text-success small fw-semibold text-decoration-none">View Schedules <i class="bi bi-arrow-right"></i></a>
                         </div>
                     </div>
                 </div>
@@ -3599,20 +3600,17 @@
         </section>
 
         <!-- 10. ABOUT US SECTION -->
-        <section class="py-5" id="about" style="background: var(--sh-surface-alt); border-top: 1px solid var(--bs-border-color);">
+        <section class="py-5 py-lg-6" id="about" style="background: var(--sh-surface-alt); border-top: 1px solid var(--bs-border-color);">
             <div class="container py-3">
                 <div class="row align-items-center g-5">
                     <div class="col-lg-6">
-                        <div class="sh-eyebrow">Privately Owned Enterprise · Global Trade</div>
-                        <h2 class="sh-title mb-3">Supplying Thousands of Metric Tons Across 5 Continents</h2>
-                        <p class="sh-text-muted mb-3">
-                            <strong>BRX AGRO GLOBAL IMPORTAÇÃO E EXPORTAÇÃO LTDA</strong> is a premier privately owned agribusiness enterprise operating globally. We supply thousands of metric tons annually to hundreds of customers worldwide, partnering with leading food manufacturers, retailers, wholesalers, and institutional buyers across 5 continents.
-                        </p>
-                        <p class="sh-text-muted mb-3">
-                            Our comprehensive supply chain management handles every step: from origin due diligence and harvest basin procurement across Mato Grosso, São Paulo, Paraná, Goiás, Ceará, and Rio Grande do Sul, through certified laboratory testing (MAPA, SIF, Halal, and SGS pre-shipment inspection), custom packaging (25kg, 50kg, bulk container liners, vacuum bags, and -18°C refrigerated containers), to deepwater maritime logistics.
+                        <div class="sh-eyebrow">Institutional Enterprise</div>
+                        <h2 class="sh-title mb-3">Direct Brazilian Sourcing Across 5 Continents</h2>
+                        <p class="sh-text-muted mb-4 fs-6">
+                            <strong>BRX AGRO GLOBAL</strong> connects accredited Brazilian farm cooperatives directly to global buyers across 5 continents, delivering export commodities with certified SGS assays and reliable ocean dispatch.
                         </p>
                         <p class="sh-text-muted mb-4 small">
-                            <i class="bi bi-geo-alt-fill text-success me-1"></i> Headquarters: <strong>Av. Brig. Faria Lima, 3064 – Itaim Bibi, São Paulo – SP, 01451-001 Brazil.</strong>
+                            <i class="bi bi-geo-alt-fill text-success me-1"></i> Headquarters: <strong>Av. Brig. Faria Lima, 3064 – São Paulo, Brazil</strong>
                         </p>
                         <div class="d-flex gap-4 flex-wrap">
                             <div>
@@ -3667,26 +3665,26 @@
 
         <!-- 11. DIRECT TRADE DESK & RFQ INQUIRIES (CONTACT) -->
         <div id="contact"></div>
-        <section class="py-5" id="rfq-desk" style="background: var(--bs-body-bg); border-top: 1px solid var(--bs-border-color); border-bottom: 1px solid var(--bs-border-color);">
+        <section class="py-5 py-lg-6" id="rfq-desk" style="background: var(--bs-body-bg); border-top: 1px solid var(--bs-border-color); border-bottom: 1px solid var(--bs-border-color);">
             <div class="container py-3">
                 <div class="row g-5 align-items-start">
                     <div class="col-lg-5">
                         <div class="sh-eyebrow">Trade Desk &amp; Sourcing</div>
                         <h2 class="sh-title mb-3">Institutional RFQ Inquiries</h2>
-                        <p class="sh-text-muted mb-4">Connect directly with our Brazilian commodity export team. Request indicative FOB/CIF quotes, technical SGS assay sheets, customized packaging, or spot vessel allocations.</p>
+                        <p class="sh-text-muted mb-4">Connect directly with our Brazilian export team for FOB/CIF quotations, SGS specifications, and vessel schedules.</p>
 
                         <div class="p-4 rounded-3 mb-4 sh-card-bg" style="border: 1px solid var(--bs-border-color);">
                             <div class="d-flex align-items-start gap-3 mb-3">
                                 <i class="bi bi-geo-alt fs-4 text-success" style="color: var(--sh-primary) !important; flex-shrink: 0; margin-top: 2px;"></i>
                                 <div>
                                     <strong class="d-block sh-text-title">Trading Headquarters</strong>
-                                    <small class="sh-text-muted">Av. Brig. Faria Lima, 3064 – Itaim Bibi, São Paulo – SP, 01451-001 Brazil</small>
+                                    <small class="sh-text-muted">Av. Brig. Faria Lima, 3064 – São Paulo, Brazil</small>
                                 </div>
                             </div>
                             <div class="d-flex align-items-center gap-3 mb-3">
                                 <i class="bi bi-whatsapp fs-4 text-success" style="flex-shrink: 0;"></i>
                                 <div>
-                                    <strong class="d-block sh-text-title">Direct WhatsApp &amp; Phone Desk</strong>
+                                    <strong class="d-block sh-text-title">Direct WhatsApp Desk</strong>
                                     <a href="https://wa.me/5511958353433" target="_blank" rel="noopener" class="text-success text-decoration-none fw-bold small">+55 11 95835-3433</a>
                                 </div>
                             </div>
@@ -3697,13 +3695,11 @@
                                     <span class="small fw-semibold text-secondary">BRX AGRO GLOBAL</span>
                                 </div>
                             </div>
-                            <div class="d-flex align-items-start gap-3">
-                                <i class="bi bi-envelope-at-fill fs-4 text-primary" style="flex-shrink: 0; margin-top: 2px;"></i>
+                            <div class="d-flex align-items-center gap-3">
+                                <i class="bi bi-envelope-at-fill fs-4 text-primary" style="flex-shrink: 0;"></i>
                                 <div>
-                                    <strong class="d-block sh-text-title">Official Corporate Email (Tap to Compose)</strong>
-                                    <small class="sh-text-muted d-block mb-1">
-                                        <a href="mailto:brxagroglobal@gmail.com?subject=Commodity%20RFQ%20Inquiry%20%E2%80%94%20BRX%20Agro%20Global&body=Hello%20Trade%20Desk%2C%0A%0AI%20would%20like%20to%20request%20an%20indicative%20FOB%2FCIF%20quotation%20and%20SGS%20lab%20analysis%20for%3A%0A-%20Commodity%3A%20%0A-%20Volume%20(MT)%3A%20%0A-%20Discharge%20Port%3A%20%0A%0ACompany%3A%20%0AName%3A%20" class="text-decoration-none fw-semibold text-primary"><i class="bi bi-envelope-open me-1"></i>brxagroglobal@gmail.com</a>
-                                    </small>
+                                    <strong class="d-block sh-text-title">Corporate Email</strong>
+                                    <a href="mailto:brxagroglobal@gmail.com?subject=Commodity%20RFQ%20Inquiry%20%E2%80%94%20BRX%20Agro%20Global" class="text-decoration-none fw-semibold text-primary small">brxagroglobal@gmail.com</a>
                                 </div>
                             </div>
                         </div>
@@ -3712,7 +3708,7 @@
                     <div class="col-lg-7">
                         <div class="p-4 p-md-5 rounded-4 sh-card-bg" style="border: 1px solid var(--bs-border-color);">
                             <h4 class="fw-bold sh-text-title mb-2">Request Trade Quote (RFQ)</h4>
-                            <p class="sh-text-muted small mb-4">Complete the form below to receive formal indicative pricing, SGS specifications, packaging options, and vessel allocation schedule.</p>
+                            <p class="sh-text-muted small mb-4">Submit your requirements to receive indicative pricing and assay specifications within 4 hours.</p>
 
                             <div id="rfqAlert" class="alert d-none mb-3 p-3 rounded-3" style="word-break: break-word; overflow-wrap: anywhere;"></div>
 
@@ -3809,9 +3805,9 @@
         </section>
 
         <!-- 12. TESTIMONIALS SECTION (Exact fume-main layout) -->
-        <section class="py-5" style="background: var(--bs-body-bg);">
+        <section class="py-5 py-lg-6" style="background: var(--bs-body-bg);">
             <div class="container py-3">
-                <div class="d-flex justify-content-between align-items-end mb-4 flex-wrap gap-3">
+                <div class="d-flex justify-content-between align-items-end mb-4 mb-md-5 flex-wrap gap-3">
                     <div>
                         <div class="sh-eyebrow">Client Feedback</div>
                         <h2 class="sh-title mb-0">What Our Importers Say</h2>
@@ -3823,7 +3819,7 @@
                             <div class="sh-stars mb-3">
                                 <i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i>
                             </div>
-                            <p class="fst-italic sh-text-muted mb-3">"Securing 12,500 MT of Brazilian Non-GMO Soybeans through Santos was handled with absolute professionalism. The pre-shipment SGS assay matched our exact feed parameters."</p>
+                            <p class="fst-italic sh-text-muted mb-3">"12,500 MT of Brazilian Non-GMO Soybeans delivered on schedule. The SGS assays matched our exact feed parameters."</p>
                             <div class="d-flex align-items-center">
                                 <img src="{{ asset('img/testimonial-1.jpg') }}" alt="Pieter van der Berg" class="rounded-circle me-3 object-fit-cover" width="46" height="46" loading="lazy" decoding="async">
                                 <div>
@@ -3838,7 +3834,7 @@
                             <div class="sh-stars mb-3">
                                 <i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i>
                             </div>
-                            <p class="fst-italic sh-text-muted mb-3">"The ICUMSA 45 refined sugar arrived on time with complete phytosanitary certificates and zero broken bags. BRX Agro Global's direct desk communicated vessel shipping updates daily."</p>
+                            <p class="fst-italic sh-text-muted mb-3">"The ICUMSA 45 refined sugar arrived on time with complete documentation and daily vessel tracking."</p>
                             <div class="d-flex align-items-center">
                                 <img src="{{ asset('img/testimonial-2.jpg') }}" alt="Tariq Al-Mansoor" class="rounded-circle me-3 object-fit-cover" width="46" height="46" loading="lazy" decoding="async">
                                 <div>
@@ -3853,7 +3849,7 @@
                             <div class="sh-stars mb-3">
                                 <i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i>
                             </div>
-                            <p class="fst-italic sh-text-muted mb-3">"Direct co-op pricing eliminated the broker markup we usually pay on yellow maize. Clean title handover at the discharge port made customs processing effortless."</p>
+                            <p class="fst-italic sh-text-muted mb-3">"Direct co-op pricing eliminated broker markups, and clean title handover made customs clearance seamless."</p>
                             <div class="d-flex align-items-center">
                                 <img src="{{ asset('img/testimonial-3.jpg') }}" alt="Wei Chen" class="rounded-circle me-3 object-fit-cover" width="46" height="46" loading="lazy" decoding="async">
                                 <div>
@@ -3868,9 +3864,9 @@
         </section>
 
         <!-- 13. FAQ SECTION -->
-        <section class="py-5" id="faq" style="background: var(--sh-surface-alt); border-top: 1px solid var(--bs-border-color);">
+        <section class="py-5 py-lg-6" id="faq" style="background: var(--sh-surface-alt); border-top: 1px solid var(--bs-border-color);">
             <div class="container py-3">
-                <div class="d-flex justify-content-between align-items-end mb-4 flex-wrap gap-3">
+                <div class="d-flex justify-content-between align-items-end mb-4 mb-md-5 flex-wrap gap-3">
                     <div>
                         <div class="sh-eyebrow">Knowledge Base</div>
                         <h2 class="sh-title mb-0">Frequently Asked Questions</h2>
@@ -3885,7 +3881,7 @@
                         </h2>
                         <div id="faqC1" class="accordion-collapse collapse" data-bs-parent="#agroFaqAccordion">
                             <div class="accordion-body small">
-                                Commodity quotations are calculated dynamically based on your destination discharge port, shipment volume (MT), and preferred Incoterm (FOB Brazilian berth or CIF discharge port). Physical assays and SGS quality certificates are verified prior to vessel departure.
+                                Quotations are provided on FOB Brazilian port or CIF destination port terms based on volume, accompanied by pre-shipment SGS assays.
                             </div>
                         </div>
                     </div>
@@ -3897,7 +3893,7 @@
                         </h2>
                         <div id="faqC2" class="accordion-collapse collapse" data-bs-parent="#agroFaqAccordion">
                             <div class="accordion-body small">
-                                Every batch is accompanied by an independent SGS Laboratory Assay, MAPA (Brazilian Ministry of Agriculture) Phytosanitary Certificate, Certificate of Origin, and Fumigation Certificate.
+                                Every shipment includes independent SGS lab assays, MAPA phytosanitary certificates, Certificates of Origin, and fumigation certificates.
                             </div>
                         </div>
                     </div>
@@ -3909,7 +3905,7 @@
                         </h2>
                         <div id="faqC3" class="accordion-collapse collapse" data-bs-parent="#agroFaqAccordion">
                             <div class="accordion-body small">
-                                Standard containerized shipments start at 200 to 500 Metric Tons. For Panamax / Supramax breakbulk vessel allocations, spot contracts typically start at 12,500 Metric Tons.
+                                Standard containerized shipments start at 200–500 MT (FCL). Breakbulk vessel allocations start at 12,500 MT.
                             </div>
                         </div>
                     </div>
@@ -3921,7 +3917,7 @@
                         </h2>
                         <div id="faqC4" class="accordion-collapse collapse" data-bs-parent="#agroFaqAccordion">
                             <div class="accordion-body small">
-                                We regularly execute CIF charters to major deepwater ports including Rotterdam, Antwerp, Jebel Ali, Qingdao, Shanghai, Dammam, and Alexandria.
+                                We regularly deliver CIF to major deepwater ports across Europe, the Middle East, Asia, and North Africa.
                             </div>
                         </div>
                     </div>
@@ -3963,7 +3959,7 @@
                     </div>
                     <div class="small text-success fw-semibold mb-2" style="font-size: 0.72rem; letter-spacing: 0.5px;">CNPJ: 38.471.480/0001-41</div>
                     <p class="small text-white-50 mb-3" style="line-height: 1.6;">
-                        Privately owned enterprise supplying thousands of metric tons annually across 5 continents in direct partnership with leading food manufacturers, retailers, and wholesalers.
+                        Supplying certified Brazilian agricultural commodities across 5 continents.
                     </p>
                     <div class="d-flex align-items-center gap-2 mt-3">
                         <a href="https://wa.me/5511958353433" target="_blank" rel="noopener" class="social-icon" title="WhatsApp Trade Desk (+55 11 95835-3433)"><i class="bi bi-whatsapp"></i></a>
@@ -4048,7 +4044,7 @@
                         </li>
                         <li class="mb-2 d-flex align-items-center gap-2">
                             <i class="bi bi-envelope-at me-1 text-success" style="color: var(--sh-primary) !important; flex-shrink: 0;"></i>
-                            <a href="mailto:brxagroglobal@gmail.com?subject=Commercial%20Trade%20Inquiry%20%E2%80%94%20BRX%20Agro%20Global&body=Hello%20BRX%20Agro%20Global%20Trade%20Desk%2C%0A%0AI%20would%20like%20to%20request%20quotations%20for%20Brazilian%20agro%20export%20commodities." class="text-decoration-none text-white-50" title="Click to compose immediately on your device">brxagroglobal@gmail.com (Compose)</a>
+                            <a href="mailto:brxagroglobal@gmail.com?subject=Commercial%20Trade%20Inquiry%20%E2%80%94%20BRX%20Agro%20Global" class="text-decoration-none text-white-50">brxagroglobal@gmail.com</a>
                         </li>
                         <li class="mb-0 d-flex align-items-center gap-2">
                             <i class="bi bi-clock me-1 text-success" style="color: var(--sh-primary) !important; flex-shrink: 0;"></i>
