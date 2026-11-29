@@ -26,9 +26,6 @@ class Category extends Model
                 $category->slug = Str::slug($category->name);
             }
         });
-
-        static::saved(fn () => Cache::forget('homepage_catalog_data'));
-        static::deleted(fn () => Cache::forget('homepage_catalog_data'));
     }
 
     public function products(): HasMany

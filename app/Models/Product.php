@@ -47,9 +47,6 @@ class Product extends Model
                 $product->slug = Str::slug($product->name);
             }
         });
-
-        static::saved(fn () => Cache::forget('homepage_catalog_data'));
-        static::deleted(fn () => Cache::forget('homepage_catalog_data'));
     }
 
     public function category(): BelongsTo

@@ -35,18 +35,13 @@ use Illuminate\Support\Str;
 */
 
 Route::get('/', function () {
-    $catalogData = Cache::remember('homepage_catalog_data', 120, function () {
-        $categories = Category::withCount('products')->orderBy('name')->get();
-        $products = Product::with('category')->latest('id')->get();
-        $totalStock = Product::sum('stock') ?: 29000;
-        $productsCount = Product::count() ?: 28;
-        $heroSlides = Schema::hasTable('hero_slides')
-            ? HeroSlide::where('is_active', true)->orderBy('sort_order')->orderBy('id')->get()
-            : collect();
-
-        return compact('categories', 'products', 'totalStock', 'productsCount', 'heroSlides');
-    });
-    extract($catalogData);
+    $categories = Category::withCount('products')->orderBy('name')->get();
+    $products = Product::with('category')->latest('id')->get();
+    $totalStock = Product::sum('stock') ?: 29000;
+    $productsCount = Product::count() ?: 28;
+    $heroSlides = Schema::hasTable('hero_slides')
+        ? HeroSlide::where('is_active', true)->orderBy('sort_order')->orderBy('id')->get()
+        : collect();
 
     $userInquiries = auth()->check()
         ? Inquiry::where('email', auth()->user()->email)->latest('id')->take(8)->get()
