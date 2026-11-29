@@ -3508,24 +3508,24 @@
                             <div class="col-12">
                                 <div class="p-2 rounded-4 sh-card-bg shadow-sm" style="border: 1px solid var(--bs-border-color);">
                                     <picture>
-                                        <source srcset="{{ asset('img/about-pic.webp') }}" type="image/webp">
-                                        <img src="{{ asset('img/about-pic.jpg') }}" alt="About BRX Agro Global Trade Operations" class="img-fluid rounded-3 w-100 object-fit-cover" style="max-height: 270px;" loading="lazy" decoding="async">
+                                        <source srcset="{{ asset('img/banner-harvest.webp') }}" type="image/webp">
+                                        <img src="{{ asset('img/banner-harvest.jpg') }}" alt="Direct Brazilian Agricultural Harvest & Farming Cooperatives" class="img-fluid rounded-3 w-100 object-fit-cover" style="max-height: 270px;" loading="lazy" decoding="async">
                                     </picture>
                                 </div>
                             </div>
                             <div class="col-sm-6">
                                 <div class="p-2 rounded-4 sh-card-bg shadow-sm" style="border: 1px solid var(--bs-border-color);">
                                     <picture>
-                                        <source srcset="{{ asset('img/company-pic.webp') }}" type="image/webp">
-                                        <img src="{{ asset('img/company-pic.jpg') }}" alt="BRX Agro Global Corporate Logistics" class="img-fluid rounded-3 w-100 object-fit-cover" style="max-height: 160px;" loading="lazy" decoding="async">
+                                        <source srcset="{{ asset('img/banner-container-cargo.webp') }}" type="image/webp">
+                                        <img src="{{ asset('img/banner-container-cargo.jpg') }}" alt="Port of Santos Maritime Container Export Terminal" class="img-fluid rounded-3 w-100 object-fit-cover" style="max-height: 160px;" loading="lazy" decoding="async">
                                     </picture>
                                 </div>
                             </div>
                             <div class="col-sm-6">
                                 <div class="p-2 rounded-4 sh-card-bg shadow-sm" style="border: 1px solid var(--bs-border-color);">
                                     <picture>
-                                        <source srcset="{{ asset('img/banner-warehouse.webp') }}" type="image/webp">
-                                        <img src="{{ asset('img/banner-warehouse.jpg') }}" alt="Export Packaging & Cold-Chain Fleet" class="img-fluid rounded-3 w-100 object-fit-cover" style="max-height: 160px;" loading="lazy" decoding="async">
+                                        <source srcset="{{ asset('img/banner-shipping.webp') }}" type="image/webp">
+                                        <img src="{{ asset('img/banner-shipping.jpg') }}" alt="Bulk Vessel Maritime Shipping & Global Logistics" class="img-fluid rounded-3 w-100 object-fit-cover" style="max-height: 160px;" loading="lazy" decoding="async">
                                     </picture>
                                 </div>
                             </div>
