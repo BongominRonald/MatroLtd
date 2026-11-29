@@ -3,10 +3,16 @@
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Str;
 
 class HeroSlide extends Model
 {
+    protected static function booted()
+    {
+        static::saved(fn () => Cache::forget('homepage_catalog_data'));
+        static::deleted(fn () => Cache::forget('homepage_catalog_data'));
+    }
     protected $fillable = [
         'eyebrow',
         'title',

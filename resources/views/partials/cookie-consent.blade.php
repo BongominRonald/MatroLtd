@@ -403,81 +403,35 @@
                 <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
             </div>
 
-            <div class="modal-body p-4" style="font-size: 0.88rem; line-height: 1.65;">
-                <h6 class="fw-bold text-success mb-2 text-uppercase" style="letter-spacing: 0.5px; font-size: 0.84rem;">1. Data Controller Details</h6>
-                <p class="mb-3" style="color: var(--bs-body-color);">
-                    <strong>Company Name:</strong> BRX AGRO GLOBAL IMPORTA&Ccedil;&Atilde;O E EXPORTA&Ccedil;&Atilde;O LTDA<br>
-                    <strong>CNPJ:</strong> 38.471.480/0001-41<br>
-                    <strong>Registered Address:</strong> Av. Brig. Faria Lima, 3064 &ndash; Itaim Bibi, S&atilde;o Paulo &ndash; SP, 01451-001, Brazil<br>
-                    <strong>WhatsApp Desk:</strong> <a href="https://wa.me/5511958353433" target="_blank" rel="noopener" class="text-success text-decoration-none fw-bold">+55 11 95835-3433</a> &bull; <strong>Official Email:</strong> <a href="mailto:brxagroglobal@gmail.com" class="text-success text-decoration-none fw-semibold">brxagroglobal@gmail.com</a>
-                </p>
-
-                <h6 class="fw-bold text-success mb-2 text-uppercase" style="letter-spacing: 0.5px; font-size: 0.84rem;">2. What Are Cookies and How Are They Used?</h6>
-                <p class="mb-3" style="color: var(--bs-body-color);">
-                    Cookies are small text files placed on your computer, tablet, or phone when you access our platform. They allow our systems to recognize your browser, maintain authenticated buyer sessions, remember selected commodity lots in your cart, and secure trade communications against unauthorized access.
-                </p>
-
-                <h6 class="fw-bold text-success mb-2 text-uppercase" style="letter-spacing: 0.5px; font-size: 0.84rem;">3. Cookies Used on This Platform</h6>
-                <div class="table-responsive mb-3">
-                    <table class="table table-bordered small align-middle" style="color: var(--bs-body-color);">
-                        <thead class="table-dark">
-                            <tr>
-                                <th>Cookie Name</th>
-                                <th>Classification</th>
-                                <th>Purpose &amp; Description</th>
-                                <th>Duration</th>
-                            </tr>
-                        </thead>
-                        <tbody>
-                            <tr>
-                                <td><code class="cookie-tech-code">XSRF-TOKEN</code></td>
-                                <td><span class="badge bg-secondary">Strictly Necessary</span></td>
-                                <td>Protects your quote requests, contact messages, and order checkouts against unauthorized form tampering.</td>
-                                <td>Session / 2 hours</td>
-                            </tr>
-                            <tr>
-                                <td><code class="cookie-tech-code">brx_session</code></td>
-                                <td><span class="badge bg-secondary">Strictly Necessary</span></td>
-                                <td>Keeps you securely signed in to your Trade Desk account and saves your cart as you browse.</td>
-                                <td>2 hours</td>
-                            </tr>
-                            <tr>
-                                <td><code class="cookie-tech-code">brx_cookie_consent</code></td>
-                                <td><span class="badge bg-secondary">Strictly Necessary</span></td>
-                                <td>Remembers your cookie and privacy choices so you don't have to choose again on every visit.</td>
-                                <td>1 year</td>
-                            </tr>
-                            <tr>
-                                <td><code class="cookie-tech-code">agrovia_cart</code></td>
-                                <td><span class="badge bg-secondary">Strictly Necessary</span></td>
-                                <td>Remembers your selected commodity lots, quantities, and CIF/FOB delivery terms in your inquiry cart.</td>
-                                <td>Session</td>
-                            </tr>
-                            <tr>
-                                <td><code class="cookie-tech-code">brx_inbox_pref</code></td>
-                                <td><span class="badge bg-primary">Functional</span></td>
-                                <td>Remembers your messaging drawer preferences and display view settings.</td>
-                                <td>30 days</td>
-                            </tr>
-                            <tr>
-                                <td><code class="cookie-tech-code">_brx_analytics</code></td>
-                                <td><span class="badge bg-info text-dark">Analytics</span></td>
-                                <td>Collects anonymous information on page loading speeds to ensure smooth browsing worldwide.</td>
-                                <td>90 days</td>
-                            </tr>
-                        </tbody>
-                    </table>
+            <div class="modal-body p-4" style="font-size: 0.88rem; line-height: 1.6;">
+                <div class="mb-3">
+                    <h6 class="fw-bold text-success mb-1 text-uppercase" style="letter-spacing: 0.5px; font-size: 0.82rem;">1. Data Controller</h6>
+                    <p class="mb-0 text-muted small">
+                        <strong>BRX AGRO GLOBAL IMPORTA&Ccedil;&Atilde;O E EXPORTA&Ccedil;&Atilde;O LTDA</strong> &bull; CNPJ 38.471.480/0001-41<br>
+                        Contact: <a href="mailto:brxagroglobal@gmail.com" class="text-success text-decoration-none">brxagroglobal@gmail.com</a>
+                    </p>
                 </div>
 
-                <h6 class="fw-bold text-success mb-2 text-uppercase" style="letter-spacing: 0.5px; font-size: 0.84rem;">4. Legal Framework &amp; International Compliance</h6>
-                <p class="mb-3" style="color: var(--bs-body-color);">
-                    In compliance with the Brazilian General Data Protection Law (<strong>LGPD, Art. 7, V</strong>) and the European General Data Protection Regulation (<strong>GDPR, Art. 6(1)(b)</strong>), strictly necessary cookies are processed for the execution of trade inquiries, contracts, and platform security. All optional cookies are processed strictly based on your affirmative, informed consent (<strong>LGPD Art. 7, I</strong> and <strong>GDPR Art. 6(1)(a)</strong>).
-                </p>
+                <div class="mb-3">
+                    <h6 class="fw-bold text-success mb-1 text-uppercase" style="letter-spacing: 0.5px; font-size: 0.82rem;">2. How Cookies Are Used</h6>
+                    <p class="mb-0 text-muted small">
+                        We use essential cookies to maintain your login session, protect form submissions, and save cart selections. Optional cookies help remember display preferences and anonymous site performance.
+                    </p>
+                </div>
 
-                <h6 class="fw-bold text-success mb-2 text-uppercase" style="letter-spacing: 0.5px; font-size: 0.84rem;">5. Managing and Deleting Cookies</h6>
-                <p class="mb-0" style="color: var(--bs-body-color);">
-                    You can change or withdraw your consent at any time by clicking the <strong>Cookie Preferences</strong> button in our website footer or the floating badge at the bottom-left of the page. You may also configure your web browser (Chrome, Safari, Firefox, Edge) to block or delete cookies. Note that disabling strictly necessary cookies will prevent order checkout and account access.
-                </p>
+                <div class="mb-3">
+                    <h6 class="fw-bold text-success mb-1 text-uppercase" style="letter-spacing: 0.5px; font-size: 0.82rem;">3. Data Protection Compliance</h6>
+                    <p class="mb-0 text-muted small">
+                        All personal information is securely handled in compliance with Brazilian General Data Protection Law (LGPD) and European GDPR standards.
+                    </p>
+                </div>
+
+                <div>
+                    <h6 class="fw-bold text-success mb-1 text-uppercase" style="letter-spacing: 0.5px; font-size: 0.82rem;">4. Managing Your Choices</h6>
+                    <p class="mb-0 text-muted small">
+                        You can update your cookie preferences at any time using the <strong>Change Preferences</strong> button below or directly via your web browser settings.
+                    </p>
+                </div>
             </div>
 
             <div class="modal-footer border-top border-secondary border-opacity-25 px-4 py-2.5 d-flex justify-content-between align-items-center" style="background: var(--sh-surface);">

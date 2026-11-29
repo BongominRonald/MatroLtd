@@ -20,6 +20,7 @@ use App\Models\Product;
 use App\Services\OrderNotificationService;
 use Illuminate\Http\Request;
 use Illuminate\Support\Carbon;
+use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\Http;
 use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Mail;
@@ -34,10 +35,18 @@ use Illuminate\Support\Str;
 */
 
 Route::get('/', function () {
-    $categories = Category::withCount('products')->orderBy('name')->get();
-    $products = Product::with('category')->latest('id')->get();
-    $totalStock = Product::sum('stock') ?: 29000;
-    $productsCount = Product::count() ?: 28;
+    $catalogData = Cache::remember('homepage_catalog_data', 120, function () {
+        $categories = Category::withCount('products')->orderBy('name')->get();
+        $products = Product::with('category')->latest('id')->get();
+        $totalStock = Product::sum('stock') ?: 29000;
+        $productsCount = Product::count() ?: 28;
+        $heroSlides = Schema::hasTable('hero_slides')
+            ? HeroSlide::where('is_active', true)->orderBy('sort_order')->orderBy('id')->get()
+            : collect();
+
+        return compact('categories', 'products', 'totalStock', 'productsCount', 'heroSlides');
+    });
+    extract($catalogData);
 
     $userInquiries = auth()->check()
         ? Inquiry::where('email', auth()->user()->email)->latest('id')->take(8)->get()
@@ -45,10 +54,6 @@ Route::get('/', function () {
 
     $userOrders = auth()->check()
         ? Order::where('user_id', auth()->id())->with('items')->latest('id')->take(6)->get()
-        : collect();
-
-    $heroSlides = Schema::hasTable('hero_slides')
-        ? HeroSlide::where('is_active', true)->orderBy('sort_order')->orderBy('id')->get()
         : collect();
 
     $currentSessionId = request()->session()->getId();

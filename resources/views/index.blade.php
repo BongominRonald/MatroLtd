@@ -6082,20 +6082,26 @@
 
         })();
 
-        // Register PWA Service Worker strictly on the official .online domain
+        // Register PWA Service Worker for Offline Functionality & Speed
         if ('serviceWorker' in navigator) {
             var host = window.location.hostname;
-            var isOfficialDomain = host.indexOf('brxagroglobal-exports.online') !== -1 ||
-                                   host === 'localhost' ||
-                                   host === '127.0.0.1';
+            var isSupportedHost = host.indexOf('brxagroglobal-exports.online') !== -1 ||
+                                  host === 'localhost' ||
+                                  host === '127.0.0.1';
 
-            if (isOfficialDomain) {
-                window.addEventListener('load', function () {
-                    navigator.serviceWorker.register('/sw.js').catch(function () {});
-                });
+            if (isSupportedHost) {
+                var doRegisterSW = function () {
+                    navigator.serviceWorker.register('/sw.js', { scope: '/' })
+                        .catch(function (err) {
+                            console.warn('[PWA] SW register notice:', err);
+                        });
+                };
+                if (document.readyState === 'complete') {
+                    doRegisterSW();
+                } else {
+                    window.addEventListener('load', doRegisterSW);
+                }
             } else {
-                // If accessed via vercel.app or any non-official host, unregister any service worker
-                // so the progressive web app install feature is never offered on vercel.app
                 navigator.serviceWorker.getRegistrations().then(function (registrations) {
                     for (var i = 0; i < registrations.length; i++) {
                         registrations[i].unregister();
