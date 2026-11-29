@@ -4086,10 +4086,9 @@
                 </div>
                 <div>
                     <h5 class="mb-0 fw-bold sh-text-title d-flex align-items-center gap-2" id="cartDrawerTitle" style="font-size: 1.05rem;">
-                        Agro-Commodity Cart
-                        <span class="badge rounded-pill" id="cartDrawerCountBadge" style="background: var(--sh-primary); font-size: 0.7rem; font-weight: 700;">0 lots</span>
+                        Cart
+                        <span class="badge rounded-pill" id="cartDrawerCountBadge" style="background: var(--sh-primary); font-size: 0.7rem; font-weight: 700;">0 items</span>
                     </h5>
-                    <small class="text-muted" style="font-size: 0.75rem;">Brazilian Origination &amp; Sample Desk</small>
                 </div>
             </div>
             <button type="button" class="btn btn-sm text-secondary p-1" onclick="closeCartDrawer()" aria-label="Close cart" style="font-size: 1.25rem; line-height: 1;">
@@ -4101,15 +4100,15 @@
         <div class="offcanvas-body">
             <!-- Empty State -->
             <div id="cartEmptyState" class="text-center py-5 my-auto d-none">
-                <div class="mb-3 text-muted opacity-50" style="font-size: 3.5rem;">
+                <div class="mb-3 text-muted opacity-50" style="font-size: 3rem;">
                     <i class="bi bi-basket3"></i>
                 </div>
-                <h5 class="fw-bold sh-text-title mb-2">Your Commodity Cart is Empty</h5>
+                <h5 class="fw-bold sh-text-title mb-2">Your Cart is Empty</h5>
                 <p class="text-muted small mb-4 px-3">
-                    You have not added any commodity lots yet. Browse our harvest catalog to select export lots for direct shipment or physical assay samples.
+                    Select commodities from our catalog to get started.
                 </p>
                 <a href="#products" class="btn btn-sh-primary btn-sm px-4 py-2" onclick="closeCartDrawer()">
-                    <i class="bi bi-grid-3x3-gap me-1"></i> Browse Commodities
+                    <i class="bi bi-grid-3x3-gap me-1"></i> Browse Products
                 </a>
             </div>
 
@@ -4120,49 +4119,26 @@
                     <!-- Items rendered dynamically by JS -->
                 </div>
 
-                <!-- Quality & Settlement Assurance Card -->
-                <div class="sh-cart-assurance-card mb-3">
-                    <div class="d-flex align-items-center gap-2 mb-1">
-                        <i class="bi bi-shield-check" style="color: var(--sh-primary); font-size: 1.1rem;"></i>
-                        <strong class="sh-text-title">SGS Assayed &amp; MAPA Phyto Cleared</strong>
-                    </div>
-                    <div class="text-muted" style="font-size: 0.78rem; line-height: 1.4;">
-                        Every lot includes physical assay verification, non-GMO certificates, and export clearance through Brazilian ports under international Incoterms 2020 standards.
-                    </div>
-                </div>
-
                 <!-- Cart Summary Box -->
-                <div class="sh-cart-summary-box mt-auto">
-                    <div class="d-flex justify-content-between align-items-center mb-2 small">
-                        <span class="text-muted">Total Sample Lots:</span>
+                <div class="sh-cart-summary-box mt-auto pt-3 border-top border-secondary border-opacity-25">
+                    <div class="d-flex justify-content-between align-items-center mb-2">
+                        <span class="text-muted small">Total Items:</span>
                         <strong class="sh-text-title" id="cartSummaryLotCount">0</strong>
                     </div>
-                    <div class="d-flex justify-content-between align-items-center mb-2 small">
-                        <span class="text-muted">Loading Ports:</span>
-                        <span class="fw-semibold sh-text-title">Santos &amp; Paranaguá (BR)</span>
+                    <div class="d-flex justify-content-between align-items-center mb-3">
+                        <span class="text-muted small">Estimated Total:</span>
+                        <span class="fw-bold text-success fs-6" id="cartSummaryTotalVal">$0.00</span>
                     </div>
-                    <div class="d-flex justify-content-between align-items-center mb-2 small">
-                        <span class="text-muted">Origin &amp; Assays:</span>
-                        <span class="text-success fw-bold"><i class="bi bi-check-circle-fill me-1"></i>SGS &amp; MAPA Phyto Certified</span>
-                    </div>
-                    <div class="d-flex justify-content-between align-items-center mb-3 small">
-                        <span class="text-muted">Commercial Terms:</span>
-                        <span class="fw-semibold text-secondary">Direct Wholesale IncoTerms</span>
-                    </div>
-                    <hr class="my-2 border-secondary border-opacity-25">
 
                     <!-- Action Buttons -->
                     <button type="button" id="btnOpenCheckout" class="btn btn-sh-primary w-100 py-2.5 fw-bold d-flex align-items-center justify-content-center gap-2" style="font-size: 0.95rem;">
-                        <i class="bi bi-send-check-fill"></i> Review &amp; Dispatch Order
+                        <i class="bi bi-arrow-right-circle-fill"></i> Proceed to Checkout
                     </button>
 
-                    <div class="d-flex justify-content-between align-items-center mt-3 pt-2 border-top border-secondary border-opacity-25">
+                    <div class="text-center mt-3">
                         <button type="button" onclick="clearCart()" class="btn btn-link text-danger text-decoration-none p-0 small" style="font-size: 0.8rem;">
                             <i class="bi bi-trash3 me-1"></i> Clear Cart
                         </button>
-                        <a href="#rfq-desk" onclick="closeCartDrawer()" class="small text-decoration-none" style="color: var(--sh-primary); font-size: 0.8rem;">
-                            <i class="bi bi-file-earmark-text me-1"></i> Need 500+ MT? Direct RFQ
-                        </a>
                     </div>
                 </div>
             </div>
@@ -4316,11 +4292,6 @@
             </div>
         </div>
     </div>
-                    </form>
-                </div>
-            </div>
-        </div>
-    </div>
 
     <!-- Authentication Required Modal (Commodity Cart Gating) -->
     <div class="modal fade" id="authRequiredModal" tabindex="-1" aria-hidden="true">
@@ -4448,8 +4419,7 @@
                             <i class="bi bi-person-circle"></i>
                         </div>
                         <div>
-                            <h5 class="modal-title fw-bold sh-text-title mb-0" id="agroviaAccountModalLabel" style="font-family: 'Comic Relief', system-ui, sans-serif; font-size: 1.15rem;">My Account</h5>
-                            <small class="text-muted" style="font-size: 0.76rem;">BRX AGRO GLOBAL Institutional Portal</small>
+                            <h5 class="modal-title fw-bold sh-text-title mb-0" id="agroviaAccountModalLabel" style="font-size: 1.15rem;">My Account</h5>
                         </div>
                     </div>
                     <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
@@ -4460,7 +4430,7 @@
                     <!-- User Info Card -->
                     <div class="p-3 rounded-3 mb-3 sh-box-bg" style="border: 1px solid var(--bs-border-color);">
                         <div class="d-flex align-items-center gap-3">
-                            <div class="rounded-circle d-flex align-items-center justify-content-center flex-shrink-0" style="width: 52px; height: 52px; background: rgba(120, 162, 47, 0.18); color: var(--sh-primary); font-size: 1.75rem;">
+                            <div class="rounded-circle d-flex align-items-center justify-content-center flex-shrink-0" style="width: 48px; height: 48px; background: rgba(120, 162, 47, 0.18); color: var(--sh-primary); font-size: 1.6rem;">
                                 <i class="bi bi-person-check-fill"></i>
                             </div>
                             <div class="min-w-0 flex-grow-1">
@@ -4468,12 +4438,12 @@
                                 <div class="text-muted small text-truncate">{{ auth()->user()->email }}</div>
                                 <div class="mt-1">
                                     @if(auth()->user()->isAdmin())
-                                        <span class="badge bg-warning text-dark px-2 py-1 small fw-bold">
-                                            <i class="bi bi-shield-check me-1"></i>Administrator
+                                        <span class="badge bg-warning text-dark px-2 py-0.5 small fw-bold">
+                                            Administrator
                                         </span>
                                     @else
-                                        <span class="badge bg-success px-2 py-1 small fw-bold">
-                                            <i class="bi bi-patch-check-fill me-1"></i>Verified Commodity Buyer
+                                        <span class="badge bg-success px-2 py-0.5 small fw-bold">
+                                            Verified Commodity Buyer
                                         </span>
                                     @endif
                                 </div>
@@ -4484,84 +4454,64 @@
                     <!-- Admin Direct Access (If Admin) -->
                     @if(auth()->user()->isAdmin())
                         <div class="mb-3">
-                            <div class="small fw-bold text-uppercase text-muted mb-2" style="letter-spacing: 0.5px;">Administration Desk</div>
+                            <div class="small fw-bold text-uppercase text-muted mb-2" style="letter-spacing: 0.5px;">Admin Controls</div>
                             <div class="d-grid gap-2">
-                                <a href="{{ route('admin.dashboard') }}" class="btn btn-warning w-100 py-2.5 fw-bold d-flex align-items-center justify-content-center gap-2">
-                                    <i class="bi bi-speedometer2 fs-5"></i> Open Admin Dashboard
+                                <a href="{{ route('admin.dashboard') }}" class="btn btn-warning w-100 py-2 fw-bold d-flex align-items-center justify-content-center gap-2">
+                                    <i class="bi bi-speedometer2"></i> Dashboard
                                 </a>
-                                <a href="{{ route('admin.hero-slides.index') }}" class="btn btn-outline-success w-100 py-2 small fw-semibold d-flex align-items-center justify-content-center gap-2">
-                                    <i class="bi bi-images"></i> Edit Hero Section &amp; Text
+                                <a href="{{ route('admin.products.index') }}" class="btn btn-outline-secondary w-100 py-1.5 small d-flex align-items-center justify-content-center gap-2">
+                                    <i class="bi bi-box-seam"></i> Products
                                 </a>
-                                <a href="{{ route('admin.products.index') }}" class="btn btn-outline-secondary w-100 py-2 small d-flex align-items-center justify-content-center gap-2">
-                                    <i class="bi bi-box-seam"></i> Manage Products
-                                </a>
-                                <a href="{{ route('admin.inquiries.index') }}" class="btn btn-outline-secondary w-100 py-2 small d-flex align-items-center justify-content-center gap-2">
-                                    <i class="bi bi-envelope"></i> Trade Inquiries
+                                <a href="{{ route('admin.inquiries.index') }}" class="btn btn-outline-secondary w-100 py-1.5 small d-flex align-items-center justify-content-center gap-2">
+                                    <i class="bi bi-envelope"></i> Inquiries
                                 </a>
                             </div>
                         </div>
                         <hr class="border-secondary border-opacity-25 my-3">
                     @endif
 
-                    <!-- Quick Trade Actions -->
+                    <!-- Quick Actions -->
                     <div class="mb-3">
-                        <div class="small fw-bold text-uppercase text-muted mb-2" style="letter-spacing: 0.5px;">Trade Desk Actions</div>
+                        <div class="small fw-bold text-uppercase text-muted mb-2" style="letter-spacing: 0.5px;">Actions</div>
                         <div class="d-grid gap-2">
-                            <button type="button" class="btn btn-outline-primary py-2.5 fw-semibold d-flex align-items-center justify-content-center gap-2" onclick="openTradeDeskInbox('Hello BRX Agro Global, I am a registered buyer requesting commodity quotation.')">
-                                <i class="bi bi-inbox-fill fs-5 text-success"></i> Open Trade Desk Inbox &amp; Messages
+                            <button type="button" class="btn btn-outline-primary py-2 fw-semibold d-flex align-items-center justify-content-center gap-2" onclick="openTradeDeskInbox()">
+                                <i class="bi bi-inbox-fill text-success"></i> Trade Desk Inbox
                             </button>
-                            <a href="mailto:brxagroglobal@gmail.com?subject=Commercial%20Inquiry%20%E2%80%94%20{{ urlencode(auth()->user()->name) }}&body=Hello%20BRX%20Agro%20Global%20Trade%20Desk%2C%0A%0AMy%20registered%20buyer%20account%20is%20{{ urlencode(auth()->user()->email) }}.%0A%0APlease%20provide%20official%20FOB%2FCIF%20pricing%20and%20SGS%20specifications%20for%3A%0A-%20Target%20Commodity%3A%20%0A-%20Volume%20(MT)%3A%20%0A-%20Destination%20Port%3A%20%0A%0AThank%20you%2C%0A{{ urlencode(auth()->user()->name) }}" class="btn btn-outline-secondary py-2 fw-semibold d-flex align-items-center justify-content-center gap-2" title="Compose email directly on your device">
-                                <i class="bi bi-envelope-arrow-up-fill fs-5 text-primary"></i> Compose Email on Device
-                            </a>
                             <a href="#rfq-desk" data-bs-dismiss="modal" class="btn btn-sh-primary py-2 fw-bold d-flex align-items-center justify-content-center gap-2">
-                                <i class="bi bi-file-earmark-text fs-5"></i> Submit Commodity RFQ (500+ MT)
+                                <i class="bi bi-file-earmark-text"></i> Submit RFQ
                             </a>
-                            <button type="button" class="btn btn-outline-success py-2 fw-semibold d-flex align-items-center justify-content-center gap-2" onclick="closeAccountModalAndOpenCart()">
-                                <i class="bi bi-basket3 fs-5"></i> View Commodity Sample Cart
-                            </button>
                         </div>
                     </div>
 
-                    <!-- My Registered Inquiries & Messages in Account Box -->
-                    @if(isset($userInquiries) && $userInquiries->isNotEmpty())
+                    <!-- My Registered Orders -->
+                    @if(isset($userOrders) && $userOrders->isNotEmpty())
                         <div class="mb-3">
-                            <div class="d-flex justify-content-between align-items-center mb-2">
-                                <span class="small fw-bold text-uppercase text-muted" style="letter-spacing: 0.5px;">My Desk Inquiries ({{ $userInquiries->count() }})</span>
-                                <button type="button" class="btn btn-link btn-sm p-0 text-success text-decoration-none fw-semibold" onclick="openTradeDeskInbox()">New Message</button>
-                            </div>
-                            <div class="list-group list-group-flush rounded-3 border" style="max-height: 190px; overflow-y: auto;">
-                                @foreach($userInquiries as $inq)
-                                    <div class="list-group-item p-2.5 small" style="background: var(--sh-surface);">
-                                        <div class="d-flex justify-content-between align-items-center mb-1">
-                                            <strong class="text-truncate me-2" style="max-width: 180px;">{{ $inq->subject ?: 'Trade Inquiry' }}</strong>
-                                            <span class="badge {{ $inq->status === 'resolved' ? 'bg-success' : ($inq->status === 'in_progress' ? 'bg-primary' : 'bg-secondary') }} rounded-pill" style="font-size: 0.65rem;">
-                                                {{ ucfirst($inq->status) }}
-                                            </span>
+                            <div class="small fw-bold text-uppercase text-muted mb-2" style="letter-spacing: 0.5px;">Orders ({{ $userOrders->count() }})</div>
+                            <div class="list-group list-group-flush rounded-3 border" style="max-height: 160px; overflow-y: auto;">
+                                @foreach($userOrders as $ord)
+                                    <div class="list-group-item p-2.5 small d-flex justify-content-between align-items-center" style="background: var(--sh-surface);">
+                                        <div>
+                                            <strong class="text-success">{{ $ord->order_number }}</strong>
+                                            <div class="text-muted" style="font-size: 0.72rem;">{{ $ord->created_at->format('M d, Y') }}</div>
                                         </div>
-                                        <div class="text-muted d-flex justify-content-between align-items-center" style="font-size: 0.72rem;">
-                                            <span>{{ $inq->created_at->format('M d, H:i') }}</span>
-                                            <a href="javascript:void(0)" onclick="openTradeDeskInbox(); $('#inboxMessagesTabBtn').tab('show');" class="text-success text-decoration-none fw-semibold">View in Desk Inbox</a>
+                                        <div class="text-end">
+                                            <span class="badge bg-warning text-dark rounded-pill mb-1" style="font-size: 0.65rem;">{{ ucfirst($ord->status) }}</span>
+                                            <div class="fw-semibold" style="font-size: 0.78rem;">{{ $ord->total_amount > 0 ? '$'.number_format($ord->total_amount, 2) : 'Quote' }}</div>
                                         </div>
                                     </div>
                                 @endforeach
                             </div>
                         </div>
-                    @endif
-
-                    @if(isset($userOrders) && $userOrders->isNotEmpty())
+                    @elseif(isset($userInquiries) && $userInquiries->isNotEmpty())
                         <div class="mb-3">
-                            <div class="small fw-bold text-uppercase text-muted mb-2" style="letter-spacing: 0.5px;">My Registered Orders ({{ $userOrders->count() }})</div>
+                            <div class="small fw-bold text-uppercase text-muted mb-2" style="letter-spacing: 0.5px;">Inquiries ({{ $userInquiries->count() }})</div>
                             <div class="list-group list-group-flush rounded-3 border" style="max-height: 160px; overflow-y: auto;">
-                                @foreach($userOrders as $ord)
-                                    <div class="list-group-item p-2.5 small" style="background: var(--sh-surface);">
-                                        <div class="d-flex justify-content-between align-items-center">
-                                            <span class="fw-bold text-success">{{ $ord->order_number }}</span>
-                                            <span class="badge bg-warning text-dark rounded-pill" style="font-size: 0.65rem;">{{ ucfirst($ord->status) }}</span>
-                                        </div>
-                                        <div class="text-muted d-flex justify-content-between" style="font-size: 0.72rem;">
-                                            <span>{{ $ord->created_at->format('M d, Y') }}</span>
-                                            <span>{{ $ord->total_amount > 0 ? '$'.number_format($ord->total_amount, 2) : 'Direct Wholesale RFQ' }}</span>
-                                        </div>
+                                @foreach($userInquiries as $inq)
+                                    <div class="list-group-item p-2.5 small d-flex justify-content-between align-items-center" style="background: var(--sh-surface);">
+                                        <strong class="text-truncate me-2" style="max-width: 180px;">{{ $inq->subject ?: 'Trade Inquiry' }}</strong>
+                                        <span class="badge {{ $inq->status === 'resolved' ? 'bg-success' : 'bg-secondary' }} rounded-pill" style="font-size: 0.65rem;">
+                                            {{ ucfirst($inq->status) }}
+                                        </span>
                                     </div>
                                 @endforeach
                             </div>
@@ -4569,37 +4519,19 @@
                     @endif
 
                     <!-- Active Session & Device Security Section -->
-                    <div class="mb-3">
-                        <div class="d-flex justify-content-between align-items-center mb-2">
-                            <span class="small fw-bold text-uppercase text-muted" style="letter-spacing: 0.5px;">Signed-in Devices &amp; Security</span>
-                            <span class="badge bg-success-subtle text-success border border-success-subtle rounded-pill px-2 py-0.5" style="font-size: 0.65rem;">
-                                <i class="bi bi-shield-check me-1"></i>Protected Connection
-                            </span>
-                        </div>
-                        <div class="p-2.5 rounded-3 sh-box-bg mb-2" style="border: 1px solid var(--bs-border-color); font-size: 0.8rem;">
-                            <div class="d-flex align-items-center justify-content-between mb-1.5">
-                                <div class="d-flex align-items-center gap-2">
-                                    <i class="bi bi-laptop text-success fs-5"></i>
-                                    <div>
-                                        <strong class="d-block sh-text-title">Current Device</strong>
-                                        <small class="text-muted">You are safely signed in on this browser</small>
-                                    </div>
-                                </div>
-                                <span class="badge bg-success rounded-pill px-2 py-0.5" style="font-size: 0.65rem;">This Device</span>
+                    <div class="p-2.5 rounded-3 sh-box-bg mb-3" style="border: 1px solid var(--bs-border-color); font-size: 0.82rem;">
+                        <div class="d-flex align-items-center justify-content-between">
+                            <div class="d-flex align-items-center gap-2">
+                                <i class="bi bi-laptop text-success fs-5"></i>
+                                <span class="fw-semibold">Current Device Active</span>
                             </div>
-                            <button type="button" class="btn btn-sm btn-outline-danger w-100 mt-2 fw-semibold d-flex align-items-center justify-content-center gap-1.5" onclick="promptLogoutOtherSessions()">
-                                <i class="bi bi-box-arrow-right"></i> Sign Out of Other Devices
+                            <button type="button" class="btn btn-sm btn-outline-danger" onclick="promptLogoutOtherSessions()">
+                                Sign Out Others
                             </button>
                         </div>
                     </div>
 
-                    <!-- Incoterms & Origination Info Strip -->
-                    <div class="p-2.5 rounded-3 mb-3 small d-flex align-items-center gap-2" style="background: rgba(120, 162, 47, 0.08); border: 1px solid rgba(120, 162, 47, 0.22); font-size: 0.8rem;">
-                        <i class="bi bi-shield-lock-fill text-success fs-5 flex-shrink-0"></i>
-                        <span>All quotations &amp; contracts executed under Incoterms 2020 (CIF/FOB Santos) with official MAPA phytosanitary clearance.</span>
-                    </div>
-
-                    <!-- Sign Out Button (Opens Modal) -->
+                    <!-- Sign Out Button -->
                     <button type="button" class="btn btn-outline-danger w-100 py-2 fw-bold d-flex align-items-center justify-content-center gap-2" data-bs-toggle="modal" data-bs-target="#universalLogoutModal">
                         <i class="bi bi-box-arrow-right fs-5"></i> Sign Out
                     </button>
@@ -4615,12 +4547,12 @@
                 <div class="modal-header border-bottom border-secondary border-opacity-25 py-2.5 px-3">
                     <div class="d-flex align-items-center gap-2">
                         <i class="bi bi-clock-history text-warning fs-5"></i>
-                        <h6 class="modal-title fw-bold sh-text-title mb-0" style="font-size: 0.95rem;">Are You Still There?</h6>
+                        <h6 class="modal-title fw-bold sh-text-title mb-0" style="font-size: 0.95rem;">Session Expiring</h6>
                     </div>
                 </div>
                 <div class="modal-body p-3 text-center">
-                    <p class="small text-muted mb-3" style="line-height: 1.5; font-size: 0.8rem;">
-                        To protect your account and orders, your sign-in will expire soon due to inactivity. Would you like to stay signed in?
+                    <p class="small text-muted mb-3">
+                        Your session will expire soon due to inactivity. Stay signed in?
                     </p>
                     <div class="d-flex gap-2">
                         <button type="button" class="btn btn-sh-primary flex-grow-1 py-1.5 fw-bold small" onclick="extendUserSession()">

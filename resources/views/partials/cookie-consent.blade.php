@@ -252,49 +252,31 @@
 
 <!-- 1. Floating Cookie Consent Banner -->
 <aside id="brxCookieBanner" role="region" aria-label="Cookie and Privacy Consent">
-    <div class="row align-items-center g-3">
-        <div class="col-lg-8">
-            <div class="d-flex align-items-start gap-3">
-                <div class="rounded-3 d-none d-sm-flex align-items-center justify-content-center flex-shrink-0" style="width: 46px; height: 46px; background: rgba(120, 162, 47, 0.25); color: #a3e635; font-size: 1.4rem; border: 1px solid rgba(120, 162, 47, 0.4);">
-                    <i class="bi bi-shield-check"></i>
+    <div class="d-flex flex-column flex-md-row align-items-md-center justify-content-between gap-3">
+        <div class="d-flex align-items-center gap-3">
+            <div class="rounded-circle d-none d-sm-flex align-items-center justify-content-center flex-shrink-0" style="width: 38px; height: 38px; background: rgba(120, 162, 47, 0.25); color: #a3e635; font-size: 1.2rem;">
+                <i class="bi bi-cookie"></i>
+            </div>
+            <div>
+                <div class="d-flex align-items-center gap-2 mb-1">
+                    <h6 class="cookie-title mb-0" style="font-size: 0.96rem;">We value your privacy</h6>
+                    <span class="badge border border-success-subtle text-success-emphasis rounded-pill px-2 py-0.5" style="font-size: 0.65rem;">LGPD &bull; GDPR</span>
                 </div>
-                <div>
-                    <div class="d-flex align-items-center gap-2 mb-2 flex-wrap">
-                        <span class="cookie-title">We value your privacy</span>
-                        <span class="badge d-inline-flex align-items-center gap-1.5" style="background: #14532d; color: #ffffff !important; border: 1.5px solid #4ade80; font-size: 0.74rem; font-weight: 800; letter-spacing: 0.6px; padding: 5px 12px; border-radius: 9999px; text-transform: uppercase; box-shadow: 0 2px 8px rgba(0,0,0,0.4);">
-                            <i class="bi bi-shield-fill-check" style="color: #4ade80; font-size: 0.85rem;"></i>
-                            <span style="color: #ffffff !important; font-weight: 800 !important;">LGPD &bull; GDPR Compliant</span>
-                        </span>
-                    </div>
-                    <p class="cookie-body mb-2">
-                        We use cookies and similar technologies to ensure our website operates securely, keep your trade sessions active, and remember your commodity cart preferences. With your permission, we also use cookies to improve performance and personalize your commercial experience.
-                    </p>
-                    <div class="d-flex align-items-center gap-3 small flex-wrap" style="font-size: 0.8rem;">
-                        <a href="javascript:void(0)" onclick="BRXCookieManager.openPolicy()" class="cookie-link">
-                            <i class="bi bi-file-earmark-lock2 me-1"></i>Read Cookie &amp; Privacy Policy
-                        </a>
-                        <span class="text-white-50">&bull;</span>
-                        <a href="javascript:void(0)" onclick="BRXCookieManager.openPreferences()" class="cookie-link">
-                            <i class="bi bi-sliders me-1"></i>Customize Settings
-                        </a>
-                    </div>
-                </div>
+                <p class="cookie-body mb-0" style="font-size: 0.82rem;">
+                    We use cookies to maintain your session and keep your cart saved.
+                </p>
             </div>
         </div>
-        <div class="col-lg-4">
-            <div class="d-flex flex-column flex-sm-row flex-lg-column gap-2 justify-content-end">
-                <button type="button" class="btn btn-cookie-accept w-100 d-flex align-items-center justify-content-center gap-2" onclick="BRXCookieManager.acceptAll()">
-                    <i class="bi bi-check2-circle fs-6"></i> Accept all cookies
-                </button>
-                <div class="d-flex gap-2 w-100">
-                    <button type="button" class="btn btn-cookie-necessary flex-fill text-nowrap" onclick="BRXCookieManager.rejectNonEssential()">
-                        Necessary only
-                    </button>
-                    <button type="button" class="btn btn-cookie-manage flex-fill text-nowrap" onclick="BRXCookieManager.openPreferences()">
-                        Customize
-                    </button>
-                </div>
-            </div>
+        <div class="d-flex align-items-center gap-2 flex-shrink-0 flex-wrap">
+            <button type="button" class="btn btn-cookie-accept px-3 py-1.5 text-nowrap" onclick="BRXCookieManager.acceptAll()">
+                Accept All
+            </button>
+            <button type="button" class="btn btn-cookie-necessary px-3 py-1.5 text-nowrap" onclick="BRXCookieManager.rejectNonEssential()">
+                Necessary Only
+            </button>
+            <button type="button" class="btn btn-cookie-manage px-3 py-1.5 text-nowrap" onclick="BRXCookieManager.openPreferences()">
+                Customize
+            </button>
         </div>
     </div>
 </aside>
@@ -306,20 +288,19 @@
             
             <div class="modal-header border-bottom border-secondary border-opacity-25 px-4 py-3" style="background: #0f172a; color: #ffffff;">
                 <div class="d-flex align-items-center gap-3">
-                    <div class="rounded-3 d-flex align-items-center justify-content-center flex-shrink-0" style="width: 40px; height: 40px; background: rgba(120, 162, 47, 0.25); color: #a3e635; font-size: 1.3rem; border: 1px solid rgba(120, 162, 47, 0.4);">
+                    <div class="rounded-3 d-flex align-items-center justify-content-center flex-shrink-0" style="width: 38px; height: 38px; background: rgba(120, 162, 47, 0.25); color: #a3e635; font-size: 1.2rem;">
                         <i class="bi bi-sliders"></i>
                     </div>
                     <div>
-                        <h5 class="modal-title fw-bold text-white mb-0" id="cookiePreferencesModalLabel" style="font-size: 1.15rem;">Cookie Preferences &amp; Settings</h5>
-                        <small class="text-white-50" style="font-size: 0.78rem;">BRX AGRO GLOBAL IMPORTA&Ccedil;&Atilde;O E EXPORTA&Ccedil;&Atilde;O LTDA &bull; CNPJ 38.471.480/0001-41</small>
+                        <h5 class="modal-title fw-bold text-white mb-0" id="cookiePreferencesModalLabel" style="font-size: 1.1rem;">Cookie Preferences</h5>
                     </div>
                 </div>
                 <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
             </div>
 
             <div class="modal-body p-4">
-                <p class="small mb-3" style="color: var(--bs-secondary-color); font-size: 0.88rem; line-height: 1.55;">
-                    When you visit our commercial trading platform, we store and retrieve information on your browser in the form of cookies. You can review each cookie category below and choose which optional cookies you authorize. Your preferences can be updated at any time.
+                <p class="small mb-3 text-muted">
+                    Manage your cookie preferences below. Essential cookies cannot be turned off.
                 </p>
 
                 <!-- Category 1: Strictly Necessary -->
@@ -331,16 +312,9 @@
                         </div>
                         <span class="badge badge-always-active rounded-pill">Always Active</span>
                     </div>
-                    <p class="cookie-cat-desc mb-2.5">
-                        These cookies are essential for our store to function. They keep you safely signed in, keep items saved in your cart as you browse, and protect your information from unauthorized tampering. Because they are necessary for the website to work, they cannot be switched off.
+                    <p class="cookie-cat-desc mb-0">
+                        Essential for site security, sign-in state, and saved cart items.
                     </p>
-                    <div class="small d-flex align-items-center flex-wrap gap-1">
-                        <span class="fw-bold me-1" style="font-size: 0.76rem; color: var(--bs-secondary-color);">What these do:</span>
-                        <span class="badge bg-secondary-subtle text-body border" style="font-size: 0.72rem;">Secure Sign-in</span>
-                        <span class="badge bg-secondary-subtle text-body border" style="font-size: 0.72rem;">Saved Cart</span>
-                        <span class="badge bg-secondary-subtle text-body border" style="font-size: 0.72rem;">Security Protection</span>
-                        <span class="badge bg-secondary-subtle text-body border" style="font-size: 0.72rem;">Cookie Choices</span>
-                    </div>
                 </div>
 
                 <!-- Category 2: Functional & Trade Desk -->
@@ -348,21 +322,15 @@
                     <div class="d-flex align-items-center justify-content-between mb-2">
                         <div class="d-flex align-items-center gap-2">
                             <i class="bi bi-chat-left-quote-fill text-primary fs-5"></i>
-                            <span class="cookie-cat-title">Functional &amp; Trade Desk Cookies</span>
+                            <span class="cookie-cat-title">Functional Preferences</span>
                         </div>
                         <div class="form-check form-switch m-0">
                             <input class="form-check-input cookie-switch" type="checkbox" role="switch" id="cookieSwitchFunctional" checked>
                         </div>
                     </div>
-                    <p class="cookie-cat-desc mb-2.5">
-                        These cookies remember your personal preferences so you do not have to re-enter them on every visit. They remember your messaging preferences, contact defaults, and display mode (such as Light or Dark view).
+                    <p class="cookie-cat-desc mb-0">
+                        Remembers your display theme (Light / Dark) and desk preferences.
                     </p>
-                    <div class="small d-flex align-items-center flex-wrap gap-1">
-                        <span class="fw-bold me-1" style="font-size: 0.76rem; color: var(--bs-secondary-color);">What these do:</span>
-                        <span class="badge bg-secondary-subtle text-body border" style="font-size: 0.72rem;">Inbox Preferences</span>
-                        <span class="badge bg-secondary-subtle text-body border" style="font-size: 0.72rem;">Light / Dark Theme</span>
-                        <span class="badge bg-secondary-subtle text-body border" style="font-size: 0.72rem;">Device Settings</span>
-                    </div>
                 </div>
 
                 <!-- Category 3: Analytics & Performance -->
@@ -370,20 +338,15 @@
                     <div class="d-flex align-items-center justify-content-between mb-2">
                         <div class="d-flex align-items-center gap-2">
                             <i class="bi bi-graph-up text-info fs-5"></i>
-                            <span class="cookie-cat-title">Analytics &amp; Performance Cookies</span>
+                            <span class="cookie-cat-title">Analytics &amp; Performance</span>
                         </div>
                         <div class="form-check form-switch m-0">
                             <input class="form-check-input cookie-switch" type="checkbox" role="switch" id="cookieSwitchAnalytics">
                         </div>
                     </div>
-                    <p class="cookie-cat-desc mb-2.5">
-                        These cookies help us understand which commodities and features are most popular so we can optimize website speed and browsing reliability for all visitors. All collected information is completely anonymous.
+                    <p class="cookie-cat-desc mb-0">
+                        Helps measure anonymous site performance to keep pages fast and responsive.
                     </p>
-                    <div class="small d-flex align-items-center flex-wrap gap-1">
-                        <span class="fw-bold me-1" style="font-size: 0.76rem; color: var(--bs-secondary-color);">What these do:</span>
-                        <span class="badge bg-secondary-subtle text-body border" style="font-size: 0.72rem;">Page Speed Insights</span>
-                        <span class="badge bg-secondary-subtle text-body border" style="font-size: 0.72rem;">Anonymous Usage Trends</span>
-                    </div>
                 </div>
 
                 <!-- Category 4: Commercial RFQ Attribution -->
@@ -391,20 +354,15 @@
                     <div class="d-flex align-items-center justify-content-between mb-2">
                         <div class="d-flex align-items-center gap-2">
                             <i class="bi bi-bullseye text-warning fs-5"></i>
-                            <span class="cookie-cat-title">Marketing &amp; Trade Attribution Cookies</span>
+                            <span class="cookie-cat-title">Marketing &amp; Attribution</span>
                         </div>
                         <div class="form-check form-switch m-0">
                             <input class="form-check-input cookie-switch" type="checkbox" role="switch" id="cookieSwitchMarketing">
                         </div>
                     </div>
-                    <p class="cookie-cat-desc mb-2.5">
-                        These cookies help route your order inquiries directly to the specialized desk officer for your commodity (such as Grain, Sugar, Coffee, or Fertilizer) based on how you discovered us.
+                    <p class="cookie-cat-desc mb-0">
+                        Routes inquiries to the relevant commodity trade desk.
                     </p>
-                    <div class="small d-flex align-items-center flex-wrap gap-1">
-                        <span class="fw-bold me-1" style="font-size: 0.76rem; color: var(--bs-secondary-color);">What these do:</span>
-                        <span class="badge bg-secondary-subtle text-body border" style="font-size: 0.72rem;">Specialist Routing</span>
-                        <span class="badge bg-secondary-subtle text-body border" style="font-size: 0.72rem;">Inquiry Source</span>
-                    </div>
                 </div>
 
             </div>
