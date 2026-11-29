@@ -9,6 +9,7 @@ use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Hash;
+use Illuminate\Support\Str;
 use Illuminate\Validation\ValidationException;
 
 class SessionController extends Controller
@@ -88,32 +89,34 @@ class SessionController extends Controller
     }
 
     /**
-     * Log out all other browser sessions for the authenticated user.
+     * Log out all other browser sessions for the authenticated user without requiring password re-entry.
      */
     public function logoutOtherDevices(Request $request): JsonResponse
     {
-        $request->validate([
-            'password' => ['required', 'string'],
-        ]);
-
         /** @var User $user */
         $user = Auth::user();
 
-        if (! Hash::check($request->password, $user->password)) {
-            throw ValidationException::withMessages([
-                'password' => ['The password you entered is incorrect. Please try again.'],
-            ]);
+        if (! $user) {
+            return response()->json([
+                'status' => 'error',
+                'message' => 'Unauthenticated.',
+            ], 401);
         }
 
-        // Invalidate other sessions in guard
-        Auth::logoutOtherDevices($request->password);
+        // Rotate remember token to invalidate persistent cookies on other devices
+        $user->setRememberToken(Str::random(60));
+        $user->save();
 
-        // Delete from database sessions table
+        // Delete from database sessions table, keeping only current session
         $currentSessionId = $request->session()->getId();
-        DB::table('sessions')
-            ->where('user_id', $user->id)
-            ->where('id', '!=', $currentSessionId)
-            ->delete();
+        try {
+            DB::table('sessions')
+                ->where('user_id', $user->id)
+                ->where('id', '!=', $currentSessionId)
+                ->delete();
+        } catch (\Throwable $e) {
+            // Session driver may vary
+        }
 
         return response()->json([
             'status' => 'success',

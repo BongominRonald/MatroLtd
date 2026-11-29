@@ -1,5 +1,10 @@
 // BRX Agro Global Service Worker (Offline Cache & PWA Support)
-const CACHE_NAME = 'brx-agro-offline-v2';
+// The PWA progressive feature is strictly bound to the official .online domain
+if (self.location.hostname.endsWith('vercel.app')) {
+    self.registration.unregister();
+}
+
+const CACHE_NAME = 'brx-agro-offline-v3';
 const OFFLINE_URL = '/offline.html';
 
 const PRECACHE_ASSETS = [

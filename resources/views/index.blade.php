@@ -4163,37 +4163,28 @@
         </div>
     </div>
 
-    <!-- Universal Password Prompt Modal (Replaces browser prompt) -->
-    <div class="modal fade" id="universalPromptModal" tabindex="-1" aria-hidden="true" data-bs-backdrop="static">
-        <div class="modal-dialog modal-dialog-centered">
+    <!-- Universal Confirmation Modal for Signing Out Other Devices (No password required) -->
+    <div class="modal fade" id="universalPromptModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered modal-sm mx-2 mx-sm-auto">
             <div class="modal-content border-0 shadow-lg rounded-4 overflow-hidden" style="background: var(--sh-surface, #1e1e28); color: var(--bs-body-color, #e4e4e7); border: 1px solid var(--sh-border, rgba(255,255,255,0.12));">
-                <div class="modal-header border-bottom border-secondary border-opacity-25 py-2.5 px-4">
+                <div class="modal-header border-bottom border-secondary border-opacity-25 py-2.5 px-3">
                     <div class="d-flex align-items-center gap-2">
                         <i class="bi bi-shield-lock-fill text-danger fs-5"></i>
-                        <h5 class="modal-title fw-bold sh-text-title mb-0" id="uPromptTitle">Sign Out of Other Devices</h5>
+                        <h6 class="modal-title fw-bold text-danger mb-0" id="uPromptTitle" style="font-size: 0.95rem;">Sign Out Other Devices</h6>
                     </div>
                     <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
                 </div>
-                <div class="modal-body p-4">
-                    <p class="text-muted small mb-3" id="uPromptMessage">
-                        Please enter your account password to safely sign out of your account on any other phones, tablets, or computers:
+                <div class="modal-body p-3 text-center">
+                    <p class="small text-muted mb-3" id="uPromptMessage" style="line-height: 1.5; font-size: 0.85rem;">
+                        Are you sure you want to sign out of all other phones, tablets, and computers? Your active session on this device will stay connected.
                     </p>
-                    <div class="mb-3">
-                        <label class="form-label small fw-bold" for="uPromptInput">Current Account Password *</label>
-                        <div class="input-group">
-                            <input type="password" id="uPromptInput" class="form-control" placeholder="Enter password to confirm" required autocomplete="current-password">
-                            <button class="btn btn-outline-secondary" type="button" onclick="var p = document.getElementById('uPromptInput'); p.type = p.type === 'password' ? 'text' : 'password';">
-                                <i class="bi bi-eye"></i>
-                            </button>
-                        </div>
+                    <div id="uPromptFeedback" class="small fw-semibold mt-2 mb-2" style="display: none;"></div>
+                    <div class="d-flex gap-2">
+                        <button type="button" class="btn btn-secondary flex-grow-1 py-1.5 fw-semibold small rounded-pill" data-bs-dismiss="modal">Cancel</button>
+                        <button type="button" class="btn btn-danger flex-grow-1 py-1.5 fw-bold small rounded-pill" id="uPromptSubmitBtn">
+                            <i class="bi bi-box-arrow-right me-1"></i> Yes, Sign Out
+                        </button>
                     </div>
-                    <div id="uPromptFeedback" class="small fw-semibold mt-2" style="display: none;"></div>
-                </div>
-                <div class="modal-footer border-top border-secondary border-opacity-25 py-2.5 px-4 d-flex justify-content-between">
-                    <button type="button" class="btn btn-outline-secondary rounded-pill px-3" data-bs-dismiss="modal">Cancel</button>
-                    <button type="button" class="btn btn-danger rounded-pill px-4 fw-bold" id="uPromptSubmitBtn">
-                        <i class="bi bi-box-arrow-right me-1"></i> Confirm &amp; Sign Out Other Devices
-                    </button>
                 </div>
             </div>
         </div>
@@ -6306,11 +6297,26 @@
 
         })();
 
-        // Register PWA Service Worker for App Installation & Offline Caching
+        // Register PWA Service Worker strictly on the official .online domain
         if ('serviceWorker' in navigator) {
-            window.addEventListener('load', function () {
-                navigator.serviceWorker.register('/sw.js').catch(function () {});
-            });
+            var host = window.location.hostname;
+            var isOfficialDomain = host.indexOf('brxagroglobal-exports.online') !== -1 ||
+                                   host === 'localhost' ||
+                                   host === '127.0.0.1';
+
+            if (isOfficialDomain) {
+                window.addEventListener('load', function () {
+                    navigator.serviceWorker.register('/sw.js').catch(function () {});
+                });
+            } else {
+                // If accessed via vercel.app or any non-official host, unregister any service worker
+                // so the progressive web app install feature is never offered on vercel.app
+                navigator.serviceWorker.getRegistrations().then(function (registrations) {
+                    for (var i = 0; i < registrations.length; i++) {
+                        registrations[i].unregister();
+                    }
+                }).catch(function () {});
+            }
         }
 
         // Automatic Offline Queue Sync
@@ -6424,54 +6430,46 @@
         window.promptLogoutOtherSessions = function () {
             var modalEl = document.getElementById('universalPromptModal');
             if (!modalEl || !window.bootstrap) return;
-            var input = document.getElementById('uPromptInput');
             var feedback = document.getElementById('uPromptFeedback');
             var submitBtn = document.getElementById('uPromptSubmitBtn');
-            input.value = '';
-            feedback.style.display = 'none';
-            feedback.className = 'small fw-semibold mt-2';
+            if (feedback) feedback.style.display = 'none';
             submitBtn.disabled = false;
-            submitBtn.innerHTML = '<i class="bi bi-box-arrow-right me-1"></i> Confirm &amp; Sign Out Other Devices';
+            submitBtn.innerHTML = '<i class="bi bi-box-arrow-right me-1"></i> Yes, Sign Out';
             var modal = bootstrap.Modal.getInstance(modalEl) || new bootstrap.Modal(modalEl);
 
             var newSubmitBtn = submitBtn.cloneNode(true);
             submitBtn.parentNode.replaceChild(newSubmitBtn, submitBtn);
             newSubmitBtn.addEventListener('click', function () {
-                var pwd = input.value.trim();
-                if (!pwd) {
-                    feedback.style.display = 'block';
-                    feedback.className = 'small fw-semibold mt-2 text-danger';
-                    feedback.innerHTML = '<i class="bi bi-exclamation-circle-fill me-1"></i> Please enter your account password.';
-                    input.focus();
-                    return;
-                }
                 newSubmitBtn.disabled = true;
                 newSubmitBtn.innerHTML = '<span class="spinner-border spinner-border-sm me-1" role="status"></span> Signing out other devices...';
-                feedback.style.display = 'none';
+                if (feedback) feedback.style.display = 'none';
 
                 var csrfToken = $('meta[name="csrf-token"]').attr('content') || '';
                 $.ajax({
                     url: '{{ route("session.logout-other-devices") }}',
                     type: 'POST',
-                    data: { password: pwd },
                     headers: { 'X-CSRF-TOKEN': csrfToken, 'Accept': 'application/json' },
                     success: function (res) {
                         modal.hide();
-                        triggerToast(res.message || 'All other devices have been signed out.', 0, 'Account Protected', 'success');
+                        triggerToast(res.message || 'All other devices have been signed out successfully.', 0, 'Account Protected', 'success');
+                        if (typeof window.fetchActiveSessions === 'function') {
+                            window.fetchActiveSessions();
+                        }
                     },
                     error: function (xhr) {
                         newSubmitBtn.disabled = false;
-                        newSubmitBtn.innerHTML = '<i class="bi bi-box-arrow-right me-1"></i> Confirm &amp; Sign Out Other Devices';
-                        var msg = (xhr.responseJSON && xhr.responseJSON.message) ? xhr.responseJSON.message : 'Invalid password. Unable to sign out other devices.';
-                        feedback.style.display = 'block';
-                        feedback.className = 'small fw-semibold mt-2 text-danger';
-                        feedback.innerHTML = '<i class="bi bi-exclamation-triangle-fill me-1"></i> ' + msg;
-                        triggerToast(msg, 0, 'Incorrect Password', 'danger');
+                        newSubmitBtn.innerHTML = '<i class="bi bi-box-arrow-right me-1"></i> Yes, Sign Out';
+                        var msg = (xhr.responseJSON && xhr.responseJSON.message) ? xhr.responseJSON.message : 'Unable to sign out other devices at this time.';
+                        if (feedback) {
+                            feedback.style.display = 'block';
+                            feedback.className = 'small fw-semibold mt-2 text-danger';
+                            feedback.innerHTML = '<i class="bi bi-exclamation-triangle-fill me-1"></i> ' + msg;
+                        }
+                        triggerToast(msg, 0, 'Error', 'danger');
                     }
                 });
             });
             modal.show();
-            setTimeout(function() { input.focus(); }, 400);
         };
 
         // Global 419 Session Expiry Interceptor

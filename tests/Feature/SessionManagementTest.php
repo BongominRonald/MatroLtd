@@ -71,17 +71,8 @@ class SessionManagementTest extends TestCase
         $devicesResponse->assertOk()
             ->assertJsonPath('status', 'success');
 
-        // Attempt logout other devices with invalid password
-        $failResponse = $this->actingAs($user)->postJson(route('session.logout-other-devices'), [
-            'password' => 'WrongPassword',
-        ]);
-
-        $failResponse->assertStatus(422);
-
-        // Attempt logout other devices with correct password
-        $successResponse = $this->actingAs($user)->postJson(route('session.logout-other-devices'), [
-            'password' => $password,
-        ]);
+        // Sign out other devices without requiring password re-entry
+        $successResponse = $this->actingAs($user)->postJson(route('session.logout-other-devices'));
 
         $successResponse->assertOk()
             ->assertJsonPath('status', 'success')

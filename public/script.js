@@ -360,6 +360,9 @@ function displayActiveSession(username, redirectUrl) {
 }
 
 btnLogout.addEventListener('click', async () => {
+    if (!confirm('Are you sure you want to sign out?')) {
+        return;
+    }
     const logoutUrl = btnLogout.getAttribute('data-logout-url') || '/logout';
     try {
         await fetch(logoutUrl, {
