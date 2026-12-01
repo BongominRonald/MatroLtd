@@ -308,4 +308,34 @@ class ExampleTest extends TestCase
         $offlineHtmlResp->assertHeader('Content-Type', 'text/html; charset=utf-8');
         $offlineHtmlResp->assertSee('Offline Mode');
     }
+
+    public function test_footer_social_channels_render_working_actions_and_optional_external_profiles(): void
+    {
+        $response = $this->get('/');
+        $response->assertStatus(200);
+
+        $response->assertSee('https://wa.me/5511958353433', false);
+        $response->assertSee('copyWeChatId()', false);
+        $response->assertSee('bi-wechat', false);
+        $response->assertSee('openTradeDeskInbox()', false);
+        $response->assertSee('mailto:brxagroglobal@gmail.com', false);
+        $response->assertSee('handleEmailContactClick()', false);
+        $response->assertSee('#rfq-desk', false);
+
+        $response->assertDontSee('linkedin.com/company/brxagroglobal', false);
+        $response->assertDontSee('x.com/brxagroglobal', false);
+        $response->assertDontSee('youtube.com/@brxagroglobal', false);
+
+        config([
+            'services.social.linkedin' => 'https://www.linkedin.com/company/test-brx',
+            'services.social.instagram' => 'https://www.instagram.com/test_brx',
+        ]);
+
+        $configuredResp = $this->get('/');
+        $configuredResp->assertStatus(200);
+        $configuredResp->assertSee('https://www.linkedin.com/company/test-brx', false);
+        $configuredResp->assertSee('bi-linkedin', false);
+        $configuredResp->assertSee('https://www.instagram.com/test_brx', false);
+        $configuredResp->assertSee('bi-instagram', false);
+    }
 }

@@ -98,38 +98,51 @@
             }
         }
 
+        $configuredSocialUrls = array_values(array_filter([
+            config('services.social.linkedin'),
+            config('services.social.instagram'),
+            config('services.social.facebook'),
+            config('services.social.x'),
+            config('services.social.youtube'),
+        ]));
+
+        $corporationSchema = [
+            '@type' => 'Corporation',
+            '@id' => url('/') . '#organization',
+            'name' => 'BRX AGRO GLOBAL IMPORTAÇÃO E EXPORTAÇÃO LTDA',
+            'alternateName' => 'BRX Agro Global',
+            'url' => url('/'),
+            'logo' => asset('img/BRX Agro Global Product Emblem.png'),
+            'image' => asset('img/carousel-1.jpg'),
+            'description' => 'Brazilian institutional agro-commodity origination and export trading house supplying Non-GMO & GMO Soybeans, ICUMSA 45 Cane Sugar, Yellow Corn, Arabica Green Coffee, Edible Oils, and SIF/Halal Frozen Proteins worldwide.',
+            'taxID' => '38.471.480/0001-41',
+            'email' => config('services.company.trade_desk_email', 'brxagroglobal@gmail.com'),
+            'telephone' => '+55-11-95835-3433',
+            'address' => [
+                '@type' => 'PostalAddress',
+                'addressLocality' => 'São Paulo',
+                'addressRegion' => 'SP',
+                'addressCountry' => 'BR',
+            ],
+            'contactPoint' => [
+                [
+                    '@type' => 'ContactPoint',
+                    'telephone' => '+55-11-95835-3433',
+                    'email' => config('services.company.trade_desk_email', 'brxagroglobal@gmail.com'),
+                    'contactType' => 'sales',
+                    'areaServed' => 'Worldwide',
+                    'availableLanguage' => ['English', 'Portuguese', 'Spanish'],
+                ],
+            ],
+        ];
+        if (!empty($configuredSocialUrls)) {
+            $corporationSchema['sameAs'] = $configuredSocialUrls;
+        }
+
         $jsonLdGraph = [
             '@context' => 'https://schema.org',
             '@graph' => [
-                [
-                    '@type' => 'Corporation',
-                    '@id' => url('/') . '#organization',
-                    'name' => 'BRX AGRO GLOBAL IMPORTAÇÃO E EXPORTAÇÃO LTDA',
-                    'alternateName' => 'BRX Agro Global',
-                    'url' => url('/'),
-                    'logo' => asset('img/BRX Agro Global Product Emblem.png'),
-                    'image' => asset('img/carousel-1.jpg'),
-                    'description' => 'Brazilian institutional agro-commodity origination and export trading house supplying Non-GMO & GMO Soybeans, ICUMSA 45 Cane Sugar, Yellow Corn, Arabica Green Coffee, Edible Oils, and SIF/Halal Frozen Proteins worldwide.',
-                    'taxID' => '38.471.480/0001-41',
-                    'email' => 'brxagroglobal@gmail.com',
-                    'telephone' => '+55-11-95835-3433',
-                    'address' => [
-                        '@type' => 'PostalAddress',
-                        'addressLocality' => 'São Paulo',
-                        'addressRegion' => 'SP',
-                        'addressCountry' => 'BR',
-                    ],
-                    'contactPoint' => [
-                        [
-                            '@type' => 'ContactPoint',
-                            'telephone' => '+55-11-95835-3433',
-                            'email' => 'brxagroglobal@gmail.com',
-                            'contactType' => 'sales',
-                            'areaServed' => 'Worldwide',
-                            'availableLanguage' => ['English', 'Portuguese', 'Spanish'],
-                        ],
-                    ],
-                ],
+                $corporationSchema,
                 [
                     '@type' => 'WebSite',
                     '@id' => url('/') . '#website',
@@ -1828,22 +1841,32 @@
             color: var(--sh-primary) !important;
         }
         .sh-footer .social-icon {
-            width: 36px;
-            height: 36px;
+            width: 38px;
+            height: 38px;
+            padding: 0;
+            line-height: 1;
             border-radius: 50%;
-            border: 1px solid rgba(255, 255, 255, 0.25) !important;
-            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.22) !important;
+            background: rgba(255, 255, 255, 0.06);
             display: inline-flex;
             align-items: center;
             justify-content: center;
             color: #ffffff !important;
-            margin-right: .5rem;
-            transition: all .2s ease;
+            text-decoration: none !important;
+            font-size: 1rem;
+            transition: all .25s ease;
+            cursor: pointer;
         }
         .sh-footer .social-icon:hover {
             background: var(--sh-primary) !important;
             border-color: var(--sh-primary) !important;
             color: #ffffff !important;
+            transform: translateY(-3px);
+            box-shadow: 0 6px 16px rgba(120, 162, 47, 0.4);
+        }
+        .sh-footer .social-icon:focus-visible {
+            outline: 2px solid var(--sh-primary);
+            outline-offset: 2px;
         }
         .sh-footer-bottom {
             border-top: 1px solid rgba(255, 255, 255, 0.1) !important;
@@ -3537,21 +3560,21 @@
                                 <i class="bi bi-whatsapp fs-4 text-success" style="flex-shrink: 0;"></i>
                                 <div>
                                     <strong class="d-block sh-text-title">Direct WhatsApp Desk</strong>
-                                    <a href="https://wa.me/5511958353433" target="_blank" rel="noopener" class="text-success text-decoration-none fw-bold small">+55 11 95835-3433</a>
+                                    <a href="{{ config('services.social.whatsapp', 'https://wa.me/5511958353433?text=Hello%20BRX%20Agro%20Global%20Trade%20Desk%2C%20I%20am%20interested%20in%20commodity%20export%20allocations.') }}" target="_blank" rel="noopener noreferrer" class="text-success text-decoration-none fw-bold small">+55 11 95835-3433</a>
                                 </div>
                             </div>
                             <div class="d-flex align-items-center gap-3 mb-3">
                                 <i class="bi bi-chat-dots fs-4 text-success" style="color: var(--sh-primary) !important; flex-shrink: 0;"></i>
                                 <div>
                                     <strong class="d-block sh-text-title">WeChat Corporate ID</strong>
-                                    <span class="small fw-semibold text-secondary">BRX AGRO GLOBAL</span>
+                                    <span class="small fw-semibold text-secondary user-select-all" role="button" tabindex="0" onclick="copyWeChatId()" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();copyWeChatId();}" title="Click to copy WeChat ID" style="cursor: pointer;">{{ config('services.social.wechat_id', 'BRX AGRO GLOBAL') }} <i class="bi bi-clipboard ms-1 text-success small"></i></span>
                                 </div>
                             </div>
                             <div class="d-flex align-items-center gap-3">
                                 <i class="bi bi-envelope-at-fill fs-4 text-primary" style="flex-shrink: 0;"></i>
                                 <div>
                                     <strong class="d-block sh-text-title">Corporate Email</strong>
-                                    <a href="mailto:brxagroglobal@gmail.com?subject=Commodity%20RFQ%20Inquiry%20%E2%80%94%20BRX%20Agro%20Global" class="text-decoration-none fw-semibold text-primary small">brxagroglobal@gmail.com</a>
+                                    <a href="mailto:{{ config('services.company.trade_desk_email', 'brxagroglobal@gmail.com') }}?subject=Commodity%20RFQ%20Inquiry%20%E2%80%94%20BRX%20Agro%20Global" onclick="handleEmailContactClick()" class="text-decoration-none fw-semibold text-primary small">{{ config('services.company.trade_desk_email', 'brxagroglobal@gmail.com') }}</a>
                                 </div>
                             </div>
                         </div>
@@ -3813,11 +3836,27 @@
                     <p class="small text-white-50 mb-3" style="line-height: 1.6;">
                         Supplying certified Brazilian agricultural commodities across 5 continents.
                     </p>
-                    <div class="d-flex align-items-center gap-2 mt-3">
-                        <a href="https://wa.me/5511958353433" target="_blank" rel="noopener" class="social-icon" title="WhatsApp Trade Desk (+55 11 95835-3433)"><i class="bi bi-whatsapp"></i></a>
-                        <a href="javascript:void(0)" onclick="openTradeDeskInbox()" class="social-icon" title="Open Desk Inbox"><i class="bi bi-chat-left-dots-fill"></i></a>
-                        <a href="mailto:brxagroglobal@gmail.com?subject=Commercial%20Trade%20Inquiry%20%E2%80%94%20BRX%20Agro%20Global&body=Hello%20Trade%20Desk%2C%0A%0APlease%20provide%20quotation%20and%20specifications%20for%20Brazilian%20agro%20export%20commodities." class="social-icon" title="Compose Email on Your Device"><i class="bi bi-envelope-fill"></i></a>
-                        <a href="#rfq-desk" class="social-icon" title="Trade RFQ"><i class="bi bi-file-earmark-text"></i></a>
+                    <div class="d-flex align-items-center flex-wrap gap-2 mt-3">
+                        <a href="{{ config('services.social.whatsapp', 'https://wa.me/5511958353433?text=Hello%20BRX%20Agro%20Global%20Trade%20Desk%2C%20I%20am%20interested%20in%20commodity%20export%20allocations.') }}" target="_blank" rel="noopener noreferrer" class="social-icon" title="WhatsApp Trade Desk (+55 11 95835-3433)" aria-label="WhatsApp Trade Desk"><i class="bi bi-whatsapp"></i></a>
+                        <button type="button" onclick="copyWeChatId()" class="social-icon" title="Copy WeChat ID ({{ config('services.social.wechat_id', 'BRX AGRO GLOBAL') }})" aria-label="Copy WeChat ID"><i class="bi bi-wechat"></i></button>
+                        <button type="button" onclick="openTradeDeskInbox()" class="social-icon" title="Open Trade Desk Inbox" aria-label="Open Trade Desk Inbox"><i class="bi bi-chat-left-dots-fill"></i></button>
+                        <a href="mailto:{{ config('services.company.trade_desk_email', 'brxagroglobal@gmail.com') }}?subject=Commercial%20Trade%20Inquiry%20%E2%80%94%20BRX%20Agro%20Global&body=Hello%20Trade%20Desk%2C%0A%0APlease%20provide%20quotation%20and%20specifications%20for%20Brazilian%20agro%20export%20commodities." onclick="handleEmailContactClick()" class="social-icon" title="Email Trade Desk ({{ config('services.company.trade_desk_email', 'brxagroglobal@gmail.com') }})" aria-label="Email Trade Desk"><i class="bi bi-envelope-fill"></i></a>
+                        <a href="#rfq-desk" class="social-icon" title="Request Trade Quote (RFQ)" aria-label="Request Trade Quote"><i class="bi bi-file-earmark-text"></i></a>
+                        @if(filled(config('services.social.linkedin')))
+                            <a href="{{ config('services.social.linkedin') }}" target="_blank" rel="noopener noreferrer" class="social-icon" title="LinkedIn — BRX Agro Global" aria-label="LinkedIn Profile"><i class="bi bi-linkedin"></i></a>
+                        @endif
+                        @if(filled(config('services.social.instagram')))
+                            <a href="{{ config('services.social.instagram') }}" target="_blank" rel="noopener noreferrer" class="social-icon" title="Instagram — BRX Agro Global" aria-label="Instagram Profile"><i class="bi bi-instagram"></i></a>
+                        @endif
+                        @if(filled(config('services.social.facebook')))
+                            <a href="{{ config('services.social.facebook') }}" target="_blank" rel="noopener noreferrer" class="social-icon" title="Facebook — BRX Agro Global" aria-label="Facebook Page"><i class="bi bi-facebook"></i></a>
+                        @endif
+                        @if(filled(config('services.social.x')))
+                            <a href="{{ config('services.social.x') }}" target="_blank" rel="noopener noreferrer" class="social-icon" title="X (Twitter) — BRX Agro Global" aria-label="X (Twitter) Profile"><i class="bi bi-twitter-x"></i></a>
+                        @endif
+                        @if(filled(config('services.social.youtube')))
+                            <a href="{{ config('services.social.youtube') }}" target="_blank" rel="noopener noreferrer" class="social-icon" title="YouTube — BRX Agro Global" aria-label="YouTube Channel"><i class="bi bi-youtube"></i></a>
+                        @endif
                     </div>
                 </div>
 
@@ -3868,9 +3907,9 @@
                         <li class="mb-2"><a href="/return-policy" target="_blank"><i class="bi bi-arrow-return-left me-1 text-success"></i>Return &amp; Refund Policy</a></li>
                         <li class="mb-2"><a href="javascript:void(0)" onclick="BRXCookieManager.openPreferences()"><i class="bi bi-sliders me-1 text-success"></i>Cookie Settings</a></li>
                         <li class="mb-2"><a href="javascript:void(0)" onclick="BRXCookieManager.openPolicy()"><i class="bi bi-shield-check me-1 text-success"></i>Cookie &amp; Data Policy</a></li>
-                        <li class="mb-2"><a href="javascript:void(0)">Phytosanitary Terms (MAPA)</a></li>
-                        <li class="mb-2"><a href="javascript:void(0)">Incoterms 2020 Guide</a></li>
-                        <li class="mb-2"><a href="javascript:void(0)">SGS Lab Assay Standards</a></li>
+                        <li class="mb-2"><a href="#faq">Phytosanitary Terms (MAPA)</a></li>
+                        <li class="mb-2"><a href="#faq">Incoterms 2020 Guide</a></li>
+                        <li class="mb-2"><a href="#faq">SGS Lab Assay Standards</a></li>
                     </ul>
                 </div>
 
@@ -3884,7 +3923,7 @@
                         </li>
                         <li class="mb-2 d-flex align-items-center gap-2">
                             <i class="bi bi-whatsapp me-1 text-success" style="flex-shrink: 0;"></i>
-                            <a href="https://wa.me/5511958353433" target="_blank" rel="noopener" class="text-success text-decoration-none fw-bold">+55 11 95835-3433 (WhatsApp)</a>
+                            <a href="{{ config('services.social.whatsapp', 'https://wa.me/5511958353433?text=Hello%20BRX%20Agro%20Global%20Trade%20Desk%2C%20I%20am%20interested%20in%20commodity%20export%20allocations.') }}" target="_blank" rel="noopener noreferrer" class="text-success text-decoration-none fw-bold">+55 11 95835-3433 (WhatsApp)</a>
                         </li>
                         <li class="mb-2 d-flex align-items-center gap-2">
                             <i class="bi bi-inbox-fill me-1 text-success" style="flex-shrink: 0;"></i>
@@ -3892,11 +3931,11 @@
                         </li>
                         <li class="mb-2 d-flex align-items-center gap-2">
                             <i class="bi bi-chat-dots me-1 text-success" style="color: var(--sh-primary) !important; flex-shrink: 0;"></i>
-                            <span class="text-white-50">WeChat: <strong class="text-white">BRX AGRO GLOBAL</strong></span>
+                            <span class="text-white-50">WeChat: <strong class="text-white user-select-all" role="button" tabindex="0" onclick="copyWeChatId()" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();copyWeChatId();}" title="Click to copy WeChat ID" style="cursor: pointer;">{{ config('services.social.wechat_id', 'BRX AGRO GLOBAL') }} <i class="bi bi-clipboard ms-1 text-success small"></i></strong></span>
                         </li>
                         <li class="mb-2 d-flex align-items-center gap-2">
                             <i class="bi bi-envelope-at me-1 text-success" style="color: var(--sh-primary) !important; flex-shrink: 0;"></i>
-                            <a href="mailto:brxagroglobal@gmail.com?subject=Commercial%20Trade%20Inquiry%20%E2%80%94%20BRX%20Agro%20Global" class="text-decoration-none text-white-50">brxagroglobal@gmail.com</a>
+                            <a href="mailto:{{ config('services.company.trade_desk_email', 'brxagroglobal@gmail.com') }}?subject=Commercial%20Trade%20Inquiry%20%E2%80%94%20BRX%20Agro%20Global" onclick="handleEmailContactClick()" class="text-decoration-none text-white-50">{{ config('services.company.trade_desk_email', 'brxagroglobal@gmail.com') }}</a>
                         </li>
                         <li class="mb-0 d-flex align-items-center gap-2">
                             <i class="bi bi-clock me-1 text-success" style="color: var(--sh-primary) !important; flex-shrink: 0;"></i>
@@ -5915,6 +5954,40 @@
                 $('#btnComposeDeviceEmail').attr('href', mailtoUrl);
             }
             $('#inboxCommoditySelect, #inboxMessageText').on('input change keyup', syncDeviceMailto);
+
+            function fallbackCopyToClipboard(text) {
+                var ta = document.createElement('textarea');
+                ta.value = text;
+                ta.setAttribute('readonly', '');
+                ta.style.position = 'fixed';
+                ta.style.left = '-9999px';
+                document.body.appendChild(ta);
+                ta.select();
+                try { document.execCommand('copy'); } catch (e) {}
+                document.body.removeChild(ta);
+            }
+
+            function copyToClipboard(text) {
+                if (navigator.clipboard && window.isSecureContext) {
+                    navigator.clipboard.writeText(text).catch(function () {
+                        fallbackCopyToClipboard(text);
+                    });
+                    return;
+                }
+                fallbackCopyToClipboard(text);
+            }
+
+            window.copyWeChatId = function () {
+                var wechatId = @json(config('services.social.wechat_id', 'BRX AGRO GLOBAL'));
+                copyToClipboard(wechatId);
+                triggerToast('WeChat ID Copied!', 0, wechatId + ' — Paste in WeChat to connect', 'success');
+            };
+
+            window.handleEmailContactClick = function () {
+                var email = @json(config('services.company.trade_desk_email', 'brxagroglobal@gmail.com'));
+                copyToClipboard(email);
+                triggerToast('Email Ready', 0, email + ' copied to clipboard', 'info');
+            };
 
             window.openTradeDeskInbox = function (prefillMsg) {
                 var accEl = document.getElementById('agroviaAccountModal');
