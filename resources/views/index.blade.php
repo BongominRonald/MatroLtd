@@ -3948,7 +3948,7 @@
             <!-- Footer Bottom -->
             <div class="sh-footer-bottom mt-4 pt-4 text-center small text-white-50 d-flex flex-column flex-md-row justify-content-between align-items-center gap-2">
                 <div>
-                    &copy; {{ date('Y') }} BRX AGRO GLOBAL IMPORTAÇÃO E EXPORTAÇÃO LTDA. CNPJ: 38.471.480/0001-41. All rights reserved.
+                    &copy; 2026 BRX AGRO GLOBAL IMPORTAÇÃO E EXPORTAÇÃO LTDA. CNPJ: 38.471.480/0001-41. All rights reserved.
                 </div>
                 <div class="d-flex align-items-center gap-3 flex-wrap justify-content-center">
                     <a href="javascript:void(0)" onclick="BRXCookieManager.openPolicy()" class="text-white-50 text-decoration-none"><i class="bi bi-shield-lock me-1"></i>Privacy &amp; Cookies</a>
