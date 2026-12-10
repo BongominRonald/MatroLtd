@@ -2667,10 +2667,12 @@
                             Company
                         </a>
                         <ul class="dropdown-menu shadow">
-                            <li><a class="dropdown-item py-2" href="#about"><i class="bi bi-building text-success me-2"></i>About BRX Agro</a></li>
+                            <li><a class="dropdown-item py-2" href="{{ route('about') }}"><i class="bi bi-building text-success me-2"></i>About BRX Agro</a></li>
+                            <li><a class="dropdown-item py-2" href="{{ route('export.process') }}"><i class="bi bi-truck text-success me-2"></i>Export Process</a></li>
+                            <li><a class="dropdown-item py-2" href="{{ route('quality.compliance') }}"><i class="bi bi-patch-check text-success me-2"></i>Quality &amp; Compliance</a></li>
                             <li><a class="dropdown-item py-2" href="#products"><i class="bi bi-grid text-success me-2"></i>Commodities Catalog</a></li>
-                            <li><a class="dropdown-item py-2" href="#blog"><i class="bi bi-newspaper text-success me-2"></i>Market Blog</a></li>
-                            <li><a class="dropdown-item py-2" href="#faq"><i class="bi bi-question-circle text-success me-2"></i>Frequently Asked Questions</a></li>
+                            <li><a class="dropdown-item py-2" href="{{ route('insights.index') }}"><i class="bi bi-newspaper text-success me-2"></i>Trade Insights</a></li>
+                            <li><a class="dropdown-item py-2" href="{{ route('faq') }}"><i class="bi bi-question-circle text-success me-2"></i>Frequently Asked Questions</a></li>
                             <li><hr class="dropdown-divider border-secondary my-1"></li>
                             <li><a class="dropdown-item py-2" href="javascript:void(0)" onclick="openTradeDeskInbox()"><i class="bi bi-chat-dots text-success me-2"></i>Trade Desk Inbox</a></li>
                         </ul>
@@ -3449,25 +3451,25 @@
                     <div class="col-md-4">
                         <div class="p-4 rounded-3 h-100 d-flex flex-column sh-card-bg" style="border: 1px solid var(--bs-border-color);">
                             <span class="badge bg-secondary align-self-start mb-2">Crop Outlook</span>
-                            <h5 class="fw-bold sh-text-title mb-2">Brazilian Soybean Crop Forecast</h5>
-                            <p class="small sh-text-muted mb-3 flex-grow-1">Record regional harvest yields and export allocations across Mato Grosso.</p>
-                            <a href="#rfq-desk" class="text-success small fw-semibold text-decoration-none">Inquire Availability <i class="bi bi-arrow-right"></i></a>
+                            <h5 class="fw-bold sh-text-title mb-2">Brazil Soybean Export Guide</h5>
+                            <p class="small sh-text-muted mb-3 flex-grow-1">Harvest windows, protein and moisture specifications, port corridors and export documentation.</p>
+                            <a href="{{ route('insights.soybean') }}" class="text-success small fw-semibold text-decoration-none">Read Full Guide <i class="bi bi-arrow-right"></i></a>
                         </div>
                     </div>
                     <div class="col-md-4">
                         <div class="p-4 rounded-3 h-100 d-flex flex-column sh-card-bg" style="border: 1px solid var(--bs-border-color);">
                             <span class="badge bg-secondary align-self-start mb-2">Trade Guide</span>
-                            <h5 class="fw-bold sh-text-title mb-2">IncoTerms 2020: CIF vs FOB Port Risk</h5>
-                            <p class="small sh-text-muted mb-3 flex-grow-1">Demurrage guidelines, marine insurance clauses, and title handover protocols.</p>
-                            <a href="#rfq-desk" class="text-success small fw-semibold text-decoration-none">View Terms Guide <i class="bi bi-arrow-right"></i></a>
+                            <h5 class="fw-bold sh-text-title mb-2">Incoterms 2020: CIF vs FOB Port Risk</h5>
+                            <p class="small sh-text-muted mb-3 flex-grow-1">Documentation, cost allocation and risk transfer explained for commodity buyers.</p>
+                            <a href="{{ route('export.process') }}#incoterms" class="text-success small fw-semibold text-decoration-none">Read Export Guide <i class="bi bi-arrow-right"></i></a>
                         </div>
                     </div>
                     <div class="col-md-4">
                         <div class="p-4 rounded-3 h-100 d-flex flex-column sh-card-bg" style="border: 1px solid var(--bs-border-color);">
                             <span class="badge bg-secondary align-self-start mb-2">Logistics</span>
-                            <h5 class="fw-bold sh-text-title mb-2">Raw Sugar (ICUMSA 45) Allocations</h5>
-                            <p class="small sh-text-muted mb-3 flex-grow-1">Santos berth conveyor upgrades and containerized transit lead times.</p>
-                            <a href="#rfq-desk" class="text-success small fw-semibold text-decoration-none">View Schedules <i class="bi bi-arrow-right"></i></a>
+                            <h5 class="fw-bold sh-text-title mb-2">ICUMSA 45 Sugar Explained</h5>
+                            <p class="small sh-text-muted mb-3 flex-grow-1">Colour grading, polarization, packaging and inspection for refined Brazilian cane sugar.</p>
+                            <a href="{{ route('insights.sugar') }}" class="text-success small fw-semibold text-decoration-none">Read Sugar Guide <i class="bi bi-arrow-right"></i></a>
                         </div>
                     </div>
                 </div>
@@ -3877,9 +3879,11 @@
                 <div class="sh-footer-col">
                     <h6>Company</h6>
                     <ul class="list-unstyled small mb-0">
-                        <li class="mb-2"><a href="#about">About BRX Agro Global</a></li>
-                        <li class="mb-2"><a href="#rfq-desk">Brazilian Trade Desk</a></li>
-                        <li class="mb-2"><a href="#products">Commodity Catalog</a></li>
+                        <li class="mb-2"><a href="{{ route('about') }}">About BRX Agro Global</a></li>
+                        <li class="mb-2"><a href="{{ route('export.process') }}">Export Process</a></li>
+                        <li class="mb-2"><a href="{{ route('quality.compliance') }}">Quality &amp; Compliance</a></li>
+                        <li class="mb-2"><a href="{{ route('insights.index') }}">Trade Insights &amp; Guides</a></li>
+                        <li class="mb-2"><a href="{{ route('faq') }}">Frequently Asked Questions</a></li>
                         <li class="mb-2"><a href="#rfq-desk">Contact Us</a></li>
                     </ul>
                 </div>
@@ -3904,12 +3908,12 @@
                 <div class="sh-footer-col">
                     <h6>Legal &amp; Privacy</h6>
                     <ul class="list-unstyled small mb-0">
-                        <li class="mb-2"><a href="/return-policy" target="_blank"><i class="bi bi-arrow-return-left me-1 text-success"></i>Return &amp; Refund Policy</a></li>
+                        <li class="mb-2"><a href="{{ route('privacy') }}"><i class="bi bi-shield-lock me-1 text-success"></i>Privacy Policy</a></li>
+                        <li class="mb-2"><a href="{{ route('terms') }}"><i class="bi bi-file-earmark-text me-1 text-success"></i>Terms of Use</a></li>
+                        <li class="mb-2"><a href="{{ route('return.policy') }}" target="_blank"><i class="bi bi-arrow-return-left me-1 text-success"></i>Return &amp; Refund Policy</a></li>
                         <li class="mb-2"><a href="javascript:void(0)" onclick="BRXCookieManager.openPreferences()"><i class="bi bi-sliders me-1 text-success"></i>Cookie Settings</a></li>
-                        <li class="mb-2"><a href="javascript:void(0)" onclick="BRXCookieManager.openPolicy()"><i class="bi bi-shield-check me-1 text-success"></i>Cookie &amp; Data Policy</a></li>
-                        <li class="mb-2"><a href="#faq">Phytosanitary Terms (MAPA)</a></li>
-                        <li class="mb-2"><a href="#faq">Incoterms 2020 Guide</a></li>
-                        <li class="mb-2"><a href="#faq">SGS Lab Assay Standards</a></li>
+                        <li class="mb-2"><a href="{{ route('export.process') }}#incoterms"><i class="bi bi-globe2 me-1 text-success"></i>Incoterms 2020 Guide</a></li>
+                        <li class="mb-2"><a href="{{ route('quality.compliance') }}"><i class="bi bi-patch-check me-1 text-success"></i>SGS Lab Assay Standards</a></li>
                     </ul>
                 </div>
 
@@ -3951,7 +3955,9 @@
                     &copy; 2026 BRX AGRO GLOBAL IMPORTAÇÃO E EXPORTAÇÃO LTDA. CNPJ: 38.471.480/0001-41. All rights reserved.
                 </div>
                 <div class="d-flex align-items-center gap-3 flex-wrap justify-content-center">
-                    <a href="javascript:void(0)" onclick="BRXCookieManager.openPolicy()" class="text-white-50 text-decoration-none"><i class="bi bi-shield-lock me-1"></i>Privacy &amp; Cookies</a>
+                    <a href="{{ route('privacy') }}" class="text-white-50 text-decoration-none"><i class="bi bi-shield-lock me-1"></i>Privacy Policy</a>
+                    <span class="text-white-50">&bull;</span>
+                    <a href="{{ route('terms') }}" class="text-white-50 text-decoration-none"><i class="bi bi-file-earmark-text me-1"></i>Terms of Use</a>
                     <span class="text-white-50">&bull;</span>
                     <a href="javascript:void(0)" onclick="BRXCookieManager.openPreferences()" class="text-white-50 text-decoration-none"><i class="bi bi-sliders me-1"></i>Cookie Preferences</a>
                     <span class="text-white-50">&bull;</span>

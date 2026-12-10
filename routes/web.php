@@ -20,7 +20,6 @@ use App\Models\Product;
 use App\Services\OrderNotificationService;
 use Illuminate\Http\Request;
 use Illuminate\Support\Carbon;
-use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\Http;
 use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Mail;
@@ -136,6 +135,30 @@ Route::get('/sitemap.xml', function () {
         }
     }
     $xml .= '  </url>'."\n";
+
+    // Public Content, Trust & Editorial Pages
+    $contentPages = [
+        ['name' => 'about', 'changefreq' => 'monthly', 'priority' => '0.8'],
+        ['name' => 'export.process', 'changefreq' => 'monthly', 'priority' => '0.8'],
+        ['name' => 'quality.compliance', 'changefreq' => 'monthly', 'priority' => '0.8'],
+        ['name' => 'insights.index', 'changefreq' => 'weekly', 'priority' => '0.7'],
+        ['name' => 'insights.soybean', 'changefreq' => 'monthly', 'priority' => '0.7'],
+        ['name' => 'insights.sugar', 'changefreq' => 'monthly', 'priority' => '0.7'],
+        ['name' => 'insights.coffee', 'changefreq' => 'monthly', 'priority' => '0.7'],
+        ['name' => 'faq', 'changefreq' => 'monthly', 'priority' => '0.6'],
+        ['name' => 'privacy', 'changefreq' => 'yearly', 'priority' => '0.4'],
+        ['name' => 'terms', 'changefreq' => 'yearly', 'priority' => '0.4'],
+        ['name' => 'return.policy', 'changefreq' => 'yearly', 'priority' => '0.4'],
+    ];
+
+    foreach ($contentPages as $contentPage) {
+        $xml .= '  <url>'."\n";
+        $xml .= '    <loc>'.e(route($contentPage['name'])).'</loc>'."\n";
+        $xml .= '    <lastmod>'.e($lastMod).'</lastmod>'."\n";
+        $xml .= '    <changefreq>'.$contentPage['changefreq'].'</changefreq>'."\n";
+        $xml .= '    <priority>'.$contentPage['priority'].'</priority>'."\n";
+        $xml .= '  </url>'."\n";
+    }
 
     // Public Buyer Authentication & Registration Pages
     $xml .= '  <url>'."\n";
@@ -263,6 +286,18 @@ Route::get('/google-merchant.xml', fn () => redirect()->route('merchant.feed', r
 Route::get('/google-merchant-feed.xml', fn () => redirect()->route('merchant.feed', request()->query(), 301));
 Route::get('/feeds/google-merchant.xml', fn () => redirect()->route('merchant.feed', request()->query(), 301));
 Route::get('/feeds/merchant-feed.xml', fn () => redirect()->route('merchant.feed', request()->query(), 301));
+
+// Public Content, Trust & Editorial Pages (Buyer Education / AdSense Compliance)
+Route::view('/about', 'pages.about')->name('about');
+Route::view('/export-process', 'pages.export-process')->name('export.process');
+Route::view('/quality-compliance', 'pages.quality-compliance')->name('quality.compliance');
+Route::view('/faq', 'pages.faq')->name('faq');
+Route::view('/privacy-policy', 'pages.privacy')->name('privacy');
+Route::view('/terms', 'pages.terms')->name('terms');
+Route::view('/insights', 'pages.insights.index')->name('insights.index');
+Route::view('/insights/brazil-soybean-export-guide', 'pages.insights.soybean-export-guide')->name('insights.soybean');
+Route::view('/insights/icumsa-45-sugar-explained', 'pages.insights.icumsa-45-sugar')->name('insights.sugar');
+Route::view('/insights/brazilian-arabica-coffee-quality', 'pages.insights.arabica-coffee-quality')->name('insights.coffee');
 
 // Return & Refund Policy (Google Merchant Center Compliance)
 Route::get('/return-policy', function () {
