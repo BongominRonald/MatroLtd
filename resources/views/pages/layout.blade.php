@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>@yield('title', 'BRX Agro Global') — BRX AGRO GLOBAL</title>
     <meta name="description" content="@yield('description', 'BRX AGRO GLOBAL IMPORTAÇÃO E EXPORTAÇÃO LTDA — Brazilian agricultural commodity export house supplying soybeans, sugar, corn, coffee and proteins worldwide.')">
-    <meta name="robots" content="index, follow">
+    <meta name="robots" content="@yield('robots', 'index, follow')">
     <link rel="canonical" href="@yield('canonical', url()->current())">
     <meta name="google-adsense-account" content="{{ config('services.adsense.client_id', 'ca-pub-2252067205687343') }}">
     @if(config('services.adsense.enabled', true) && !empty(config('services.adsense.client_id')))

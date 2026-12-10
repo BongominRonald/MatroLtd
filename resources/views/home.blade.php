@@ -60,7 +60,7 @@
     <link rel="stylesheet" href="{{ asset('lib/boxicons/boxicons.min.css') }}">
     <link rel="stylesheet" href="{{ asset('fonts/comic-relief.css') }}">
     <link rel="stylesheet" href="{{ asset('fonts/open-sans.css') }}">
-    <link rel="stylesheet" href="{{ asset('css/auth.css') }}?v=4.8">
+    <link rel="stylesheet" href="{{ asset('css/auth.css') }}?v=4.9">
 </head>
 
 <body>
@@ -103,6 +103,10 @@
                         <label for="loginPassword">Password</label>
                         <i class='bx bx-hide toggle-pass' id="toggleLoginPass" title="Toggle password visibility"
                             role="button" tabindex="0"></i>
+                    </div>
+
+                    <div class="forgot-pass-row animation" style="--li: 0.25s; --lo: 0.25s;">
+                        <a href="{{ route('password.request') }}" class="forgot-pass-link">Forgot password?</a>
                     </div>
 
                     <!-- Lockout Alert -->
@@ -255,6 +259,19 @@
     </div>
 
     <script src="{{ asset('js/auth.js') }}?v=4.8"></script>
+    @if(session('toast_success') || session('toast_error') || session('toast_info'))
+        <script>
+            document.addEventListener('DOMContentLoaded', function () {
+                @if(session('toast_success'))
+                    showToast(@json(session('toast_success')), 'success');
+                @elseif(session('toast_error'))
+                    showToast(@json(session('toast_error')), 'error');
+                @else
+                    showToast(@json(session('toast_info')), 'info');
+                @endif
+            });
+        </script>
+    @endif
 </body>
 
 </html>

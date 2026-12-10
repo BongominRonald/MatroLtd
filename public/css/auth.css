@@ -536,6 +536,35 @@ body {
     color: #ca8a04;
 }
 
+/* Forgot password link */
+.forgot-pass-row {
+    display: flex;
+    justify-content: flex-end;
+    width: 100%;
+    margin: 2px 0 8px;
+}
+
+.forgot-pass-row .forgot-pass-link {
+    font-size: 12px;
+    font-weight: 600;
+    color: #157347;
+    text-decoration: none;
+    transition: color 0.25s;
+}
+
+.forgot-pass-row .forgot-pass-link:hover {
+    color: #ca8a04;
+    text-decoration: underline;
+}
+
+html[data-theme="dark"] .forgot-pass-row .forgot-pass-link {
+    color: #4ade80;
+}
+
+html[data-theme="dark"] .forgot-pass-row .forgot-pass-link:hover {
+    color: #86efac;
+}
+
 /* ================= OAUTH & GOOGLE BUTTON ================= */
 .oauth-box {
     width: 100%;
