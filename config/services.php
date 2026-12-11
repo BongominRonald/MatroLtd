@@ -64,11 +64,21 @@ return [
     ],
 
     'adsense' => [
-        'client_id' => env('GOOGLE_ADSENSE_CLIENT_ID', 'ca-pub-XXXXXXXXXXXXXXXX'),
+        'client_id' => env('GOOGLE_ADSENSE_CLIENT_ID', 'ca-pub-2252067205687343'),
         'enabled' => env('GOOGLE_ADSENSE_ENABLED', true),
         'slot_top' => env('GOOGLE_ADSENSE_SLOT_TOP'),
         'slot_mid' => env('GOOGLE_ADSENSE_SLOT_MID'),
         'slot_footer' => env('GOOGLE_ADSENSE_SLOT_FOOTER'),
+    ],
+
+    'social' => [
+        'whatsapp' => env('SOCIAL_WHATSAPP_URL', 'https://wa.me/5511958353433?text=Hello%20BRX%20Agro%20Global%20Trade%20Desk%2C%20I%20am%20interested%20in%20commodity%20export%20allocations.'),
+        'wechat_id' => env('SOCIAL_WECHAT_ID', 'BRX AGRO GLOBAL'),
+        'linkedin' => env('SOCIAL_LINKEDIN_URL'),
+        'instagram' => env('SOCIAL_INSTAGRAM_URL'),
+        'facebook' => env('SOCIAL_FACEBOOK_URL'),
+        'x' => env('SOCIAL_X_URL'),
+        'youtube' => env('SOCIAL_YOUTUBE_URL'),
     ],
 
 ];

@@ -12,6 +12,12 @@
         <a href="{{ route('home') }}" target="_blank" class="btn btn-outline-secondary rounded-pill shadow-sm">
             <i class="bi bi-box-arrow-up-right me-1"></i>Preview Storefront Hero
         </a>
+        <form action="{{ route('admin.hero-slides.reset-defaults') }}" method="POST" class="d-inline m-0" onsubmit="return confirm('Reset all hero slides to clean, concise institutional copy?');">
+            @csrf
+            <button type="submit" class="btn btn-outline-dark rounded-pill shadow-sm">
+                <i class="bi bi-arrow-counterclockwise me-1"></i>Reset to Clean Copy
+            </button>
+        </form>
         <a href="{{ route('admin.hero-slides.create') }}" class="btn btn-matro rounded-pill shadow-sm">
             <i class="bi bi-plus-lg me-1"></i>Add New Hero Slide
         </a>

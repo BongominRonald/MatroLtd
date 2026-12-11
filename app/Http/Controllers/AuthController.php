@@ -8,6 +8,8 @@ use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Hash;
+use Illuminate\Support\Facades\Log;
+use Illuminate\Support\Facades\Password as PasswordBroker;
 use Illuminate\Support\Facades\RateLimiter;
 use Illuminate\Support\Str;
 use Illuminate\Validation\Rules\Password;
@@ -150,17 +152,18 @@ class AuthController extends Controller
         $request->session()->regenerate();
 
         $redirectUrl = $user->isAdmin() ? route('admin.dashboard') : route('home');
+        $intendedUrl = $request->input('redirect_to') ?: session()->pull('url.intended', $redirectUrl);
 
         if ($request->expectsJson()) {
             return response()->json([
                 'status' => 'success',
-                'message' => 'Welcome back! You have signed in successfully.',
+                'message' => "Welcome back, {$user->name}! You have signed in successfully.",
                 'username' => $user->name,
-                'redirect_url' => $redirectUrl,
+                'redirect_url' => $intendedUrl,
             ]);
         }
 
-        return redirect()->to($redirectUrl)->with('toast_success', 'Welcome back! You have signed in successfully.');
+        return redirect()->intended($redirectUrl)->with('toast_success', "Welcome back, {$user->name}! You have signed in successfully.");
     }
 
     /**
@@ -181,6 +184,108 @@ class AuthController extends Controller
         }
 
         return redirect()->route('home')->with('toast_info', 'You have been signed out safely. Have a great day!');
+    }
+
+    /**
+     * Display the password reset link request form.
+     */
+    public function showForgotPassword(): View
+    {
+        return view('auth.forgot-password');
+    }
+
+    /**
+     * Send a password reset link to the given email address.
+     */
+    public function sendResetLink(Request $request): RedirectResponse
+    {
+        $validated = $request->validate([
+            'email' => ['required', 'string', 'email', 'max:255'],
+        ], [
+            'email.required' => 'Please enter the email address linked to your account.',
+            'email.email' => 'Please enter a valid email address (e.g., name@company.com).',
+        ]);
+
+        try {
+            PasswordBroker::sendResetLink([
+                'email' => Str::lower(trim($validated['email'])),
+            ]);
+        } catch (\Throwable $e) {
+            Log::error('Password reset link could not be sent.', [
+                'email' => Str::lower(trim($validated['email'])),
+                'error' => $e->getMessage(),
+            ]);
+
+            return back()->withInput()->withErrors([
+                'email' => 'We could not send the reset email right now. Please try again in a moment or contact our trade desk.',
+            ]);
+        }
+
+        return back()->withInput()->with(
+            'status',
+            'If an account exists for that email address, a password reset link has been sent. Please check your inbox and spam folder.'
+        );
+    }
+
+    /**
+     * Display the password reset form for the given token.
+     */
+    public function showResetForm(Request $request, string $token): View
+    {
+        return view('auth.reset-password', [
+            'token' => $token,
+            'email' => (string) $request->query('email', ''),
+        ]);
+    }
+
+    /**
+     * Reset the user's password using the provided token.
+     */
+    public function resetPassword(Request $request): RedirectResponse
+    {
+        $validated = $request->validate([
+            'token' => ['required', 'string'],
+            'email' => ['required', 'string', 'email', 'max:255'],
+            'password' => [
+                'required',
+                'string',
+                'confirmed',
+                Password::min(8)->mixedCase()->numbers()->symbols(),
+            ],
+        ], [
+            'email.required' => 'Please enter the email address linked to your account.',
+            'email.email' => 'Please enter a valid email address (e.g., name@company.com).',
+            'password.required' => 'Please choose a new password.',
+            'password.confirmed' => 'The password confirmation does not match.',
+        ]);
+
+        $status = PasswordBroker::reset(
+            [
+                'email' => Str::lower(trim($validated['email'])),
+                'password' => $validated['password'],
+                'password_confirmation' => (string) $request->input('password_confirmation'),
+                'token' => $validated['token'],
+            ],
+            function (User $user, string $password): void {
+                $user->forceFill([
+                    'password' => Hash::make($password),
+                    'remember_token' => Str::random(60),
+                ])->save();
+            }
+        );
+
+        if ($status === PasswordBroker::PASSWORD_RESET) {
+            return redirect()->route('login')->with(
+                'toast_success',
+                'Your password has been reset successfully. Please sign in with your new password.'
+            );
+        }
+
+        $message = $status === PasswordBroker::RESET_THROTTLED
+            ? 'Please wait a moment before requesting another password reset.'
+            : 'This password reset link is invalid or has expired. Please request a new link.';
+
+        return back()->withInput($request->only('email'))->withErrors(['email' => $message]);
     }
 
     /**
@@ -257,7 +362,7 @@ class AuthController extends Controller
             $username = $cleanBase;
             $counter = 1;
             while (User::withTrashed()->where('name', $username)->exists()) {
-                $username = Str::substr($cleanBase, 0, 14) . $counter;
+                $username = Str::substr($cleanBase, 0, 14).$counter;
                 $counter++;
             }
 
@@ -276,6 +381,6 @@ class AuthController extends Controller
         $redirectUrl = $user->isAdmin() ? route('admin.dashboard') : route('home');
 
         return redirect()->intended($redirectUrl)
-            ->with('toast_success', 'Welcome back, ' . $user->name . '! Signed in successfully with Google.');
+            ->with('toast_success', 'Welcome back, '.$user->name.'! Signed in successfully with Google.');
     }
 }

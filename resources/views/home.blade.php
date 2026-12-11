@@ -1,10 +1,19 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="csrf-token" content="{{ csrf_token() }}">
+
+    <!-- Theme State Initializer (Fast, prevent theme flash) -->
+    <script>
+        try {
+            var savedTheme = localStorage.getItem('sh-theme') || 'dark';
+            document.documentElement.setAttribute('data-theme', savedTheme);
+            document.documentElement.setAttribute('data-bs-theme', savedTheme);
+        } catch (e) {}
+    </script>
     <title>{{ ($initialMode ?? 'login') === 'register' ? 'Register Buyer Account — BRX AGRO GLOBAL' : 'Sign In — BRX AGRO GLOBAL' }}</title>
     <meta name="description" content="Sign in or register an institutional commodity buyer account with BRX AGRO GLOBAL IMPORTAÇÃO E EXPORTAÇÃO LTDA to place sample orders, request FOB/CIF quotes, and track export shipments.">
     <meta name="robots" content="index, follow">
@@ -51,8 +60,7 @@
     <link rel="stylesheet" href="{{ asset('lib/boxicons/boxicons.min.css') }}">
     <link rel="stylesheet" href="{{ asset('fonts/comic-relief.css') }}">
     <link rel="stylesheet" href="{{ asset('fonts/open-sans.css') }}">
-    <link rel="stylesheet" href="{{ asset('css/auth.css') }}">
-    <link rel="stylesheet" href="{{ asset('style.css') }}">
+    <link rel="stylesheet" href="{{ asset('css/auth.css') }}?v=4.9">
 </head>
 
 <body>
@@ -68,6 +76,10 @@
             <a href="{{ route('home') }}" class="back-home-link">
                 <i class='bx bx-left-arrow-alt'></i> Back to Homepage
             </a>
+            <button type="button" class="theme-toggle-btn" id="themeToggleBtn" aria-label="Toggle dark/light theme" title="Toggle theme">
+                <i class='bx bxs-sun theme-icon-sun'></i>
+                <i class='bx bxs-moon theme-icon-moon'></i>
+            </button>
         </div>
 
         <div class="container {{ ($initialMode ?? 'login') === 'register' ? 'active' : '' }}" id="container">
@@ -81,16 +93,20 @@
                 <form id="loginForm" action="{{ route('login.store') }}" method="POST" novalidate>
                     @csrf
                     <div class="input-box animation" style="--li: 0.1s; --lo: 0.4s;">
-                        <input type="text" id="loginUsername" name="username" value="{{ old('username', session('registered_username', '')) }}" required spellcheck="false" autocomplete="username">
+                        <input type="text" id="loginUsername" name="username" placeholder=" " value="{{ old('username', session('registered_username', '')) }}" required spellcheck="false" autocomplete="username">
                         <label for="loginUsername">Username</label>
                         <i class='bx bxs-user'></i>
                     </div>
 
                     <div class="input-box animation" style="--li: 0.2s; --lo: 0.3s;">
-                        <input type="password" id="loginPassword" name="password" required autocomplete="current-password">
+                        <input type="password" id="loginPassword" name="password" placeholder=" " required autocomplete="current-password">
                         <label for="loginPassword">Password</label>
                         <i class='bx bx-hide toggle-pass' id="toggleLoginPass" title="Toggle password visibility"
                             role="button" tabindex="0"></i>
+                    </div>
+
+                    <div class="forgot-pass-row animation" style="--li: 0.25s; --lo: 0.25s;">
+                        <a href="{{ route('password.request') }}" class="forgot-pass-link">Forgot password?</a>
                     </div>
 
                     <!-- Lockout Alert -->
@@ -119,8 +135,7 @@
                     </div>
 
                     <div class="logreg-link animation" style="--li: 0.4s; --lo: 0.1s;">
-                        <p>Don't have an account?</p>
-                        <a href="javascript:void(0)" class="SignUpLink">Sign Up</a>
+                        <p>Don't have an account? <a href="javascript:void(0)" class="SignUpLink">Sign&nbsp;Up</a></p>
                     </div>
                 </form>
             </div>
@@ -156,19 +171,19 @@
                 <form id="registerForm" action="{{ route('register') }}" method="POST" novalidate>
                     @csrf
                     <div class="input-box animation" style="--li: 0.08s; --lo: 0.5s;">
-                        <input type="text" id="regUsername" name="username" required spellcheck="false" autocomplete="username">
+                        <input type="text" id="regUsername" name="username" placeholder=" " required spellcheck="false" autocomplete="username">
                         <label for="regUsername">Username</label>
                         <i class='bx bxs-user'></i>
                     </div>
 
                     <div class="input-box animation" style="--li: 0.16s; --lo: 0.4s;">
-                        <input type="email" id="regEmail" name="email" required spellcheck="false" autocomplete="email">
+                        <input type="email" id="regEmail" name="email" placeholder=" " required spellcheck="false" autocomplete="email">
                         <label for="regEmail">Email</label>
                         <i class='bx bxs-envelope'></i>
                     </div>
 
                     <div class="input-box password-box animation" style="--li: 0.24s; --lo: 0.3s;">
-                        <input type="password" id="regPassword" name="password" required autocomplete="new-password">
+                        <input type="password" id="regPassword" name="password" placeholder=" " required autocomplete="new-password">
                         <label for="regPassword">Password</label>
                         <i class='bx bx-hide toggle-pass' id="toggleRegPass" title="Toggle password visibility"
                             role="button" tabindex="0"></i>
@@ -200,13 +215,12 @@
                                 <path fill="#FBBC05" d="M5.28 14.27c-.25-.72-.38-1.49-.38-2.27s.13-1.55.38-2.27V6.58H1.25C.45 8.18 0 9.99 0 12s.45 3.82 1.25 5.42l4.03-3.15z"/>
                                 <path fill="#EA4335" d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.33 0 3.26 2.64 1.25 6.58l4.03 3.15c.95-2.83 3.6-4.98 6.72-4.98z"/>
                             </svg>
-                            <span>Sign up with Google</span>
+                            <span>Sign&nbsp;up with Google</span>
                         </a>
                     </div>
 
                     <div class="logreg-link animation" style="--li: 0.48s; --lo: 0.1s;">
-                        <p>Already have an account?</p>
-                        <a href="javascript:void(0)" class="SignInLink">Sign In</a>
+                        <p>Already have an account? <a href="javascript:void(0)" class="SignInLink">Sign&nbsp;In</a></p>
                     </div>
                 </form>
             </div>
@@ -244,8 +258,20 @@
         </div>
     </div>
 
-    <script src="{{ asset('js/auth.js') }}"></script>
-    <script src="{{ asset('script.js') }}"></script>
+    <script src="{{ asset('js/auth.js') }}?v=4.8"></script>
+    @if(session('toast_success') || session('toast_error') || session('toast_info'))
+        <script>
+            document.addEventListener('DOMContentLoaded', function () {
+                @if(session('toast_success'))
+                    showToast(@json(session('toast_success')), 'success');
+                @elseif(session('toast_error'))
+                    showToast(@json(session('toast_error')), 'error');
+                @else
+                    showToast(@json(session('toast_info')), 'info');
+                @endif
+            });
+        </script>
+    @endif
 </body>
 
 </html>

@@ -244,20 +244,13 @@ class ExampleTest extends TestCase
         $response = $this->get('/');
         $response->assertStatus(200);
 
-        // Verify top-selling products in hero / quick access
-        $response->assertSee('Top-Selling Exports:');
+        // Verify commodities in catalog and hero
         $response->assertSee('Sugar ICUMSA 45');
-        $response->assertSee('465/MT');
         $response->assertSee('Sunflower Oil');
-        $response->assertSee('915/MT');
         $response->assertSee('Soybean Oil');
-        $response->assertSee('950/MT');
         $response->assertSee('Corn Oil');
-        $response->assertSee('1,100/MT');
-        $response->assertSee('Palm Olein Oil');
-        $response->assertSee('920/MT');
-        $response->assertSee('Long Grain Rice');
-        $response->assertSee('295/MT');
+        $response->assertSee('Palm Oil');
+        $response->assertSee('Brazilian Long Grain White Rice');
 
         // Verify Hero Slide for Top-Selling Commodities
         $response->assertSee('Top-Selling Sugar, Edible Oils &');
@@ -265,6 +258,8 @@ class ExampleTest extends TestCase
 
         // Verify Google AdSense
         $response->assertSee('pagead2.googlesyndication.com/pagead/js/adsbygoogle.js', false);
+        $response->assertSee('google-adsense-account', false);
+        $response->assertSee('ca-pub-2252067205687343', false);
         $response->assertSee('adsbygoogle', false);
         $response->assertSee('Advertisement');
     }
@@ -291,5 +286,56 @@ class ExampleTest extends TestCase
             'success' => true,
             'channel' => 'both',
         ]);
+    }
+
+    public function test_ads_txt_route_renders_valid_google_adsense_authorized_seller_declaration(): void
+    {
+        $response = $this->get('/ads.txt');
+        $response->assertStatus(200);
+        $response->assertHeader('Content-Type', 'text/plain; charset=utf-8');
+        $response->assertSee('google.com, pub-2252067205687343, DIRECT, f08c47fec0942fa0', false);
+    }
+
+    public function test_offline_routes_serve_pwa_offline_page_successfully(): void
+    {
+        $offlineResp = $this->get('/offline');
+        $offlineResp->assertStatus(200);
+        $offlineResp->assertHeader('Content-Type', 'text/html; charset=utf-8');
+        $offlineResp->assertSee('Offline Mode');
+
+        $offlineHtmlResp = $this->get('/offline.html');
+        $offlineHtmlResp->assertStatus(200);
+        $offlineHtmlResp->assertHeader('Content-Type', 'text/html; charset=utf-8');
+        $offlineHtmlResp->assertSee('Offline Mode');
+    }
+
+    public function test_footer_social_channels_render_working_actions_and_optional_external_profiles(): void
+    {
+        $response = $this->get('/');
+        $response->assertStatus(200);
+
+        $response->assertSee('https://wa.me/5511958353433', false);
+        $response->assertSee('copyWeChatId()', false);
+        $response->assertSee('bi-wechat', false);
+        $response->assertSee('openTradeDeskInbox()', false);
+        $response->assertSee('mailto:brxagroglobal@gmail.com', false);
+        $response->assertSee('handleEmailContactClick()', false);
+        $response->assertSee('#rfq-desk', false);
+
+        $response->assertDontSee('linkedin.com/company/brxagroglobal', false);
+        $response->assertDontSee('x.com/brxagroglobal', false);
+        $response->assertDontSee('youtube.com/@brxagroglobal', false);
+
+        config([
+            'services.social.linkedin' => 'https://www.linkedin.com/company/test-brx',
+            'services.social.instagram' => 'https://www.instagram.com/test_brx',
+        ]);
+
+        $configuredResp = $this->get('/');
+        $configuredResp->assertStatus(200);
+        $configuredResp->assertSee('https://www.linkedin.com/company/test-brx', false);
+        $configuredResp->assertSee('bi-linkedin', false);
+        $configuredResp->assertSee('https://www.instagram.com/test_brx', false);
+        $configuredResp->assertSee('bi-instagram', false);
     }
 }

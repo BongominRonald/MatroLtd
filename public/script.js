@@ -61,19 +61,32 @@ function clearInputs() {
     document.querySelectorAll('.input-box').forEach(box => box.classList.remove('has-val'));
 }
 
-document.querySelectorAll('.input-box input').forEach(input => {
-    if (input.value.trim() !== '') {
-        input.closest('.input-box').classList.add('has-val');
+function updateInputState(input) {
+    if (!input) return;
+    const box = input.closest('.input-box');
+    if (!box) return;
+    if (input.value && input.value.trim() !== '') {
+        box.classList.add('has-val');
+    } else {
+        box.classList.remove('has-val');
     }
-    input.addEventListener('input', () => {
-        const box = input.closest('.input-box');
-        if (input.value.trim() !== '') {
-            box.classList.add('has-val');
-        } else {
-            box.classList.remove('has-val');
-        }
+}
+
+function checkAllInputValues() {
+    document.querySelectorAll('.input-box input').forEach(updateInputState);
+}
+
+document.querySelectorAll('.input-box input').forEach(input => {
+    ['input', 'change', 'blur', 'focus', 'keyup'].forEach(evt => {
+        input.addEventListener(evt, () => updateInputState(input));
     });
 });
+
+checkAllInputValues();
+if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', checkAllInputValues);
+}
+[50, 150, 300, 600, 1200, 2000].forEach(delay => setTimeout(checkAllInputValues, delay));
 
 // ================= 2. PASSWORD VISIBILITY TOGGLE =================
 function setupPasswordToggle(btn, input) {
@@ -319,21 +332,31 @@ loginForm.addEventListener('submit', async (e) => {
         }
 
         lockoutNotice.style.display = 'none';
+        btnLogin.textContent = '✓ Signed In!';
+        btnLogin.style.background = '#15803d';
+        btnLogin.style.borderColor = '#15803d';
+        btnLogin.style.color = '#ffffff';
         showToast(data.message || 'Welcome back! You have signed in successfully.', 'success');
-        displayActiveSession(data.username || username, data.redirect_url);
-
-        if (data.redirect_url) {
-            setTimeout(() => {
-                window.location.href = data.redirect_url;
-            }, 900);
+        
+        try {
+            sessionStorage.setItem('sh_login_toast', data.message || ('Welcome back, ' + (data.username || username) + '! You are signed in.'));
+        } catch (e) {
+            // sessionStorage fallback
         }
+
+        const targetUrl = data.redirect_url || '/';
+        setTimeout(() => {
+            window.location.href = targetUrl;
+        }, 500);
     } catch {
         showToast('Unable to connect to the server. Please check your internet connection and try again.', 'error');
-    } finally {
-        if (lockoutNotice.style.display === 'none') {
-            btnLogin.disabled = false;
-        }
+        btnLogin.disabled = false;
         btnLogin.textContent = 'Login';
+    } finally {
+        if (lockoutNotice.style.display === 'none' && !btnLogin.textContent.includes('✓')) {
+            btnLogin.disabled = false;
+            btnLogin.textContent = 'Login';
+        }
     }
 });
 
@@ -347,6 +370,9 @@ function displayActiveSession(username, redirectUrl) {
 }
 
 btnLogout.addEventListener('click', async () => {
+    if (!confirm('Are you sure you want to sign out?')) {
+        return;
+    }
     const logoutUrl = btnLogout.getAttribute('data-logout-url') || '/logout';
     try {
         await fetch(logoutUrl, {
@@ -363,3 +389,22 @@ btnLogout.addEventListener('click', async () => {
     clearInputs();
     showToast('You have been signed out safely. Have a great day!', 'info');
 });
+
+// ================= 9. THEME TOGGLE (DARK / LIGHT) =================
+const themeToggleBtn = document.getElementById('themeToggleBtn');
+if (themeToggleBtn) {
+    themeToggleBtn.addEventListener('click', (e) => {
+        if (e) {
+            e.preventDefault();
+            e.stopPropagation();
+        }
+        const root = document.documentElement;
+        const current = root.getAttribute('data-theme') || 'dark';
+        const next = current === 'dark' ? 'light' : 'dark';
+        root.setAttribute('data-theme', next);
+        root.setAttribute('data-bs-theme', next);
+        try {
+            localStorage.setItem('sh-theme', next);
+        } catch (err) {}
+    });
+}

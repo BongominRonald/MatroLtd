@@ -87,7 +87,7 @@
                             <table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0">
                                 <tr>
                                     <td align="center">
-                                        <a href="https://brx-agro-global-importacao-e-export.vercel.app/#inbox" target="_blank" style="display: inline-block; background-color: #78a22f; color: #ffffff; text-decoration: none; font-weight: 700; font-size: 14px; padding: 12px 28px; border-radius: 6px; box-shadow: 0 2px 6px rgba(120, 162, 47, 0.3);">
+                                        <a href="https://www.brxagroglobal-exports.online/#inbox" target="_blank" style="display: inline-block; background-color: #78a22f; color: #ffffff; text-decoration: none; font-weight: 700; font-size: 14px; padding: 12px 28px; border-radius: 6px; box-shadow: 0 2px 6px rgba(120, 162, 47, 0.3);">
                                             Open Trade Desk Online Inbox
                                         </a>
                                     </td>

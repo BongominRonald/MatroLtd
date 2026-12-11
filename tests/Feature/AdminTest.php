@@ -165,4 +165,16 @@ class AdminTest extends TestCase
         $response->assertRedirect();
         $response->assertSessionHas('status');
     }
+
+    public function test_admin_can_reset_hero_slides_to_clean_copy(): void
+    {
+        $response = $this->actingAs($this->admin)->post('/admin/hero-slides/reset-defaults');
+        $response->assertRedirect('/admin/hero-slides');
+        $response->assertSessionHas('status');
+
+        $this->assertDatabaseHas('hero_slides', [
+            'eyebrow' => 'Ocean Logistics',
+            'title' => 'Global Container Cargo &',
+        ]);
+    }
 }

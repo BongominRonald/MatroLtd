@@ -38,6 +38,9 @@ Route::get('/', function () {
     $products = Product::with('category')->latest('id')->get();
     $totalStock = Product::sum('stock') ?: 29000;
     $productsCount = Product::count() ?: 28;
+    $heroSlides = Schema::hasTable('hero_slides')
+        ? HeroSlide::where('is_active', true)->orderBy('sort_order')->orderBy('id')->get()
+        : collect();
 
     $userInquiries = auth()->check()
         ? Inquiry::where('email', auth()->user()->email)->latest('id')->take(8)->get()
@@ -45,10 +48,6 @@ Route::get('/', function () {
 
     $userOrders = auth()->check()
         ? Order::where('user_id', auth()->id())->with('items')->latest('id')->take(6)->get()
-        : collect();
-
-    $heroSlides = Schema::hasTable('hero_slides')
-        ? HeroSlide::where('is_active', true)->orderBy('sort_order')->orderBy('id')->get()
         : collect();
 
     $currentSessionId = request()->session()->getId();
@@ -93,6 +92,21 @@ Route::get('/robots.txt', function () {
     ]);
 })->name('robots');
 
+// Dynamic ads.txt for Google AdSense Crawler Verification & Authorized Sellers
+Route::get('/ads.txt', function () {
+    $rawPublisherId = config('services.adsense.client_id', env('GOOGLE_ADSENSE_CLIENT_ID', 'ca-pub-2252067205687343'));
+    $pubId = preg_replace('/^ca-/', '', trim($rawPublisherId));
+    $lines = [
+        '# Google AdSense Authorized Digital Sellers (ads.txt)',
+        '# Reference: https://support.google.com/adsense/answer/7532444',
+        "google.com, {$pubId}, DIRECT, f08c47fec0942fa0",
+    ];
+
+    return response(implode("\n", $lines)."\n", 200, [
+        'Content-Type' => 'text/plain; charset=utf-8',
+    ]);
+})->name('ads.txt');
+
 // Dynamic XML Sitemap (with Google Image Sitemap extension for Commodity Products)
 Route::get('/sitemap.xml', function () {
     $baseUrl = rtrim(url('/'), '/');
@@ -121,6 +135,30 @@ Route::get('/sitemap.xml', function () {
         }
     }
     $xml .= '  </url>'."\n";
+
+    // Public Content, Trust & Editorial Pages
+    $contentPages = [
+        ['name' => 'about', 'changefreq' => 'monthly', 'priority' => '0.8'],
+        ['name' => 'export.process', 'changefreq' => 'monthly', 'priority' => '0.8'],
+        ['name' => 'quality.compliance', 'changefreq' => 'monthly', 'priority' => '0.8'],
+        ['name' => 'insights.index', 'changefreq' => 'weekly', 'priority' => '0.7'],
+        ['name' => 'insights.soybean', 'changefreq' => 'monthly', 'priority' => '0.7'],
+        ['name' => 'insights.sugar', 'changefreq' => 'monthly', 'priority' => '0.7'],
+        ['name' => 'insights.coffee', 'changefreq' => 'monthly', 'priority' => '0.7'],
+        ['name' => 'faq', 'changefreq' => 'monthly', 'priority' => '0.6'],
+        ['name' => 'privacy', 'changefreq' => 'yearly', 'priority' => '0.4'],
+        ['name' => 'terms', 'changefreq' => 'yearly', 'priority' => '0.4'],
+        ['name' => 'return.policy', 'changefreq' => 'yearly', 'priority' => '0.4'],
+    ];
+
+    foreach ($contentPages as $contentPage) {
+        $xml .= '  <url>'."\n";
+        $xml .= '    <loc>'.e(route($contentPage['name'])).'</loc>'."\n";
+        $xml .= '    <lastmod>'.e($lastMod).'</lastmod>'."\n";
+        $xml .= '    <changefreq>'.$contentPage['changefreq'].'</changefreq>'."\n";
+        $xml .= '    <priority>'.$contentPage['priority'].'</priority>'."\n";
+        $xml .= '  </url>'."\n";
+    }
 
     // Public Buyer Authentication & Registration Pages
     $xml .= '  <url>'."\n";
@@ -249,6 +287,18 @@ Route::get('/google-merchant-feed.xml', fn () => redirect()->route('merchant.fee
 Route::get('/feeds/google-merchant.xml', fn () => redirect()->route('merchant.feed', request()->query(), 301));
 Route::get('/feeds/merchant-feed.xml', fn () => redirect()->route('merchant.feed', request()->query(), 301));
 
+// Public Content, Trust & Editorial Pages (Buyer Education / AdSense Compliance)
+Route::view('/about', 'pages.about')->name('about');
+Route::view('/export-process', 'pages.export-process')->name('export.process');
+Route::view('/quality-compliance', 'pages.quality-compliance')->name('quality.compliance');
+Route::view('/faq', 'pages.faq')->name('faq');
+Route::view('/privacy-policy', 'pages.privacy')->name('privacy');
+Route::view('/terms', 'pages.terms')->name('terms');
+Route::view('/insights', 'pages.insights.index')->name('insights.index');
+Route::view('/insights/brazil-soybean-export-guide', 'pages.insights.soybean-export-guide')->name('insights.soybean');
+Route::view('/insights/icumsa-45-sugar-explained', 'pages.insights.icumsa-45-sugar')->name('insights.sugar');
+Route::view('/insights/brazilian-arabica-coffee-quality', 'pages.insights.arabica-coffee-quality')->name('insights.coffee');
+
 // Return & Refund Policy (Google Merchant Center Compliance)
 Route::get('/return-policy', function () {
     $path = public_path('return-policy.html');
@@ -270,8 +320,21 @@ Route::get('/offline', function () {
 
     return response(file_get_contents($path), 200, [
         'Content-Type' => 'text/html; charset=utf-8',
+        'Cache-Control' => 'public, max-age=86400',
     ]);
 })->name('offline');
+
+Route::get('/offline.html', function () {
+    $path = public_path('offline.html');
+    if (! file_exists($path)) {
+        abort(404);
+    }
+
+    return response(file_get_contents($path), 200, [
+        'Content-Type' => 'text/html; charset=utf-8',
+        'Cache-Control' => 'public, max-age=86400',
+    ]);
+})->name('offline.html');
 
 // Session Management & Device Security Routes
 Route::get('/session/status', [SessionController::class, 'status'])->name('session.status');
@@ -286,6 +349,16 @@ Route::post('/login', [AuthController::class, 'login'])->name('login.store');
 
 Route::get('/register', [AuthController::class, 'showRegister'])->name('register');
 Route::post('/register', [AuthController::class, 'register']);
+
+// Password Reset Routes
+Route::get('/forgot-password', [AuthController::class, 'showForgotPassword'])->name('password.request');
+Route::post('/forgot-password', [AuthController::class, 'sendResetLink'])
+    ->middleware('throttle:6,1')
+    ->name('password.email');
+Route::get('/reset-password/{token}', [AuthController::class, 'showResetForm'])->name('password.reset');
+Route::post('/reset-password', [AuthController::class, 'resetPassword'])
+    ->middleware('throttle:6,1')
+    ->name('password.update');
 
 Route::get('/auth/google', [AuthController::class, 'redirectToGoogle'])->name('auth.google');
 Route::get('/auth/google/callback', [AuthController::class, 'handleGoogleCallback'])->name('auth.google.callback');
@@ -584,6 +657,7 @@ Route::prefix('admin')->middleware(['auth', 'admin'])->name('admin.')->group(fun
     Route::resource('categories', CategoryController::class)->only(['index', 'store', 'update', 'destroy']);
 
     // Hero Carousel Slides Management
+    Route::post('hero-slides/reset-defaults', [HeroSlideController::class, 'resetDefaults'])->name('hero-slides.reset-defaults');
     Route::resource('hero-slides', HeroSlideController::class)->except(['show']);
     Route::post('hero-slides/{hero_slide}/toggle-active', [HeroSlideController::class, 'toggleActive'])->name('hero-slides.toggle-active');
 

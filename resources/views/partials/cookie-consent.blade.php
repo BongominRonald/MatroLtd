@@ -252,49 +252,31 @@
 
 <!-- 1. Floating Cookie Consent Banner -->
 <aside id="brxCookieBanner" role="region" aria-label="Cookie and Privacy Consent">
-    <div class="row align-items-center g-3">
-        <div class="col-lg-8">
-            <div class="d-flex align-items-start gap-3">
-                <div class="rounded-3 d-none d-sm-flex align-items-center justify-content-center flex-shrink-0" style="width: 46px; height: 46px; background: rgba(120, 162, 47, 0.25); color: #a3e635; font-size: 1.4rem; border: 1px solid rgba(120, 162, 47, 0.4);">
-                    <i class="bi bi-shield-check"></i>
+    <div class="d-flex flex-column flex-md-row align-items-md-center justify-content-between gap-3">
+        <div class="d-flex align-items-center gap-3">
+            <div class="rounded-circle d-none d-sm-flex align-items-center justify-content-center flex-shrink-0" style="width: 38px; height: 38px; background: rgba(120, 162, 47, 0.25); color: #a3e635; font-size: 1.2rem;">
+                <i class="bi bi-cookie"></i>
+            </div>
+            <div>
+                <div class="d-flex align-items-center gap-2 mb-1">
+                    <h6 class="cookie-title mb-0" style="font-size: 0.96rem;">We value your privacy</h6>
+                    <span class="badge border border-success-subtle text-success-emphasis rounded-pill px-2 py-0.5" style="font-size: 0.65rem;">LGPD &bull; GDPR</span>
                 </div>
-                <div>
-                    <div class="d-flex align-items-center gap-2 mb-2 flex-wrap">
-                        <span class="cookie-title">We value your privacy</span>
-                        <span class="badge d-inline-flex align-items-center gap-1.5" style="background: #14532d; color: #ffffff !important; border: 1.5px solid #4ade80; font-size: 0.74rem; font-weight: 800; letter-spacing: 0.6px; padding: 5px 12px; border-radius: 9999px; text-transform: uppercase; box-shadow: 0 2px 8px rgba(0,0,0,0.4);">
-                            <i class="bi bi-shield-fill-check" style="color: #4ade80; font-size: 0.85rem;"></i>
-                            <span style="color: #ffffff !important; font-weight: 800 !important;">LGPD &bull; GDPR Compliant</span>
-                        </span>
-                    </div>
-                    <p class="cookie-body mb-2">
-                        We use cookies and similar technologies to ensure our website operates securely, keep your trade sessions active, and remember your commodity cart preferences. With your permission, we also use cookies to improve performance and personalize your commercial experience.
-                    </p>
-                    <div class="d-flex align-items-center gap-3 small flex-wrap" style="font-size: 0.8rem;">
-                        <a href="javascript:void(0)" onclick="BRXCookieManager.openPolicy()" class="cookie-link">
-                            <i class="bi bi-file-earmark-lock2 me-1"></i>Read Cookie &amp; Privacy Policy
-                        </a>
-                        <span class="text-white-50">&bull;</span>
-                        <a href="javascript:void(0)" onclick="BRXCookieManager.openPreferences()" class="cookie-link">
-                            <i class="bi bi-sliders me-1"></i>Customize Settings
-                        </a>
-                    </div>
-                </div>
+                <p class="cookie-body mb-0" style="font-size: 0.82rem;">
+                    We use cookies to maintain your session and keep your cart saved.
+                </p>
             </div>
         </div>
-        <div class="col-lg-4">
-            <div class="d-flex flex-column flex-sm-row flex-lg-column gap-2 justify-content-end">
-                <button type="button" class="btn btn-cookie-accept w-100 d-flex align-items-center justify-content-center gap-2" onclick="BRXCookieManager.acceptAll()">
-                    <i class="bi bi-check2-circle fs-6"></i> Accept all cookies
-                </button>
-                <div class="d-flex gap-2 w-100">
-                    <button type="button" class="btn btn-cookie-necessary flex-fill text-nowrap" onclick="BRXCookieManager.rejectNonEssential()">
-                        Necessary only
-                    </button>
-                    <button type="button" class="btn btn-cookie-manage flex-fill text-nowrap" onclick="BRXCookieManager.openPreferences()">
-                        Customize
-                    </button>
-                </div>
-            </div>
+        <div class="d-flex align-items-center gap-2 flex-shrink-0 flex-wrap">
+            <button type="button" class="btn btn-cookie-accept px-3 py-1.5 text-nowrap" onclick="BRXCookieManager.acceptAll()">
+                Accept All
+            </button>
+            <button type="button" class="btn btn-cookie-necessary px-3 py-1.5 text-nowrap" onclick="BRXCookieManager.rejectNonEssential()">
+                Necessary Only
+            </button>
+            <button type="button" class="btn btn-cookie-manage px-3 py-1.5 text-nowrap" onclick="BRXCookieManager.openPreferences()">
+                Customize
+            </button>
         </div>
     </div>
 </aside>
@@ -306,20 +288,19 @@
             
             <div class="modal-header border-bottom border-secondary border-opacity-25 px-4 py-3" style="background: #0f172a; color: #ffffff;">
                 <div class="d-flex align-items-center gap-3">
-                    <div class="rounded-3 d-flex align-items-center justify-content-center flex-shrink-0" style="width: 40px; height: 40px; background: rgba(120, 162, 47, 0.25); color: #a3e635; font-size: 1.3rem; border: 1px solid rgba(120, 162, 47, 0.4);">
+                    <div class="rounded-3 d-flex align-items-center justify-content-center flex-shrink-0" style="width: 38px; height: 38px; background: rgba(120, 162, 47, 0.25); color: #a3e635; font-size: 1.2rem;">
                         <i class="bi bi-sliders"></i>
                     </div>
                     <div>
-                        <h5 class="modal-title fw-bold text-white mb-0" id="cookiePreferencesModalLabel" style="font-size: 1.15rem;">Cookie Preferences &amp; Settings</h5>
-                        <small class="text-white-50" style="font-size: 0.78rem;">BRX AGRO GLOBAL IMPORTA&Ccedil;&Atilde;O E EXPORTA&Ccedil;&Atilde;O LTDA &bull; CNPJ 38.471.480/0001-41</small>
+                        <h5 class="modal-title fw-bold text-white mb-0" id="cookiePreferencesModalLabel" style="font-size: 1.1rem;">Cookie Preferences</h5>
                     </div>
                 </div>
                 <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
             </div>
 
             <div class="modal-body p-4">
-                <p class="small mb-3" style="color: var(--bs-secondary-color); font-size: 0.88rem; line-height: 1.55;">
-                    When you visit our commercial trading platform, we store and retrieve information on your browser in the form of cookies. You can review each cookie category below and choose which optional cookies you authorize. Your preferences can be updated at any time.
+                <p class="small mb-3 text-muted">
+                    Manage your cookie preferences below. Essential cookies cannot be turned off.
                 </p>
 
                 <!-- Category 1: Strictly Necessary -->
@@ -331,16 +312,9 @@
                         </div>
                         <span class="badge badge-always-active rounded-pill">Always Active</span>
                     </div>
-                    <p class="cookie-cat-desc mb-2.5">
-                        These cookies are essential for you to browse the platform and use its core features, including logging into your Trade Desk account, keeping your commodity sample cart active, and protecting forms from security threats (CSRF). Because they are required for the website to function, they cannot be turned off.
+                    <p class="cookie-cat-desc mb-0">
+                        Essential for site security, sign-in state, and saved cart items.
                     </p>
-                    <div class="small font-monospace">
-                        <span class="fw-bold me-1" style="font-size: 0.76rem; color: var(--bs-secondary-color);">Active Cookies:</span>
-                        <code class="cookie-tech-code">XSRF-TOKEN</code>
-                        <code class="cookie-tech-code">brx_session</code>
-                        <code class="cookie-tech-code">agrovia_cart</code>
-                        <code class="cookie-tech-code">brx_cookie_consent</code>
-                    </div>
                 </div>
 
                 <!-- Category 2: Functional & Trade Desk -->
@@ -348,21 +322,15 @@
                     <div class="d-flex align-items-center justify-content-between mb-2">
                         <div class="d-flex align-items-center gap-2">
                             <i class="bi bi-chat-left-quote-fill text-primary fs-5"></i>
-                            <span class="cookie-cat-title">Functional &amp; Trade Desk Cookies</span>
+                            <span class="cookie-cat-title">Functional Preferences</span>
                         </div>
                         <div class="form-check form-switch m-0">
                             <input class="form-check-input cookie-switch" type="checkbox" role="switch" id="cookieSwitchFunctional" checked>
                         </div>
                     </div>
-                    <p class="cookie-cat-desc mb-2.5">
-                        These cookies enable advanced site functionality and personalization. They remember your Trade Desk inbox preferences, device email composition defaults, and interface customization (such as Light or Dark display themes).
+                    <p class="cookie-cat-desc mb-0">
+                        Remembers your display theme (Light / Dark) and desk preferences.
                     </p>
-                    <div class="small font-monospace">
-                        <span class="fw-bold me-1" style="font-size: 0.76rem; color: var(--bs-secondary-color);">Active Cookies:</span>
-                        <code class="cookie-tech-code">brx_inbox_pref</code>
-                        <code class="cookie-tech-code">sh-theme</code>
-                        <code class="cookie-tech-code">brx_desk_sync</code>
-                    </div>
                 </div>
 
                 <!-- Category 3: Analytics & Performance -->
@@ -370,20 +338,15 @@
                     <div class="d-flex align-items-center justify-content-between mb-2">
                         <div class="d-flex align-items-center gap-2">
                             <i class="bi bi-graph-up text-info fs-5"></i>
-                            <span class="cookie-cat-title">Analytics &amp; Performance Cookies</span>
+                            <span class="cookie-cat-title">Analytics &amp; Performance</span>
                         </div>
                         <div class="form-check form-switch m-0">
                             <input class="form-check-input cookie-switch" type="checkbox" role="switch" id="cookieSwitchAnalytics">
                         </div>
                     </div>
-                    <p class="cookie-cat-desc mb-2.5">
-                        These cookies help us understand how international buyers interact with our commodity listings. All information is aggregated and anonymous, helping our technical team optimize catalog load speeds and international CDN delivery times.
+                    <p class="cookie-cat-desc mb-0">
+                        Helps measure anonymous site performance to keep pages fast and responsive.
                     </p>
-                    <div class="small font-monospace">
-                        <span class="fw-bold me-1" style="font-size: 0.76rem; color: var(--bs-secondary-color);">Active Cookies:</span>
-                        <code class="cookie-tech-code">_brx_perf</code>
-                        <code class="cookie-tech-code">_brx_analytics</code>
-                    </div>
                 </div>
 
                 <!-- Category 4: Commercial RFQ Attribution -->
@@ -391,20 +354,15 @@
                     <div class="d-flex align-items-center justify-content-between mb-2">
                         <div class="d-flex align-items-center gap-2">
                             <i class="bi bi-bullseye text-warning fs-5"></i>
-                            <span class="cookie-cat-title">Marketing &amp; Trade Attribution Cookies</span>
+                            <span class="cookie-cat-title">Marketing &amp; Attribution</span>
                         </div>
                         <div class="form-check form-switch m-0">
                             <input class="form-check-input cookie-switch" type="checkbox" role="switch" id="cookieSwitchMarketing">
                         </div>
                     </div>
-                    <p class="cookie-cat-desc mb-2.5">
-                        These cookies track the referral source of incoming institutional trade inquiries and RFQs. This ensures your account is assigned to the appropriate commodity desk officer (Grain, Sugar, Coffee, or Fertilizer).
+                    <p class="cookie-cat-desc mb-0">
+                        Routes inquiries to the relevant commodity trade desk.
                     </p>
-                    <div class="small font-monospace">
-                        <span class="fw-bold me-1" style="font-size: 0.76rem; color: var(--bs-secondary-color);">Active Cookies:</span>
-                        <code class="cookie-tech-code">_brx_rfq_source</code>
-                        <code class="cookie-tech-code">_brx_partner_ref</code>
-                    </div>
                 </div>
 
             </div>
@@ -445,81 +403,35 @@
                 <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
             </div>
 
-            <div class="modal-body p-4" style="font-size: 0.88rem; line-height: 1.65;">
-                <h6 class="fw-bold text-success mb-2 text-uppercase" style="letter-spacing: 0.5px; font-size: 0.84rem;">1. Data Controller Details</h6>
-                <p class="mb-3" style="color: var(--bs-body-color);">
-                    <strong>Company Name:</strong> BRX AGRO GLOBAL IMPORTA&Ccedil;&Atilde;O E EXPORTA&Ccedil;&Atilde;O LTDA<br>
-                    <strong>CNPJ:</strong> 38.471.480/0001-41<br>
-                    <strong>Registered Address:</strong> Av. Brig. Faria Lima, 3064 &ndash; Itaim Bibi, S&atilde;o Paulo &ndash; SP, 01451-001, Brazil<br>
-                    <strong>WhatsApp Desk:</strong> <a href="https://wa.me/5511958353433" target="_blank" rel="noopener" class="text-success text-decoration-none fw-bold">+55 11 95835-3433</a> &bull; <strong>Official Email:</strong> <a href="mailto:brxagroglobal@gmail.com" class="text-success text-decoration-none fw-semibold">brxagroglobal@gmail.com</a>
-                </p>
-
-                <h6 class="fw-bold text-success mb-2 text-uppercase" style="letter-spacing: 0.5px; font-size: 0.84rem;">2. What Are Cookies and How Are They Used?</h6>
-                <p class="mb-3" style="color: var(--bs-body-color);">
-                    Cookies are small text files placed on your computer, tablet, or phone when you access our platform. They allow our systems to recognize your browser, maintain authenticated buyer sessions, remember selected commodity lots in your cart, and secure trade communications against unauthorized access.
-                </p>
-
-                <h6 class="fw-bold text-success mb-2 text-uppercase" style="letter-spacing: 0.5px; font-size: 0.84rem;">3. Cookies Used on This Platform</h6>
-                <div class="table-responsive mb-3">
-                    <table class="table table-bordered small align-middle" style="color: var(--bs-body-color);">
-                        <thead class="table-dark">
-                            <tr>
-                                <th>Cookie Name</th>
-                                <th>Classification</th>
-                                <th>Purpose &amp; Description</th>
-                                <th>Duration</th>
-                            </tr>
-                        </thead>
-                        <tbody>
-                            <tr>
-                                <td><code class="cookie-tech-code">XSRF-TOKEN</code></td>
-                                <td><span class="badge bg-secondary">Strictly Necessary</span></td>
-                                <td>Protects submitted trade requests, forms, and order checkouts against Cross-Site Request Forgery attacks.</td>
-                                <td>Session / 2 hours</td>
-                            </tr>
-                            <tr>
-                                <td><code class="cookie-tech-code">brx_session</code></td>
-                                <td><span class="badge bg-secondary">Strictly Necessary</span></td>
-                                <td>Maintains encrypted buyer session and portal authentication state.</td>
-                                <td>2 hours</td>
-                            </tr>
-                            <tr>
-                                <td><code class="cookie-tech-code">brx_cookie_consent</code></td>
-                                <td><span class="badge bg-secondary">Strictly Necessary</span></td>
-                                <td>Records your explicit cookie authorizations and consent preferences.</td>
-                                <td>1 year</td>
-                            </tr>
-                            <tr>
-                                <td><code class="cookie-tech-code">agrovia_cart</code></td>
-                                <td><span class="badge bg-secondary">Strictly Necessary</span></td>
-                                <td>Saves commodity lot selections, quantities, and CIF/FOB delivery terms during browsing.</td>
-                                <td>Session</td>
-                            </tr>
-                            <tr>
-                                <td><code class="cookie-tech-code">brx_inbox_pref</code></td>
-                                <td><span class="badge bg-primary">Functional</span></td>
-                                <td>Stores Trade Desk inbox drawer view states and device composer settings.</td>
-                                <td>30 days</td>
-                            </tr>
-                            <tr>
-                                <td><code class="cookie-tech-code">_brx_analytics</code></td>
-                                <td><span class="badge bg-info text-dark">Analytics</span></td>
-                                <td>Aggregates anonymous website usage and server response times to improve platform reliability.</td>
-                                <td>90 days</td>
-                            </tr>
-                        </tbody>
-                    </table>
+            <div class="modal-body p-4" style="font-size: 0.88rem; line-height: 1.6;">
+                <div class="mb-3">
+                    <h6 class="fw-bold text-success mb-1 text-uppercase" style="letter-spacing: 0.5px; font-size: 0.82rem;">1. Data Controller</h6>
+                    <p class="mb-0 text-muted small">
+                        <strong>BRX AGRO GLOBAL IMPORTA&Ccedil;&Atilde;O E EXPORTA&Ccedil;&Atilde;O LTDA</strong> &bull; CNPJ 38.471.480/0001-41<br>
+                        Contact: <a href="mailto:brxagroglobal@gmail.com" class="text-success text-decoration-none">brxagroglobal@gmail.com</a>
+                    </p>
                 </div>
 
-                <h6 class="fw-bold text-success mb-2 text-uppercase" style="letter-spacing: 0.5px; font-size: 0.84rem;">4. Legal Framework &amp; International Compliance</h6>
-                <p class="mb-3" style="color: var(--bs-body-color);">
-                    In compliance with the Brazilian General Data Protection Law (<strong>LGPD, Art. 7, V</strong>) and the European General Data Protection Regulation (<strong>GDPR, Art. 6(1)(b)</strong>), strictly necessary cookies are processed for the execution of trade inquiries, contracts, and platform security. All optional cookies are processed strictly based on your affirmative, informed consent (<strong>LGPD Art. 7, I</strong> and <strong>GDPR Art. 6(1)(a)</strong>).
-                </p>
+                <div class="mb-3">
+                    <h6 class="fw-bold text-success mb-1 text-uppercase" style="letter-spacing: 0.5px; font-size: 0.82rem;">2. How Cookies Are Used</h6>
+                    <p class="mb-0 text-muted small">
+                        We use essential cookies to maintain your login session, protect form submissions, and save cart selections. Optional cookies help remember display preferences and anonymous site performance.
+                    </p>
+                </div>
 
-                <h6 class="fw-bold text-success mb-2 text-uppercase" style="letter-spacing: 0.5px; font-size: 0.84rem;">5. Managing and Deleting Cookies</h6>
-                <p class="mb-0" style="color: var(--bs-body-color);">
-                    You can change or withdraw your consent at any time by clicking the <strong>Cookie Preferences</strong> button in our website footer or the floating badge at the bottom-left of the page. You may also configure your web browser (Chrome, Safari, Firefox, Edge) to block or delete cookies. Note that disabling strictly necessary cookies will prevent order checkout and account access.
-                </p>
+                <div class="mb-3">
+                    <h6 class="fw-bold text-success mb-1 text-uppercase" style="letter-spacing: 0.5px; font-size: 0.82rem;">3. Data Protection Compliance</h6>
+                    <p class="mb-0 text-muted small">
+                        All personal information is securely handled in compliance with Brazilian General Data Protection Law (LGPD) and European GDPR standards.
+                    </p>
+                </div>
+
+                <div>
+                    <h6 class="fw-bold text-success mb-1 text-uppercase" style="letter-spacing: 0.5px; font-size: 0.82rem;">4. Managing Your Choices</h6>
+                    <p class="mb-0 text-muted small">
+                        You can update your cookie preferences at any time using the <strong>Change Preferences</strong> button below or directly via your web browser settings.
+                    </p>
+                </div>
             </div>
 
             <div class="modal-footer border-top border-secondary border-opacity-25 px-4 py-2.5 d-flex justify-content-between align-items-center" style="background: var(--sh-surface);">

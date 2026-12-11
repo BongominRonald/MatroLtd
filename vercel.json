@@ -19,6 +19,10 @@
       "dest": "/api/index.php"
     },
     {
+      "src": "/ads.txt",
+      "dest": "/api/index.php"
+    },
+    {
       "src": "/fonts/(.*)",
       "dest": "/public/fonts/$1"
     },
@@ -51,7 +55,11 @@
       "dest": "/public/script.js"
     },
     {
-      "src": "/(.*\\.(?:ico|png|jpg|jpeg|svg|webp|css|js|woff|woff2|ttf|eot|gif|map|json|webmanifest))",
+      "src": "/offline.html",
+      "dest": "/public/offline.html"
+    },
+    {
+      "src": "/(.*\\.(?:ico|png|jpg|jpeg|svg|webp|css|js|woff|woff2|ttf|eot|gif|map|json|webmanifest|html))",
       "dest": "/public/$1"
     },
     {
@@ -63,7 +71,7 @@
     "APP_NAME": "BRX AGRO GLOBAL IMPORTAÇÃO E EXPORTAÇÃO LTDA",
     "APP_ENV": "production",
     "APP_DEBUG": "false",
-    "APP_URL": "https://brxagroglobal-exports.online",
+    "APP_URL": "https://www.brxagroglobal-exports.online",
     "APP_CONFIG_CACHE": "/tmp/config.php",
     "APP_EVENTS_CACHE": "/tmp/events.php",
     "APP_PACKAGES_CACHE": "/tmp/packages.php",
@@ -77,6 +85,8 @@
     "LOG_CHANNEL": "stderr",
     "LOG_LEVEL": "error",
     "DB_CONNECTION": "pgsql",
-    "GOOGLE_SITE_VERIFICATION": "3cxhqQ5SqG9YYE-tJcZo9FSWTRymvtjtsf038n0zXQk"
+    "GOOGLE_SITE_VERIFICATION": "3cxhqQ5SqG9YYE-tJcZo9FSWTRymvtjtsf038n0zXQk",
+    "GOOGLE_ADSENSE_CLIENT_ID": "ca-pub-2252067205687343",
+    "GOOGLE_ADSENSE_ENABLED": "true"
   }
 }

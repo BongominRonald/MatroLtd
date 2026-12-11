@@ -98,38 +98,51 @@
             }
         }
 
+        $configuredSocialUrls = array_values(array_filter([
+            config('services.social.linkedin'),
+            config('services.social.instagram'),
+            config('services.social.facebook'),
+            config('services.social.x'),
+            config('services.social.youtube'),
+        ]));
+
+        $corporationSchema = [
+            '@type' => 'Corporation',
+            '@id' => url('/') . '#organization',
+            'name' => 'BRX AGRO GLOBAL IMPORTAÇÃO E EXPORTAÇÃO LTDA',
+            'alternateName' => 'BRX Agro Global',
+            'url' => url('/'),
+            'logo' => asset('img/BRX Agro Global Product Emblem.png'),
+            'image' => asset('img/carousel-1.jpg'),
+            'description' => 'Brazilian institutional agro-commodity origination and export trading house supplying Non-GMO & GMO Soybeans, ICUMSA 45 Cane Sugar, Yellow Corn, Arabica Green Coffee, Edible Oils, and SIF/Halal Frozen Proteins worldwide.',
+            'taxID' => '38.471.480/0001-41',
+            'email' => config('services.company.trade_desk_email', 'brxagroglobal@gmail.com'),
+            'telephone' => '+55-11-95835-3433',
+            'address' => [
+                '@type' => 'PostalAddress',
+                'addressLocality' => 'São Paulo',
+                'addressRegion' => 'SP',
+                'addressCountry' => 'BR',
+            ],
+            'contactPoint' => [
+                [
+                    '@type' => 'ContactPoint',
+                    'telephone' => '+55-11-95835-3433',
+                    'email' => config('services.company.trade_desk_email', 'brxagroglobal@gmail.com'),
+                    'contactType' => 'sales',
+                    'areaServed' => 'Worldwide',
+                    'availableLanguage' => ['English', 'Portuguese', 'Spanish'],
+                ],
+            ],
+        ];
+        if (!empty($configuredSocialUrls)) {
+            $corporationSchema['sameAs'] = $configuredSocialUrls;
+        }
+
         $jsonLdGraph = [
             '@context' => 'https://schema.org',
             '@graph' => [
-                [
-                    '@type' => 'Corporation',
-                    '@id' => url('/') . '#organization',
-                    'name' => 'BRX AGRO GLOBAL IMPORTAÇÃO E EXPORTAÇÃO LTDA',
-                    'alternateName' => 'BRX Agro Global',
-                    'url' => url('/'),
-                    'logo' => asset('img/BRX Agro Global Product Emblem.png'),
-                    'image' => asset('img/carousel-1.jpg'),
-                    'description' => 'Brazilian institutional agro-commodity origination and export trading house supplying Non-GMO & GMO Soybeans, ICUMSA 45 Cane Sugar, Yellow Corn, Arabica Green Coffee, Edible Oils, and SIF/Halal Frozen Proteins worldwide.',
-                    'taxID' => '38.471.480/0001-41',
-                    'email' => 'brxagroglobal@gmail.com',
-                    'telephone' => '+55-11-95835-3433',
-                    'address' => [
-                        '@type' => 'PostalAddress',
-                        'addressLocality' => 'São Paulo',
-                        'addressRegion' => 'SP',
-                        'addressCountry' => 'BR',
-                    ],
-                    'contactPoint' => [
-                        [
-                            '@type' => 'ContactPoint',
-                            'telephone' => '+55-11-95835-3433',
-                            'email' => 'brxagroglobal@gmail.com',
-                            'contactType' => 'sales',
-                            'areaServed' => 'Worldwide',
-                            'availableLanguage' => ['English', 'Portuguese', 'Spanish'],
-                        ],
-                    ],
-                ],
+                $corporationSchema,
                 [
                     '@type' => 'WebSite',
                     '@id' => url('/') . '#website',
@@ -175,7 +188,8 @@
     @endphp
     <script type="application/ld+json">{!! json_encode($jsonLdGraph, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE) !!}</script>
 
-    <!-- Google AdSense Official Integration -->
+    <!-- Google AdSense Account Verification Meta Tag & Script -->
+    <meta name="google-adsense-account" content="{{ config('services.adsense.client_id', 'ca-pub-2252067205687343') }}">
     @if(config('services.adsense.enabled', true) && !empty(config('services.adsense.client_id')))
         <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client={{ config('services.adsense.client_id') }}"
              crossorigin="anonymous"></script>
@@ -196,11 +210,17 @@
     <!-- Theme State Initializer (Fast, prevent flash) -->
     <script>
         try {
-            document.documentElement.setAttribute('data-theme', localStorage.getItem('sh-theme') || 'dark');
+            var savedTheme = localStorage.getItem('sh-theme') || 'dark';
+            document.documentElement.setAttribute('data-theme', savedTheme);
+            document.documentElement.setAttribute('data-bs-theme', savedTheme);
         } catch (e) {}
     </script>
 
     <style>
+        html {
+            scrollbar-gutter: stable;
+        }
+
         /* ===== Theme Tokens (Using Arovia / Matro Color Palette) ===== */
         :root {
             --sh-primary: #78a22f;          /* Agrovia Primary Olive Green */
@@ -234,6 +254,50 @@
             --bs-border-color: rgba(20, 20, 26, 0.14);
             --bs-emphasis-color: #14141a;
             --bs-link-color: #5e8024;
+        }
+
+        /* Clean, Modern Proportional Typography - Reduced Size & Enhanced Whitespace */
+        body {
+            font-size: 0.92rem;
+            line-height: 1.55;
+            letter-spacing: -0.01em;
+        }
+
+        h1, .h1 {
+            font-size: clamp(1.65rem, 2.2vw + 0.5rem, 2.4rem) !important;
+            line-height: 1.2 !important;
+            letter-spacing: -0.025em;
+        }
+
+        h2, .h2, .sh-title {
+            font-size: clamp(1.25rem, 1.3vw + 0.4rem, 1.65rem) !important;
+            line-height: 1.25 !important;
+            letter-spacing: -0.02em;
+        }
+
+        h3, .h3 {
+            font-size: clamp(1.08rem, 0.9vw + 0.35rem, 1.3rem) !important;
+            line-height: 1.3 !important;
+        }
+
+        h4, .h4 {
+            font-size: 1.05rem !important;
+            line-height: 1.35 !important;
+        }
+
+        h5, .h5 {
+            font-size: 0.95rem !important;
+        }
+
+        h6, .h6 {
+            font-size: 0.88rem !important;
+        }
+
+        p.lead, .lead {
+            font-size: clamp(0.92rem, 0.35vw + 0.82rem, 1.05rem) !important;
+            line-height: 1.55 !important;
+            font-weight: 400 !important;
+            max-width: 680px;
         }
 
         /* Universal Theme Visibility Helpers */
@@ -315,6 +379,96 @@
             0% { box-shadow: 0 0 0 0 rgba(120, 162, 47, 0.85), 0 0 24px rgba(120, 162, 47, 0.6); transform: scale(1.025); }
             50% { box-shadow: 0 0 0 10px rgba(120, 162, 47, 0.35), 0 0 30px rgba(120, 162, 47, 0.3); transform: scale(1.025); }
             100% { box-shadow: none; transform: scale(1); }
+        }
+
+        /* High-Contrast Product Stock & Quality Badges (Light & Dark Theme Visibility) */
+        .sh-stock-badge {
+            display: inline-flex;
+            align-items: center;
+            font-size: 0.68rem !important;
+            font-weight: 700 !important;
+            letter-spacing: 0.02em;
+            padding: 0.2rem 0.55rem !important;
+            border-radius: 50rem !important;
+            line-height: 1.2;
+            white-space: nowrap !important;
+            flex-shrink: 0;
+        }
+
+        .sh-stock-low {
+            background-color: #fef3c7 !important;
+            color: #92400e !important;
+            border: 1px solid #f59e0b !important;
+        }
+        html[data-theme="dark"] .sh-stock-low {
+            background-color: rgba(245, 158, 11, 0.22) !important;
+            color: #fbbf24 !important;
+            border: 1px solid rgba(245, 158, 11, 0.45) !important;
+        }
+
+        .sh-stock-high {
+            background-color: #dbeafe !important;
+            color: #1e40af !important;
+            border: 1px solid #60a5fa !important;
+        }
+        html[data-theme="dark"] .sh-stock-high {
+            background-color: rgba(59, 130, 246, 0.22) !important;
+            color: #60a5fa !important;
+            border: 1px solid rgba(59, 130, 246, 0.45) !important;
+        }
+
+        .sh-stock-preorder {
+            background-color: #f1f5f9 !important;
+            color: #334155 !important;
+            border: 1px solid #cbd5e1 !important;
+        }
+        html[data-theme="dark"] .sh-stock-preorder {
+            background-color: rgba(148, 163, 184, 0.2) !important;
+            color: #e2e8f0 !important;
+            border: 1px solid rgba(148, 163, 184, 0.35) !important;
+        }
+
+        .sh-badge-sgs {
+            display: inline-flex;
+            align-items: center;
+            font-size: 0.70rem !important;
+            font-weight: 700 !important;
+            padding: 0.2rem 0.55rem !important;
+            border-radius: 50rem !important;
+            background-color: #dcfce7 !important;
+            color: #14532d !important;
+            border: 1px solid #4ade80 !important;
+            line-height: 1.2;
+            white-space: nowrap !important;
+            flex-shrink: 0;
+        }
+        html[data-theme="dark"] .sh-badge-sgs {
+            background-color: rgba(34, 197, 94, 0.2) !important;
+            color: #4ade80 !important;
+            border: 1px solid rgba(34, 197, 94, 0.45) !important;
+        }
+
+        .sh-stock-qty {
+            font-weight: 700 !important;
+            color: #0f172a !important;
+        }
+        html[data-theme="dark"] .sh-stock-qty {
+            color: #f1f5f9 !important;
+        }
+
+        @media (max-width: 575.98px) {
+            .sh-card-body {
+                padding: 10px 10px 12px !important;
+                gap: 0.35rem !important;
+            }
+            .sh-stock-badge,
+            .sh-badge-sgs {
+                font-size: 0.64rem !important;
+                padding: 0.16rem 0.45rem !important;
+            }
+            .sh-card-name {
+                font-size: 0.88rem !important;
+            }
         }
         .sh-input::placeholder {
             color: var(--bs-secondary-color) !important;
@@ -1343,6 +1497,14 @@
             filter: none;
         }
 
+        /* ===== Whitespace & Section Spacing ===== */
+        @media (min-width: 992px) {
+            .py-lg-6 {
+                padding-top: 5.5rem !important;
+                padding-bottom: 5.5rem !important;
+            }
+        }
+
         /* ===== Hero Carousel ===== */
         .sh-hero {
             background: var(--sh-black);
@@ -1402,8 +1564,8 @@
         .sh-hero h1,
         .sh-hero h2.h1 {
             color: #fff;
-            font-size: clamp(2.2rem, 4.5vw + .5rem, 3.8rem);
-            line-height: 1.15;
+            font-size: clamp(1.65rem, 2.2vw + 0.5rem, 2.4rem);
+            line-height: 1.2;
             text-shadow: 0 2px 24px rgba(0, 0, 0, 0.6);
         }
         .sh-hero h1 span,
@@ -1412,7 +1574,8 @@
         }
         .sh-hero p.lead {
             color: rgba(255, 255, 255, 0.88);
-            font-size: clamp(1rem, .5vw + .85rem, 1.25rem);
+            font-size: clamp(0.92rem, 0.35vw + 0.82rem, 1.05rem);
+            line-height: 1.5;
         }
         .sh-hero-stats > div {
             border-left: 2px solid var(--sh-primary);
@@ -1570,6 +1733,7 @@
             font-size: .95rem;
             font-weight: 700;
             line-height: 1.3;
+            min-height: 2.6rem;
             display: -webkit-box;
             -webkit-line-clamp: 2;
             -webkit-box-orient: vertical;
@@ -1612,10 +1776,11 @@
         }
         .sh-card-cart-btn {
             width: 100%;
-            padding: 8px 0;
+            min-height: 38px;
+            padding: 8px 16px;
             background: var(--sh-primary);
-            color: #fff;
-            border: none;
+            color: #ffffff !important;
+            border: 1px solid transparent;
             border-radius: 999px;
             font-weight: 600;
             font-size: .85rem;
@@ -1624,144 +1789,40 @@
             justify-content: center;
             gap: 6px;
             margin-top: auto;
-            transition: all .2s;
             cursor: pointer;
             text-decoration: none;
+            user-select: none;
+            -webkit-backface-visibility: hidden;
+            backface-visibility: hidden;
+            -webkit-transform: translateZ(0);
+            transform: translateZ(0);
+            transition: background-color 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease, transform 0.1s ease !important;
+            will-change: transform, background-color;
+            outline: none;
         }
         .sh-card-cart-btn:hover {
-            background: var(--sh-primary-dark);
-            color: #fff;
+            background: var(--sh-primary-dark) !important;
+            color: #ffffff !important;
+            transform: translateY(-1px) translateZ(0);
+            box-shadow: 0 4px 14px rgba(120, 162, 47, 0.32);
         }
-        .sh-card-cart-btn.has-scroll-anim {
-            opacity: 1;
-            transform: none;
-        }
-        .sh-card-cart-btn.has-scroll-anim.is-visible {
-            animation: shStripBounceIn 0.72s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
-        }
-        @media (prefers-reduced-motion: reduce) {
-            .sh-card-cart-btn.has-scroll-anim {
-                opacity: 1;
-                transform: none;
-            }
-            .sh-card-cart-btn.has-scroll-anim.is-visible {
-                animation: none;
-            }
+        .sh-card-cart-btn:active {
+            transform: translateY(0) scale(0.98) translateZ(0) !important;
         }
 
         /* ===== Section Titles ===== */
         .sh-eyebrow {
             color: var(--sh-primary);
             font-weight: 700;
-            letter-spacing: 2px;
+            letter-spacing: 1.5px;
             text-transform: uppercase;
-            font-size: 0.8rem;
+            font-size: 0.72rem;
             margin-bottom: .25rem;
         }
         .sh-title {
             font-weight: 800;
+            font-size: clamp(1.25rem, 1.3vw + 0.4rem, 1.65rem);
             color: var(--bs-emphasis-color);
-        }
-
-        /* ===== Category Cards (Harvest Categories / Agro Basins) ===== */
-        .sh-cat-card {
-            position: relative;
-            border-radius: 14px;
-            overflow: hidden;
-            height: 220px;
-            display: flex;
-            align-items: flex-end;
-            text-decoration: none;
-            border: 1px solid var(--bs-border-color);
-            box-shadow: 0 4px 14px rgba(0, 0, 0, 0.08);
-            transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.35s ease, border-color 0.3s ease;
-        }
-        .sh-cat-card:hover {
-            transform: translateY(-4px);
-            box-shadow: 0 12px 28px rgba(0, 0, 0, 0.25);
-            border-color: rgba(163, 230, 53, 0.55);
-        }
-        .sh-cat-card picture {
-            position: absolute;
-            inset: 0;
-            width: 100%;
-            height: 100%;
-            z-index: 1;
-            display: block;
-        }
-        .sh-cat-card img {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-            transition: transform .5s cubic-bezier(0.16, 1, 0.3, 1);
-            display: block;
-        }
-        .sh-cat-card:hover img {
-            transform: scale(1.08);
-        }
-        .sh-cat-card::before {
-            content: "";
-            position: absolute;
-            inset: 0;
-            background: linear-gradient(180deg, rgba(8, 10, 14, 0.15) 0%, rgba(8, 10, 14, 0.55) 45%, rgba(8, 10, 14, 0.92) 100%);
-            z-index: 2;
-            pointer-events: none;
-            transition: background 0.3s ease;
-        }
-        .sh-cat-card:hover::before {
-            background: linear-gradient(180deg, rgba(8, 10, 14, 0.25) 0%, rgba(8, 10, 14, 0.68) 45%, rgba(8, 10, 14, 0.96) 100%);
-        }
-        .sh-cat-card .label {
-            position: relative;
-            z-index: 3;
-            width: calc(100% - 1.2rem);
-            margin: 0.6rem;
-            padding: 0.85rem 1rem;
-            background: rgba(12, 14, 18, 0.88);
-            backdrop-filter: blur(10px);
-            -webkit-backdrop-filter: blur(10px);
-            border: 1px solid rgba(255, 255, 255, 0.16);
-            border-radius: 11px;
-            box-shadow: 0 4px 18px rgba(0, 0, 0, 0.65);
-            transition: background 0.3s ease, border-color 0.3s ease, transform 0.3s ease;
-        }
-        .sh-cat-card:hover .label {
-            background: rgba(18, 22, 28, 0.95);
-            border-color: rgba(163, 230, 53, 0.5);
-            transform: translateY(-2px);
-        }
-        .sh-cat-card .label h5 {
-            font-weight: 800;
-            font-size: 1.02rem;
-            margin-bottom: .25rem;
-            color: #ffffff !important;
-            letter-spacing: -0.01em;
-            line-height: 1.25;
-            text-shadow: 0 1px 3px rgba(0, 0, 0, 0.95);
-        }
-        .sh-cat-card .label span {
-            color: #bef264 !important;
-            font-weight: 700;
-            font-size: .82rem;
-            letter-spacing: 0.02em;
-            display: block;
-            text-shadow: 0 1px 2px rgba(0, 0, 0, 0.95);
-        }
-        @media (max-width: 575.98px) {
-            .sh-cat-card {
-                height: 195px;
-            }
-            .sh-cat-card .label {
-                width: calc(100% - 0.8rem);
-                margin: 0.4rem;
-                padding: 0.65rem 0.75rem;
-            }
-            .sh-cat-card .label h5 {
-                font-size: 0.92rem;
-            }
-            .sh-cat-card .label span {
-                font-size: 0.75rem;
-            }
         }
 
         /* ===== Promo Banner ===== */
@@ -1818,22 +1879,32 @@
             color: var(--sh-primary) !important;
         }
         .sh-footer .social-icon {
-            width: 36px;
-            height: 36px;
+            width: 38px;
+            height: 38px;
+            padding: 0;
+            line-height: 1;
             border-radius: 50%;
-            border: 1px solid rgba(255, 255, 255, 0.25) !important;
-            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.22) !important;
+            background: rgba(255, 255, 255, 0.06);
             display: inline-flex;
             align-items: center;
             justify-content: center;
             color: #ffffff !important;
-            margin-right: .5rem;
-            transition: all .2s ease;
+            text-decoration: none !important;
+            font-size: 1rem;
+            transition: all .25s ease;
+            cursor: pointer;
         }
         .sh-footer .social-icon:hover {
             background: var(--sh-primary) !important;
             border-color: var(--sh-primary) !important;
             color: #ffffff !important;
+            transform: translateY(-3px);
+            box-shadow: 0 6px 16px rgba(120, 162, 47, 0.4);
+        }
+        .sh-footer .social-icon:focus-visible {
+            outline: 2px solid var(--sh-primary);
+            outline-offset: 2px;
         }
         .sh-footer-bottom {
             border-top: 1px solid rgba(255, 255, 255, 0.1) !important;
@@ -2380,10 +2451,14 @@
             border-radius: 14px;
             background: var(--sh-surface);
             border: 1px solid var(--bs-border-color);
+            -webkit-backface-visibility: hidden;
+            backface-visibility: hidden;
+            -webkit-transform: translateZ(0);
+            transform: translateZ(0);
             transition: transform 0.24s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.24s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.2s ease;
         }
         .sh-product-card:hover {
-            transform: translateY(-5px);
+            transform: translateY(-5px) translateZ(0);
             box-shadow: 0 16px 36px rgba(0, 0, 0, 0.28);
             border-color: rgba(120, 162, 47, 0.65) !important;
         }
@@ -2439,7 +2514,7 @@
             border-color: #10b981 !important;
             color: #ffffff !important;
             box-shadow: 0 4px 14px rgba(16, 185, 129, 0.4) !important;
-            pointer-events: none;
+            transform: scale(0.98) translateZ(0);
         }
         /* Copy to clipboard badge affordance */
         .copyable-badge {
@@ -2630,10 +2705,12 @@
                             Company
                         </a>
                         <ul class="dropdown-menu shadow">
-                            <li><a class="dropdown-item py-2" href="#about"><i class="bi bi-building text-success me-2"></i>About BRX Agro</a></li>
-                            <li><a class="dropdown-item py-2" href="#insights"><i class="bi bi-geo-alt text-success me-2"></i>Agro Basins &amp; Insights</a></li>
-                            <li><a class="dropdown-item py-2" href="#blog"><i class="bi bi-newspaper text-success me-2"></i>Market Blog</a></li>
-                            <li><a class="dropdown-item py-2" href="#faq"><i class="bi bi-question-circle text-success me-2"></i>Frequently Asked Questions</a></li>
+                            <li><a class="dropdown-item py-2" href="{{ route('about') }}"><i class="bi bi-building text-success me-2"></i>About BRX Agro</a></li>
+                            <li><a class="dropdown-item py-2" href="{{ route('export.process') }}"><i class="bi bi-truck text-success me-2"></i>Export Process</a></li>
+                            <li><a class="dropdown-item py-2" href="{{ route('quality.compliance') }}"><i class="bi bi-patch-check text-success me-2"></i>Quality &amp; Compliance</a></li>
+                            <li><a class="dropdown-item py-2" href="#products"><i class="bi bi-grid text-success me-2"></i>Commodities Catalog</a></li>
+                            <li><a class="dropdown-item py-2" href="{{ route('insights.index') }}"><i class="bi bi-newspaper text-success me-2"></i>Trade Insights</a></li>
+                            <li><a class="dropdown-item py-2" href="{{ route('faq') }}"><i class="bi bi-question-circle text-success me-2"></i>Frequently Asked Questions</a></li>
                             <li><hr class="dropdown-divider border-secondary my-1"></li>
                             <li><a class="dropdown-item py-2" href="javascript:void(0)" onclick="openTradeDeskInbox()"><i class="bi bi-chat-dots text-success me-2"></i>Trade Desk Inbox</a></li>
                         </ul>
@@ -2810,29 +2887,25 @@
                             </picture>
                             <div class="sh-hero-scrim"></div>
                             <div class="container sh-hero-content">
-                                <div class="eyebrow mb-3">Maritime Logistics &amp; Deepwater Berths</div>
+                                <div class="eyebrow mb-3">Ocean Logistics</div>
                                 <h1 class="mb-4">Global Container Cargo &amp; <span style="color: var(--sh-primary);">Ocean Freight Direct</span></h1>
-                                <p class="lead mb-4">Direct containerized and bulk ocean logistics operating through Santos and Paranaguá terminals. Full-scale intermodal vessel loading, MAPA/SIF phytosanitary clearance, and guaranteed shipping schedules.</p>
+                                <p class="lead mb-4">Direct bulk and container shipping operating through Santos and Paranaguá deepwater terminals.</p>
                                 <div class="d-flex gap-3 flex-wrap">
-                                    <a href="#products" class="btn btn-sh-primary btn-lg">Explore Export Commodities</a>
-                                    <a href="#rfq-desk" class="btn btn-sh-outline-white btn-lg">Request Freight &amp; RFQ</a>
+                                    <a href="#products" class="btn btn-sh-primary btn-lg">Explore Products</a>
+                                    <a href="#rfq-desk" class="btn btn-sh-outline-white btn-lg">Request RFQ</a>
                                 </div>
                                 <div class="d-flex gap-4 mt-5 flex-wrap sh-hero-stats">
                                     <div>
                                         <div class="fs-4 fw-bold text-white">40ft &amp; 20ft</div>
-                                        <small class="text-white-50">Container Capacity</small>
+                                        <small class="text-white-50">Container Fleet</small>
                                     </div>
                                     <div>
                                         <div class="fs-4 fw-bold text-white">100% SGS</div>
-                                        <small class="text-white-50">Pre-Shipment Tested</small>
-                                    </div>
-                                    <div>
-                                        <div class="fs-4 fw-bold text-white">Zero Risk</div>
-                                        <small class="text-white-50">Global Port Discharge</small>
+                                        <small class="text-white-50">Quality Tested</small>
                                     </div>
                                     <div>
                                         <div class="fs-4 fw-bold text-white">Santos &amp; Paranaguá</div>
-                                        <small class="text-white-50">Deepwater Exit Ports</small>
+                                        <small class="text-white-50">Exit Terminals</small>
                                     </div>
                                 </div>
                             </div>
@@ -2848,36 +2921,32 @@
                             </picture>
                             <div class="sh-hero-scrim"></div>
                             <div class="container sh-hero-content">
-                                <div class="eyebrow mb-3">Direct Harvest Basin Sourcing</div>
+                                <div class="eyebrow mb-3">Origin Sourcing</div>
                                 <h1 class="mb-4">From Brazilian Farms to <span style="color: var(--sh-primary);">Global Tables</span></h1>
-                                <p class="lead mb-4">Direct bulk origination of Brazilian Non-GMO Soybeans, Refined Cane Sugar (ICUMSA 45), Yellow Corn, Poultry, Meats, and Pulses. Backed by MAPA phytosanitary clearance, independent SGS assays, and certified origin discharge documentation.</p>
+                                <p class="lead mb-4">Direct institutional supply of Brazilian non-GMO grains, sugar, and proteins worldwide.</p>
                                 <div class="d-flex gap-3 flex-wrap">
-                                    <a href="#products" class="btn btn-sh-primary btn-lg">Explore Agricultural Products</a>
-                                    <a href="#rfq-desk" class="btn btn-sh-outline-white btn-lg">Request Bulk RFQ</a>
+                                    <a href="#products" class="btn btn-sh-primary btn-lg">Explore Products</a>
+                                    <a href="#rfq-desk" class="btn btn-sh-outline-white btn-lg">Request RFQ</a>
                                 </div>
                                 <div class="d-flex gap-4 mt-5 flex-wrap sh-hero-stats">
                                     <div>
                                         <div class="fs-4 fw-bold text-white">{{ number_format($totalStock ?? 18500) }}+ MT</div>
-                                        <small class="text-white-50">Active Supply</small>
+                                        <small class="text-white-50">Active Volume</small>
                                     </div>
                                     <div>
                                         <div class="fs-4 fw-bold text-white">100% SGS</div>
-                                        <small class="text-white-50">Pre-Shipment Tested</small>
+                                        <small class="text-white-50">Assayed Lots</small>
                                     </div>
                                     <div>
-                                        <div class="fs-4 fw-bold text-white">Zero Risk</div>
-                                        <small class="text-white-50">Global Port Discharge</small>
-                                    </div>
-                                    <div>
-                                        <div class="fs-4 fw-bold text-white">Santos &amp; Paranaguá</div>
-                                        <small class="text-white-50">Deepwater Exit Ports</small>
+                                        <div class="fs-4 fw-bold text-white">CIF &amp; FOB</div>
+                                        <small class="text-white-50">Incoterms 2020</small>
                                     </div>
                                 </div>
                             </div>
                         </div>
                     </div>
 
-                    <!-- Slide 2: Certified Harvests & Direct Co-ops -->
+                    <!-- Slide 3: Certified Harvests & Direct Co-ops -->
                     <div class="carousel-item">
                         <div class="sh-hero-slide">
                             <picture>
@@ -2886,36 +2955,32 @@
                             </picture>
                             <div class="sh-hero-scrim"></div>
                             <div class="container sh-hero-content">
-                                <div class="eyebrow mb-3">Bulk Contracts &amp; Spot Lots</div>
+                                <div class="eyebrow mb-3">Farm Cooperatives</div>
                                 <h1 class="mb-4">Source Certified Grains, <span style="color: var(--sh-primary);">Sugar &amp; Specialty</span></h1>
-                                <p class="lead mb-4">Eliminate trading middlemen with accredited farm cooperatives across Mato Grosso, Paraná, and Goiás. Complete origin traceability and guaranteed international loading schedules.</p>
+                                <p class="lead mb-4">Direct farm cooperative contracts with full origin traceability across Brazil.</p>
                                 <div class="d-flex gap-3 flex-wrap">
-                                    <a href="#products" class="btn btn-sh-primary btn-lg">Explore Agricultural Products</a>
-                                    <a href="#rfq-desk" class="btn btn-sh-outline-white btn-lg">Request Bulk RFQ</a>
+                                    <a href="#products" class="btn btn-sh-primary btn-lg">Explore Products</a>
+                                    <a href="#rfq-desk" class="btn btn-sh-outline-white btn-lg">Request RFQ</a>
                                 </div>
                                 <div class="d-flex gap-4 mt-5 flex-wrap sh-hero-stats">
                                     <div>
                                         <div class="fs-4 fw-bold text-white">10 Sectors</div>
-                                        <small class="text-white-50">Commodity Categories</small>
+                                        <small class="text-white-50">Commodity Lines</small>
                                     </div>
                                     <div>
                                         <div class="fs-4 fw-bold text-white">FOB &amp; CIF</div>
-                                        <small class="text-white-50">Global IncoTerms</small>
+                                        <small class="text-white-50">Global Terms</small>
                                     </div>
                                     <div>
                                         <div class="fs-4 fw-bold text-white">&lt; 4 Hours</div>
-                                        <small class="text-white-50">Quote Turnaround</small>
-                                    </div>
-                                    <div>
-                                        <div class="fs-4 fw-bold text-white">USD / EUR / BRL</div>
-                                        <small class="text-white-50">Settlement Currency</small>
+                                        <small class="text-white-50">RFQ Response</small>
                                     </div>
                                 </div>
                             </div>
                         </div>
                     </div>
 
-                    <!-- Slide 3: Export Packaging, Cold Chain & 5 Continents -->
+                    <!-- Slide 4: Export Packaging, Cold Chain & 5 Continents -->
                     <div class="carousel-item">
                         <div class="sh-hero-slide">
                             <picture>
@@ -2924,29 +2989,25 @@
                             </picture>
                             <div class="sh-hero-scrim"></div>
                             <div class="container sh-hero-content">
-                                <div class="eyebrow mb-3">Export Packaging &amp; Cold-Chain Fleet</div>
+                                <div class="eyebrow mb-3">Global Distribution</div>
                                 <h1 class="mb-4">Supplying Worldwide Across <span style="color: var(--sh-primary);">5 Continents</span></h1>
-                                <p class="lead mb-4">From 25kg / 50kg multi-wall bags and bulk container liners to -18°C refrigerated containers. Certified supply chains across Poultry, Meats, Dairy, Pulses, Grains, Sugar, Spices, and Fresh Fruits with 24/7 Trade Desk support.</p>
+                                <p class="lead mb-4">Flexible bulk packaging and cold-chain logistics dispatched to international ports.</p>
                                 <div class="d-flex gap-3 flex-wrap">
-                                    <a href="#products" class="btn btn-sh-primary btn-lg">Explore All 20 Products</a>
-                                    <a href="#rfq-desk" class="btn btn-sh-outline-white btn-lg">Request Trade Desk RFQ</a>
+                                    <a href="#products" class="btn btn-sh-primary btn-lg">Explore Products</a>
+                                    <a href="#rfq-desk" class="btn btn-sh-outline-white btn-lg">Request RFQ</a>
                                 </div>
                                 <div class="d-flex gap-4 mt-5 flex-wrap sh-hero-stats">
                                     <div>
                                         <div class="fs-4 fw-bold text-white">5 Continents</div>
-                                        <small class="text-white-50">Global Distribution</small>
+                                        <small class="text-white-50">Global Reach</small>
                                     </div>
                                     <div>
                                         <div class="fs-4 fw-bold text-white">25kg - Bulk</div>
-                                        <small class="text-white-50">Customized Packaging</small>
+                                        <small class="text-white-50">Packaging Range</small>
                                     </div>
                                     <div>
                                         <div class="fs-4 fw-bold text-white">-18°C Reefer</div>
-                                        <small class="text-white-50">Cold Chain Integrity</small>
-                                    </div>
-                                    <div>
-                                        <div class="fs-4 fw-bold text-white">MAPA / SIF</div>
-                                        <small class="text-white-50">Sanitary Clearance</small>
+                                        <small class="text-white-50">Cold Chain</small>
                                     </div>
                                 </div>
                             </div>
@@ -2962,29 +3023,25 @@
                             </picture>
                             <div class="sh-hero-scrim"></div>
                             <div class="container sh-hero-content">
-                                <div class="eyebrow mb-3">🔥 Top-Selling Fast-Track Commodities</div>
+                                <div class="eyebrow mb-3">Fast-Track Commodities</div>
                                 <h1 class="mb-4">Top-Selling Sugar, Edible Oils &amp; <span style="color: var(--sh-primary);">Brazilian Long Grain Rice</span></h1>
-                                <p class="lead mb-4">Direct container vessel and breakbulk origination for high-demand export lines: Refined Sugar ICUMSA 45 ($465/MT), Refined Sunflower Oil ($915/MT), Pure Soybean Oil ($950/MT), Corn Oil ($1,100/MT), Palm Olein Oil ($920/MT), and Type 1 White Rice ($295/MT). Full SGS &amp; MAPA assay guarantees.</p>
+                                <p class="lead mb-4">High-demand export lines with verified SGS assays and priority vessel dispatch.</p>
                                 <div class="d-flex gap-3 flex-wrap">
-                                    <a href="#products" class="btn btn-sh-primary btn-lg">Order Top-Selling Commodities</a>
-                                    <a href="#rfq-desk" class="btn btn-sh-outline-white btn-lg">Instant Trade Desk RFQ</a>
+                                    <a href="#products" class="btn btn-sh-primary btn-lg">Explore Products</a>
+                                    <a href="#rfq-desk" class="btn btn-sh-outline-white btn-lg">Request RFQ</a>
                                 </div>
                                 <div class="d-flex gap-4 mt-5 flex-wrap sh-hero-stats">
                                     <div>
                                         <div class="fs-4 fw-bold text-white">6 Top Lines</div>
-                                        <small class="text-white-50">High Demand Exports</small>
-                                    </div>
-                                    <div>
-                                        <div class="fs-4 fw-bold text-white">$295 - $1,100</div>
-                                        <small class="text-white-50">Transparent Per MT</small>
+                                        <small class="text-white-50">High Demand</small>
                                     </div>
                                     <div>
                                         <div class="fs-4 fw-bold text-white">100% SGS</div>
-                                        <small class="text-white-50">Certified Quality</small>
+                                        <small class="text-white-50">Quality Tested</small>
                                     </div>
                                     <div>
                                         <div class="fs-4 fw-bold text-white">CIF &amp; FOB</div>
-                                        <small class="text-white-50">Global Port Delivery</small>
+                                        <small class="text-white-50">Port Delivery</small>
                                     </div>
                                 </div>
                             </div>
@@ -3002,30 +3059,17 @@
         </section>
 
         <!-- 3. SEARCH BAR STRIP (Under Hero, exact fume-main layout) -->
-        <section class="py-4" style="background: var(--sh-surface-alt); border-bottom: 1px solid var(--bs-border-color);">
+        <section class="py-4 py-md-5" style="background: var(--sh-surface-alt); border-bottom: 1px solid var(--bs-border-color);">
             <div class="container">
                 <form id="quickSearchForm" action="#products" method="GET" class="mx-auto" style="max-width: 620px;">
                     <div class="input-group position-relative shadow-sm">
-                        <input type="text" id="quickSearchInput" class="form-control form-control-lg sh-input" placeholder="Search Brazilian commodities, grades, harvest basins..." style="border-radius: 8px 0 0 8px; font-size: 1rem;">
+                        <input type="text" id="quickSearchInput" class="form-control form-control-lg sh-input" placeholder="Search commodities (e.g. Sugar, Soybeans, Corn)..." style="border-radius: 8px 0 0 8px; font-size: 1rem;">
                         <button type="submit" class="btn btn-sh-primary btn-lg" style="border-radius: 0 8px 8px 0;">
                             <i class="bi bi-search"></i> Search
                         </button>
                     </div>
                     <div id="quickSearchFeedback" class="sh-search-feedback text-center mt-2 d-none"></div>
                 </form>
-
-                <!-- High-Volume Fast-Track Commodities Direct Access -->
-                <div class="mt-3 text-center">
-                    <div class="d-flex align-items-center justify-content-center gap-2 flex-wrap">
-                        <span class="badge bg-warning text-dark fw-bold px-2 py-1"><i class="bi bi-fire me-1"></i>Top-Selling Exports:</span>
-                        <a href="#products" onclick="$('#quickSearchInput').val('Sugar'); $('#quickSearchForm').trigger('submit');" class="btn btn-sm btn-outline-secondary rounded-pill px-2 py-1 text-nowrap"><i class="bi bi-tag-fill text-success me-1"></i>Sugar ICUMSA 45 <strong>$465/MT</strong></a>
-                        <a href="#products" onclick="$('#quickSearchInput').val('Sunflower Oil'); $('#quickSearchForm').trigger('submit');" class="btn btn-sm btn-outline-secondary rounded-pill px-2 py-1 text-nowrap"><i class="bi bi-tag-fill text-success me-1"></i>Sunflower Oil <strong>$915/MT</strong></a>
-                        <a href="#products" onclick="$('#quickSearchInput').val('Soybean Oil'); $('#quickSearchForm').trigger('submit');" class="btn btn-sm btn-outline-secondary rounded-pill px-2 py-1 text-nowrap"><i class="bi bi-tag-fill text-success me-1"></i>Soybean Oil <strong>$950/MT</strong></a>
-                        <a href="#products" onclick="$('#quickSearchInput').val('Corn Oil'); $('#quickSearchForm').trigger('submit');" class="btn btn-sm btn-outline-secondary rounded-pill px-2 py-1 text-nowrap"><i class="bi bi-tag-fill text-success me-1"></i>Corn Oil <strong>$1,100/MT</strong></a>
-                        <a href="#products" onclick="$('#quickSearchInput').val('Palm Olein'); $('#quickSearchForm').trigger('submit');" class="btn btn-sm btn-outline-secondary rounded-pill px-2 py-1 text-nowrap"><i class="bi bi-tag-fill text-success me-1"></i>Palm Olein Oil <strong>$920/MT</strong></a>
-                        <a href="#products" onclick="$('#quickSearchInput').val('White Rice'); $('#quickSearchForm').trigger('submit');" class="btn btn-sm btn-outline-secondary rounded-pill px-2 py-1 text-nowrap"><i class="bi bi-tag-fill text-success me-1"></i>Long Grain Rice <strong>$295/MT</strong></a>
-                    </div>
-                </div>
             </div>
         </section>
 
@@ -3048,33 +3092,33 @@
         @endif
 
         <!-- 4. SERVICES / FEATURE STRIP (Clean Negative Space & Card Affordance) -->
-        <section class="sh-strip py-4 py-md-5" id="services">
-            <div class="container">
-                <div class="row text-center g-3 g-md-4">
+        <section class="sh-strip py-5 py-lg-6" id="services">
+            <div class="container py-2">
+                <div class="row text-center g-4 g-md-5">
                     <div class="col-6 col-md-3 item">
-                        <div class="sh-service-item d-flex flex-column align-items-center">
-                            <i class="bi bi-truck fs-3 mb-2" style="color: var(--sh-primary);"></i>
+                        <div class="sh-service-item d-flex flex-column align-items-center p-2">
+                            <i class="bi bi-truck fs-2 mb-3" style="color: var(--sh-primary);"></i>
                             <strong class="sh-text-title mb-1">Bulk &amp; Port Freight</strong>
                             <small class="sh-text-muted">Deepwater vessel &amp; container loading</small>
                         </div>
                     </div>
                     <div class="col-6 col-md-3 item">
-                        <div class="sh-service-item d-flex flex-column align-items-center">
-                            <i class="bi bi-shield-check fs-3 mb-2" style="color: var(--sh-primary);"></i>
+                        <div class="sh-service-item d-flex flex-column align-items-center p-2">
+                            <i class="bi bi-shield-check fs-2 mb-3" style="color: var(--sh-primary);"></i>
                             <strong class="sh-text-title mb-1">Counterparty Safety</strong>
                             <small class="sh-text-muted">Direct cooperative export contracts</small>
                         </div>
                     </div>
                     <div class="col-6 col-md-3 item">
-                        <div class="sh-service-item d-flex flex-column align-items-center">
-                            <i class="bi bi-award fs-3 mb-2" style="color: var(--sh-primary);"></i>
+                        <div class="sh-service-item d-flex flex-column align-items-center p-2">
+                            <i class="bi bi-award fs-2 mb-3" style="color: var(--sh-primary);"></i>
                             <strong class="sh-text-title mb-1">SGS &amp; MAPA Assays</strong>
                             <small class="sh-text-muted">Certified pre-loading lab testing</small>
                         </div>
                     </div>
                     <div class="col-6 col-md-3 item">
-                        <div class="sh-service-item d-flex flex-column align-items-center">
-                            <i class="bi bi-headset fs-3 mb-2" style="color: var(--sh-primary);"></i>
+                        <div class="sh-service-item d-flex flex-column align-items-center p-2">
+                            <i class="bi bi-headset fs-2 mb-3" style="color: var(--sh-primary);"></i>
                             <strong class="sh-text-title mb-1">24/7 Trade Desk</strong>
                             <small class="sh-text-muted">Direct WhatsApp &amp; São Paulo HQ</small>
                         </div>
@@ -3084,9 +3128,9 @@
         </section>
 
         <!-- 5. FEATURED PRODUCTS (Exact fume-main product grid architecture) -->
-        <section class="py-5" id="products">
+        <section class="py-5 py-lg-6" id="products">
             <div class="container py-3">
-                <div class="d-flex justify-content-between align-items-end mb-4 flex-wrap gap-3">
+                <div class="d-flex justify-content-between align-items-end mb-5 flex-wrap gap-3">
                     <div>
                         <div class="sh-eyebrow">Export Catalog</div>
                         <h2 class="sh-title mb-0">Featured Agro Products</h2>
@@ -3127,8 +3171,10 @@
                                         <span class="sh-badge-new">NEW CROP</span>
                                     @endif
                                 </div>
-                                <div class="sh-card-body">
-                                    <div class="sh-card-brand">{{ $product->origin ?? 'Brazil' }} · {{ $product->category->name ?? 'Agro' }}</div>
+                                <div class="sh-card-body d-flex flex-column p-3">
+                                    <div class="text-uppercase fw-semibold text-muted mb-1" style="font-size: 0.68rem; letter-spacing: 0.6px;">
+                                        {{ $product->category->name ?? 'Agro Commodities' }}
+                                    </div>
                                     <a href="javascript:void(0)" class="text-decoration-none quick-view-trigger" data-product="{{ $product->name }}" data-price="{{ $product->price > 0 ? '$' . number_format($product->price, 2) . ' / ' . ($product->unit == 'Metric Ton' ? 'MT' : $product->unit) : 'Direct Wholesale FOB / CIF' }}" data-raw-price="{{ (float)$product->price }}" data-image="{{ asset($product->image ?: 'img/service-1.jpg') }}" data-origin="{{ $product->origin ?? 'Brazil' }}" data-unit="{{ $product->unit ?? 'MT' }}">
                                         <h6 class="sh-card-name mb-0">{{ $product->name }}</h6>
                                     </a>
@@ -3137,48 +3183,43 @@
                                         $ratingScore = 4.8 + (($product->id * 3) % 3) * 0.1;
                                         $reviewCount = 18 + (($product->id * 7) % 65);
                                     @endphp
-                                    <div class="d-flex align-items-center gap-1 mt-1" style="font-size: 0.74rem;">
-                                        <div class="text-warning d-inline-flex align-items-center">
-                                            <i class="bi bi-star-fill"></i>
-                                            <i class="bi bi-star-fill"></i>
-                                            <i class="bi bi-star-fill"></i>
-                                            <i class="bi bi-star-fill"></i>
-                                            <i class="bi bi-star-fill"></i>
+                                    <div class="d-flex align-items-center justify-content-between mt-2 pt-1">
+                                        <div class="sh-card-price my-0">
+                                            @if($product->price > 0)
+                                                <span class="price-now text-success fw-bold" style="font-size: 1.05rem;">${{ number_format($product->price, 2) }}</span>
+                                                <span class="text-muted small">/ {{ $product->unit == 'Metric Ton' ? 'MT' : $product->unit }}</span>
+                                            @else
+                                                <span class="price-now text-success fw-bold" style="font-size: 0.95rem;">Wholesale Quote</span>
+                                                <span class="text-muted small">/ MT</span>
+                                            @endif
                                         </div>
-                                        <span class="fw-bold text-body-secondary ms-1">{{ number_format($ratingScore, 1) }}</span>
-                                        <span class="text-muted">({{ $reviewCount }})</span>
+                                        <div class="d-flex align-items-center gap-1" style="font-size: 0.74rem;">
+                                            <span class="text-warning"><i class="bi bi-star-fill"></i></span>
+                                            <span class="fw-bold text-body-secondary">{{ number_format($ratingScore, 1) }}</span>
+                                            <span class="text-muted">({{ $reviewCount }})</span>
+                                        </div>
                                     </div>
-                                    <div class="sh-card-price mt-1">
-                                        @if($product->price > 0)
-                                            <span class="price-now text-success fw-bold" style="font-size: 1.05rem;">${{ number_format($product->price, 2) }}</span>
-                                            <span class="text-muted small">/ {{ $product->unit == 'Metric Ton' ? 'MT' : $product->unit }}</span>
-                                        @else
-                                            <span class="price-now text-success fw-bold" style="font-size: 0.95rem;">Wholesale Quote</span>
-                                            <span class="text-muted small">/ MT</span>
-                                        @endif
-                                    </div>
-                                    <div class="d-flex align-items-center justify-content-between text-muted small py-1 border-top border-secondary border-opacity-10 mt-1">
-                                        <span class="badge rounded-pill bg-success-subtle text-success border border-success-subtle px-2 py-1" style="font-size: 0.72rem; font-weight: 600;">
+                                    <div class="d-flex align-items-center justify-content-between flex-wrap gap-1 py-1 border-top border-secondary border-opacity-10 mt-2">
+                                        <span class="sh-badge-sgs">
                                             <i class="bi bi-patch-check-fill me-1"></i>SGS Assayed
                                         </span>
-                                        <!-- Inventory Stock Status: High / Low / In Stock -->
                                         @if($product->stock > 1000)
-                                            <span class="badge rounded-pill bg-primary-subtle text-primary border border-primary-subtle px-2 py-0.5" style="font-size: 0.70rem; font-weight: 600;">
+                                            <span class="sh-stock-badge sh-stock-high">
                                                 <i class="bi bi-check-circle-fill me-1"></i>High Stock
                                             </span>
                                         @elseif($product->stock > 0)
-                                            <span class="badge rounded-pill bg-warning-subtle text-warning-emphasis border border-warning-subtle px-2 py-0.5" style="font-size: 0.70rem; font-weight: 600;">
+                                            <span class="sh-stock-badge sh-stock-low">
                                                 <i class="bi bi-clock-history me-1"></i>Low Stock
                                             </span>
                                         @else
-                                            <span class="badge rounded-pill bg-secondary-subtle text-muted border border-secondary-subtle px-2 py-0.5" style="font-size: 0.70rem; font-weight: 600;">
+                                            <span class="sh-stock-badge sh-stock-preorder">
                                                 Pre-Order
                                             </span>
                                         @endif
                                     </div>
-                                    <div class="d-flex align-items-center justify-content-between text-muted small mb-1" style="font-size: 0.74rem;">
-                                        <span><i class="bi bi-box-seam text-success me-1"></i>Available</span>
-                                        <strong class="text-secondary">{{ number_format($product->stock) }} {{ $product->unit == 'Metric Ton' ? 'MT' : 'units' }}</strong>
+                                    <div class="d-flex align-items-center justify-content-between flex-wrap gap-1 small my-1" style="font-size: 0.74rem;">
+                                        <span class="text-muted"><i class="bi bi-box-seam text-success me-1"></i>Available</span>
+                                        <span class="sh-stock-qty fw-semibold">{{ number_format($product->stock) }} {{ $product->unit == 'Metric Ton' ? 'MT' : 'units' }}</span>
                                     </div>
                                     <div class="mt-auto pt-2">
                                         <button type="button" class="sh-card-cart-btn btn-add-cart w-100" data-name="{{ $product->name }}" data-price="{{ (float)$product->price }}" data-unit="{{ $product->unit ?? 'MT' }}" data-image="{{ asset($product->image ?: 'img/service-1.jpg') }}" data-origin="{{ $product->origin ?? 'Brazil' }}">
@@ -3196,18 +3237,31 @@
                                     <img src="{{ asset('img/service-1.jpg') }}" alt="Brazilian Non-GMO Soybeans" loading="lazy" decoding="async">
                                     <span class="sh-badge-sale">BULK ALLOCATION</span>
                                 </div>
-                                <div class="sh-card-body">
-                                    <div class="sh-card-brand">Mato Grosso · Grains &amp; Rice</div>
+                                <div class="sh-card-body d-flex flex-column p-3">
+                                    <div class="text-uppercase fw-semibold text-muted mb-1" style="font-size: 0.68rem; letter-spacing: 0.6px;">Grains &amp; Rice</div>
                                     <h6 class="sh-card-name mb-0">Brazilian Non-GMO Soybeans</h6>
-                                    <div class="d-flex align-items-center justify-content-between text-muted small py-1 border-top border-secondary border-opacity-10 mt-1">
-                                        <span class="badge rounded-pill bg-success-subtle text-success border border-success-subtle px-2 py-1" style="font-size: 0.72rem; font-weight: 600;">
+                                    <div class="d-flex align-items-center justify-content-between mt-2 pt-1">
+                                        <div class="sh-card-price my-0">
+                                            <span class="price-now text-success fw-bold" style="font-size: 1.05rem;">$315.00</span>
+                                            <span class="text-muted small">/ MT</span>
+                                        </div>
+                                        <div class="d-flex align-items-center gap-1" style="font-size: 0.74rem;">
+                                            <span class="text-warning"><i class="bi bi-star-fill"></i></span>
+                                            <span class="fw-bold text-body-secondary">4.9</span>
+                                            <span class="text-muted">(48)</span>
+                                        </div>
+                                    </div>
+                                    <div class="d-flex align-items-center justify-content-between flex-wrap gap-1 py-1 border-top border-secondary border-opacity-10 mt-2">
+                                        <span class="sh-badge-sgs">
                                             <i class="bi bi-patch-check-fill me-1"></i>SGS Assayed
                                         </span>
-                                        <span class="small text-muted" style="font-size: 0.72rem;">FOB / CIF</span>
+                                        <span class="sh-stock-badge sh-stock-high">
+                                            <i class="bi bi-check-circle-fill me-1"></i>High Stock
+                                        </span>
                                     </div>
-                                    <div class="d-flex align-items-center justify-content-between text-muted small mb-1" style="font-size: 0.74rem;">
-                                        <span><i class="bi bi-box-seam text-success me-1"></i>Available</span>
-                                        <strong class="text-secondary">100,000 MT Spot</strong>
+                                    <div class="d-flex align-items-center justify-content-between flex-wrap gap-1 small my-1" style="font-size: 0.74rem;">
+                                        <span class="text-muted"><i class="bi bi-box-seam text-success me-1"></i>Available</span>
+                                        <span class="sh-stock-qty fw-semibold">100,000 MT Spot</span>
                                     </div>
                                     <div class="mt-auto pt-2">
                                         <button class="sh-card-cart-btn btn-add-cart w-100" data-name="Brazilian Non-GMO Soybeans" data-price="315" data-unit="MT" data-image="{{ asset('img/service-1.jpg') }}" data-origin="Mato Grosso">
@@ -3223,18 +3277,31 @@
                                     <img src="{{ asset('img/service-2.jpg') }}" alt="Refined Cane Sugar ICUMSA 45" loading="lazy" decoding="async">
                                     <span class="sh-badge-sale">EXPORT LOT</span>
                                 </div>
-                                <div class="sh-card-body">
-                                    <div class="sh-card-brand">São Paulo · Sugar &amp; Sweeteners</div>
+                                <div class="sh-card-body d-flex flex-column p-3">
+                                    <div class="text-uppercase fw-semibold text-muted mb-1" style="font-size: 0.68rem; letter-spacing: 0.6px;">Sugar &amp; Ethanol</div>
                                     <h6 class="sh-card-name mb-0">Refined Cane Sugar (ICUMSA 45)</h6>
-                                    <div class="d-flex align-items-center justify-content-between text-muted small py-1 border-top border-secondary border-opacity-10 mt-1">
-                                        <span class="badge rounded-pill bg-success-subtle text-success border border-success-subtle px-2 py-1" style="font-size: 0.72rem; font-weight: 600;">
+                                    <div class="d-flex align-items-center justify-content-between mt-2 pt-1">
+                                        <div class="sh-card-price my-0">
+                                            <span class="price-now text-success fw-bold" style="font-size: 1.05rem;">$465.00</span>
+                                            <span class="text-muted small">/ MT</span>
+                                        </div>
+                                        <div class="d-flex align-items-center gap-1" style="font-size: 0.74rem;">
+                                            <span class="text-warning"><i class="bi bi-star-fill"></i></span>
+                                            <span class="fw-bold text-body-secondary">4.9</span>
+                                            <span class="text-muted">(62)</span>
+                                        </div>
+                                    </div>
+                                    <div class="d-flex align-items-center justify-content-between flex-wrap gap-1 py-1 border-top border-secondary border-opacity-10 mt-2">
+                                        <span class="sh-badge-sgs">
                                             <i class="bi bi-patch-check-fill me-1"></i>SGS Assayed
                                         </span>
-                                        <span class="small text-muted" style="font-size: 0.72rem;">FOB / CIF</span>
+                                        <span class="sh-stock-badge sh-stock-high">
+                                            <i class="bi bi-check-circle-fill me-1"></i>High Stock
+                                        </span>
                                     </div>
-                                    <div class="d-flex align-items-center justify-content-between text-muted small mb-1" style="font-size: 0.74rem;">
-                                        <span><i class="bi bi-box-seam text-success me-1"></i>Available</span>
-                                        <strong class="text-secondary">50,000 MT Vessel</strong>
+                                    <div class="d-flex align-items-center justify-content-between flex-wrap gap-1 small my-1" style="font-size: 0.74rem;">
+                                        <span class="text-muted"><i class="bi bi-box-seam text-success me-1"></i>Available</span>
+                                        <span class="sh-stock-qty fw-semibold">50,000 MT Vessel</span>
                                     </div>
                                     <div class="mt-auto pt-2">
                                         <button class="sh-card-cart-btn btn-add-cart w-100" data-name="Refined Cane Sugar (ICUMSA 45)" data-price="465" data-unit="MT" data-image="{{ asset('img/service-2.jpg') }}" data-origin="São Paulo">
@@ -3250,18 +3317,31 @@
                                     <img src="{{ asset('img/service-3.jpg') }}" alt="Yellow Corn Maize Grade 2" loading="lazy" decoding="async">
                                     <span class="sh-badge-new">NEW CROP</span>
                                 </div>
-                                <div class="sh-card-body">
-                                    <div class="sh-card-brand">Goiás · Grains &amp; Rice</div>
+                                <div class="sh-card-body d-flex flex-column p-3">
+                                    <div class="text-uppercase fw-semibold text-muted mb-1" style="font-size: 0.68rem; letter-spacing: 0.6px;">Grains &amp; Rice</div>
                                     <h6 class="sh-card-name mb-0">Yellow Corn (Maize Grade 2)</h6>
-                                    <div class="d-flex align-items-center justify-content-between text-muted small py-1 border-top border-secondary border-opacity-10 mt-1">
-                                        <span class="badge rounded-pill bg-success-subtle text-success border border-success-subtle px-2 py-1" style="font-size: 0.72rem; font-weight: 600;">
+                                    <div class="d-flex align-items-center justify-content-between mt-2 pt-1">
+                                        <div class="sh-card-price my-0">
+                                            <span class="price-now text-success fw-bold" style="font-size: 1.05rem;">$415.00</span>
+                                            <span class="text-muted small">/ MT</span>
+                                        </div>
+                                        <div class="d-flex align-items-center gap-1" style="font-size: 0.74rem;">
+                                            <span class="text-warning"><i class="bi bi-star-fill"></i></span>
+                                            <span class="fw-bold text-body-secondary">4.8</span>
+                                            <span class="text-muted">(35)</span>
+                                        </div>
+                                    </div>
+                                    <div class="d-flex align-items-center justify-content-between flex-wrap gap-1 py-1 border-top border-secondary border-opacity-10 mt-2">
+                                        <span class="sh-badge-sgs">
                                             <i class="bi bi-patch-check-fill me-1"></i>SGS Assayed
                                         </span>
-                                        <span class="small text-muted" style="font-size: 0.72rem;">FOB / CIF</span>
+                                        <span class="sh-stock-badge sh-stock-high">
+                                            <i class="bi bi-check-circle-fill me-1"></i>High Stock
+                                        </span>
                                     </div>
-                                    <div class="d-flex align-items-center justify-content-between text-muted small mb-1" style="font-size: 0.74rem;">
-                                        <span><i class="bi bi-box-seam text-success me-1"></i>Available</span>
-                                        <strong class="text-secondary">75,000 MT Spot</strong>
+                                    <div class="d-flex align-items-center justify-content-between flex-wrap gap-1 small my-1" style="font-size: 0.74rem;">
+                                        <span class="text-muted"><i class="bi bi-box-seam text-success me-1"></i>Available</span>
+                                        <span class="sh-stock-qty fw-semibold">75,000 MT Spot</span>
                                     </div>
                                     <div class="mt-auto pt-2">
                                         <button class="sh-card-cart-btn btn-add-cart w-100" data-name="Yellow Corn (Maize Grade 2)" data-price="415" data-unit="MT" data-image="{{ asset('img/service-3.jpg') }}" data-origin="Goiás">
@@ -3277,21 +3357,34 @@
                                     <img src="{{ asset('img/service-5.jpg') }}" alt="Arabica Green Coffee Beans" loading="lazy" decoding="async">
                                     <span class="sh-badge-sale">SPECIALTY</span>
                                 </div>
-                                <div class="sh-card-body">
-                                    <div class="sh-card-brand">Minas Gerais · Specialty</div>
+                                <div class="sh-card-body d-flex flex-column p-3">
+                                    <div class="text-uppercase fw-semibold text-muted mb-1" style="font-size: 0.68rem; letter-spacing: 0.6px;">Spices &amp; Specialty</div>
                                     <h6 class="sh-card-name mb-0">Arabica Green Coffee Beans</h6>
-                                    <div class="d-flex align-items-center justify-content-between text-muted small py-1 border-top border-secondary border-opacity-10 mt-1">
-                                        <span class="badge rounded-pill bg-success-subtle text-success border border-success-subtle px-2 py-1" style="font-size: 0.72rem; font-weight: 600;">
+                                    <div class="d-flex align-items-center justify-content-between mt-2 pt-1">
+                                        <div class="sh-card-price my-0">
+                                            <span class="price-now text-success fw-bold" style="font-size: 1.05rem;">$4,250.00</span>
+                                            <span class="text-muted small">/ MT</span>
+                                        </div>
+                                        <div class="d-flex align-items-center gap-1" style="font-size: 0.74rem;">
+                                            <span class="text-warning"><i class="bi bi-star-fill"></i></span>
+                                            <span class="fw-bold text-body-secondary">5.0</span>
+                                            <span class="text-muted">(29)</span>
+                                        </div>
+                                    </div>
+                                    <div class="d-flex align-items-center justify-content-between flex-wrap gap-1 py-1 border-top border-secondary border-opacity-10 mt-2">
+                                        <span class="sh-badge-sgs">
                                             <i class="bi bi-patch-check-fill me-1"></i>SGS Assayed
                                         </span>
-                                        <span class="small text-muted" style="font-size: 0.72rem;">FOB / CIF</span>
+                                        <span class="sh-stock-badge sh-stock-high">
+                                            <i class="bi bi-check-circle-fill me-1"></i>High Stock
+                                        </span>
                                     </div>
-                                    <div class="d-flex align-items-center justify-content-between text-muted small mb-1" style="font-size: 0.74rem;">
-                                        <span><i class="bi bi-box-seam text-success me-1"></i>Available</span>
-                                        <strong class="text-secondary">25,000 Bags Specialty</strong>
+                                    <div class="d-flex align-items-center justify-content-between flex-wrap gap-1 small my-1" style="font-size: 0.74rem;">
+                                        <span class="text-muted"><i class="bi bi-box-seam text-success me-1"></i>Available</span>
+                                        <span class="sh-stock-qty fw-semibold">12,000 MT Spot</span>
                                     </div>
                                     <div class="mt-auto pt-2">
-                                        <button class="sh-card-cart-btn btn-add-cart w-100" data-name="Arabica Green Coffee Beans" data-price="9850" data-unit="MT" data-image="{{ asset('img/service-5.jpg') }}" data-origin="Minas Gerais">
+                                        <button class="sh-card-cart-btn btn-add-cart w-100" data-name="Arabica Green Coffee Beans" data-price="4250" data-unit="MT" data-image="{{ asset('img/service-5.jpg') }}" data-origin="Minas Gerais">
                                             <i class="bi bi-bag-plus"></i> Add to Cart
                                         </button>
                                     </div>
@@ -3321,124 +3414,16 @@
             </div>
         @endif
 
-        <!-- 6. CATEGORY CARDS & BASIN INSIGHTS -->
-        <section class="py-5" id="insights" style="background: var(--sh-surface-alt); border-top: 1px solid var(--bs-border-color); border-bottom: 1px solid var(--bs-border-color);">
-            <div class="container py-3">
-                <div class="d-flex justify-content-between align-items-end mb-4 flex-wrap gap-3">
-                    <div>
-                        <div class="sh-eyebrow">Agro Basins</div>
-                        <h2 class="sh-title mb-0">Harvest Categories</h2>
-                    </div>
-                </div>
-                <div class="row g-3 g-md-4">
-                    <div class="col-6 col-md-3">
-                        <a href="#products" class="sh-cat-card" onclick="$('.agro-filter-btn[data-filter=\'Grains & Rice\']').click();">
-                            <picture>
-                                <source srcset="{{ asset('img/white-rice.webp') }}" type="image/webp">
-                                <img src="{{ asset('img/white-rice.jpg') }}" alt="Grains & Rice" loading="lazy" decoding="async">
-                            </picture>
-                            <div class="label">
-                                <h5>Grains &amp; Rice</h5>
-                                <span>Soybeans, Rice &amp; Yellow Corn</span>
-                            </div>
-                        </a>
-                    </div>
-                    <div class="col-6 col-md-3">
-                        <a href="#products" class="sh-cat-card" onclick="$('.agro-filter-btn[data-filter=\'Oil & Sugar\']').click();">
-                            <picture>
-                                <source srcset="{{ asset('img/sunflower-oil.webp') }}" type="image/webp">
-                                <img src="{{ asset('img/sunflower-oil.jpg') }}" alt="Cooking Oils & Sugar" loading="lazy" decoding="async">
-                            </picture>
-                            <div class="label">
-                                <h5>Cooking Oils &amp; Sugar</h5>
-                                <span>Sunflower, Corn, Palm &amp; ICUMSA 45</span>
-                            </div>
-                        </a>
-                    </div>
-                    <div class="col-6 col-md-3">
-                        <a href="#products" class="sh-cat-card" onclick="$('.agro-filter-btn[data-filter=\'Poultry & Meat\']').click();">
-                            <picture>
-                                <source srcset="{{ asset('img/chicken-meat.webp') }}" type="image/webp">
-                                <img src="{{ asset('img/chicken-meat.jpg') }}" alt="Poultry & Chicken" loading="lazy" decoding="async">
-                            </picture>
-                            <div class="label">
-                                <h5>Poultry &amp; Halal Meat</h5>
-                                <span>Paraná Processing SIF</span>
-                            </div>
-                        </a>
-                    </div>
-                    <div class="col-6 col-md-3">
-                        <a href="#products" class="sh-cat-card" onclick="$('.agro-filter-btn[data-filter=\'Meat & Seafood\']').click();">
-                            <picture>
-                                <source srcset="{{ asset('img/beef-meat.webp') }}" type="image/webp">
-                                <img src="{{ asset('img/beef-meat.jpg') }}" alt="Beef & Seafood" loading="lazy" decoding="async">
-                            </picture>
-                            <div class="label">
-                                <h5>Beef &amp; Seafood</h5>
-                                <span>Mato Grosso &amp; Atlantic</span>
-                            </div>
-                        </a>
-                    </div>
-                    <div class="col-6 col-md-3">
-                        <a href="#products" class="sh-cat-card" onclick="$('.agro-filter-btn[data-filter=\'Nuts & Seeds\']').click();">
-                            <picture>
-                                <source srcset="{{ asset('img/almonds-nuts.webp') }}" type="image/webp">
-                                <img src="{{ asset('img/almonds-nuts.jpg') }}" alt="Almonds, Cashews & Brazil Nuts" loading="lazy" decoding="async">
-                            </picture>
-                            <div class="label">
-                                <h5>Nuts &amp; Kernels</h5>
-                                <span>Almonds, Brazil Nuts &amp; Cashews</span>
-                            </div>
-                        </a>
-                    </div>
-                    <div class="col-6 col-md-3">
-                        <a href="#products" class="sh-cat-card" onclick="$('.agro-filter-btn[data-filter=\'Lentils & Pulses\']').click();">
-                            <picture>
-                                <source srcset="{{ asset('img/green-mung-beans.webp') }}" type="image/webp">
-                                <img src="{{ asset('img/green-mung-beans.jpg') }}" alt="Green Mung Beans & Pulses" loading="lazy" decoding="async">
-                            </picture>
-                            <div class="label">
-                                <h5>Lentils &amp; Pulses</h5>
-                                <span>Green Mung, Black Beans &amp; Pulses</span>
-                            </div>
-                        </a>
-                    </div>
-                    <div class="col-6 col-md-3">
-                        <a href="#products" class="sh-cat-card" onclick="$('.agro-filter-btn[data-filter=\'Spices & Specialty\']').click();">
-                            <picture>
-                                <source srcset="{{ asset('img/cardamom.webp') }}" type="image/webp">
-                                <img src="{{ asset('img/cardamom.jpg') }}" alt="Cardamom, Coffee & Spices" loading="lazy" decoding="async">
-                            </picture>
-                            <div class="label">
-                                <h5>Spices &amp; Coffee</h5>
-                                <span>Cardamom, Arabica Beans &amp; Pepper</span>
-                            </div>
-                        </a>
-                    </div>
-                    <div class="col-6 col-md-3">
-                        <a href="#products" class="sh-cat-card" onclick="$('.agro-filter-btn[data-filter=\'Dairy Products\']').click();">
-                            <picture>
-                                <source srcset="{{ asset('img/milk-powder.webp') }}" type="image/webp">
-                                <img src="{{ asset('img/milk-powder.jpg') }}" alt="Dairy Products" loading="lazy" decoding="async">
-                            </picture>
-                            <div class="label">
-                                <h5>Dairy &amp; Milk Powder</h5>
-                                <span>26-28% Full Cream 25kg</span>
-                            </div>
-                        </a>
-                    </div>
-                </div>
-            </div>
-        </section>
+
 
         <!-- 7. PROMO BANNER (Exact fume-main layout with Arovia color) -->
-        <section class="py-5">
+        <section class="py-5 py-lg-6">
             <div class="container py-3">
-                <div class="sh-promo p-4 p-md-5">
+                <div class="sh-promo p-4 p-md-5 rounded-4">
                     <div class="row align-items-center">
                         <div class="col-lg-8">
-                            <h3 class="mb-2">Bulk Commercial Agro Allocations — FOB &amp; CIF Terms</h3>
-                            <p class="mb-0">Trade directly with accredited Brazilian farm cooperatives. All shipments are backed by MAPA phytosanitary clearance and certified pre-loading SGS assays.</p>
+                            <h3 class="mb-2">Bulk Agro Allocations — FOB &amp; CIF Terms</h3>
+                            <p class="mb-0 text-white-50">Direct cooperative trade backed by certified SGS assays.</p>
                         </div>
                         <div class="col-lg-4 text-lg-end mt-4 mt-lg-0">
                             <a href="#rfq-desk" class="btn btn-light btn-lg fw-bold text-dark">Request Trade RFQ</a>
@@ -3449,12 +3434,12 @@
         </section>
 
         <!-- 8. PROCESS: 4-Step Bulk Fulfillment Architecture -->
-        <section class="py-5" id="process" style="background: var(--sh-surface-alt); border-top: 1px solid var(--bs-border-color);">
+        <section class="py-5 py-lg-6" id="process" style="background: var(--sh-surface-alt); border-top: 1px solid var(--bs-border-color);">
             <div class="container py-3">
-                <div class="d-flex justify-content-between align-items-end mb-4 flex-wrap gap-3">
+                <div class="d-flex justify-content-between align-items-end mb-4 mb-md-5 flex-wrap gap-3">
                     <div>
-                        <div class="sh-eyebrow">Institutional Workflow</div>
-                        <h2 class="sh-title mb-0">End-to-End Trade Fulfillment Process</h2>
+                        <div class="sh-eyebrow">Workflow</div>
+                        <h2 class="sh-title mb-0">End-to-End Fulfillment Process</h2>
                     </div>
                     <span class="badge bg-success px-3 py-2 fs-6">SGS &amp; MAPA Certified</span>
                 </div>
@@ -3463,28 +3448,28 @@
                         <div class="p-4 rounded-3 h-100 sh-card-bg" style="border: 1px solid var(--bs-border-color);">
                             <div class="d-inline-flex align-items-center justify-content-center rounded-circle mb-3 fw-bold" style="width: 42px; height: 42px; background: rgba(120, 162, 47, 0.16); color: var(--sh-primary);">01</div>
                             <h5 class="fw-bold sh-text-title mb-2">Basin Sourcing</h5>
-                            <p class="small sh-text-muted mb-0">Contract allocations secured directly from certified agricultural cooperatives across Mato Grosso, Paraná, and São Paulo.</p>
+                            <p class="small sh-text-muted mb-0">Direct allocations secured from certified farm cooperatives across Brazil.</p>
                         </div>
                     </div>
                     <div class="col-md-3">
                         <div class="p-4 rounded-3 h-100 sh-card-bg" style="border: 1px solid var(--bs-border-color);">
                             <div class="d-inline-flex align-items-center justify-content-center rounded-circle mb-3 fw-bold" style="width: 42px; height: 42px; background: rgba(120, 162, 47, 0.16); color: var(--sh-primary);">02</div>
                             <h5 class="fw-bold sh-text-title mb-2">SGS Lab Assays</h5>
-                            <p class="small sh-text-muted mb-0">Independent pre-shipment sampling for moisture, protein, foreign matter, and MAPA phytosanitary compliance.</p>
+                            <p class="small sh-text-muted mb-0">Independent pre-shipment sampling and MAPA phytosanitary compliance.</p>
                         </div>
                     </div>
                     <div class="col-md-3">
                         <div class="p-4 rounded-3 h-100 sh-card-bg" style="border: 1px solid var(--bs-border-color);">
                             <div class="d-inline-flex align-items-center justify-content-center rounded-circle mb-3 fw-bold" style="width: 42px; height: 42px; background: rgba(120, 162, 47, 0.16); color: var(--sh-primary);">03</div>
                             <h5 class="fw-bold sh-text-title mb-2">Incoterms Delivery</h5>
-                            <p class="small sh-text-muted mb-0">Flexible shipment execution under FOB Santos / Paranaguá or CIF Destination Port based on international standards.</p>
+                            <p class="small sh-text-muted mb-0">Contract execution on FOB Santos/Paranaguá or CIF worldwide port terms.</p>
                         </div>
                     </div>
                     <div class="col-md-3">
                         <div class="p-4 rounded-3 h-100 sh-card-bg" style="border: 1px solid var(--bs-border-color);">
                             <div class="d-inline-flex align-items-center justify-content-center rounded-circle mb-3 fw-bold" style="width: 42px; height: 42px; background: rgba(120, 162, 47, 0.16); color: var(--sh-primary);">04</div>
                             <h5 class="fw-bold sh-text-title mb-2">Port Vessel Dispatch</h5>
-                            <p class="small sh-text-muted mb-0">Terminal berth coordination at Port of Santos and Paranaguá with live vessel tracking until discharge.</p>
+                            <p class="small sh-text-muted mb-0">Dedicated berth coordination and live vessel tracking through discharge.</p>
                         </div>
                     </div>
                 </div>
@@ -3492,9 +3477,9 @@
         </section>
 
         <!-- 9. BLOG / TRADE INSIGHTS -->
-        <section class="py-5" id="blog" style="background: var(--bs-body-bg); border-top: 1px solid var(--bs-border-color);">
+        <section class="py-5 py-lg-6" id="blog" style="background: var(--bs-body-bg); border-top: 1px solid var(--bs-border-color);">
             <div class="container py-3">
-                <div class="d-flex justify-content-between align-items-end mb-4 flex-wrap gap-3">
+                <div class="d-flex justify-content-between align-items-end mb-4 mb-md-5 flex-wrap gap-3">
                     <div>
                         <div class="sh-eyebrow">Trade Digest</div>
                         <h2 class="sh-title mb-0">Market Reports &amp; Commodity Insights</h2>
@@ -3504,25 +3489,25 @@
                     <div class="col-md-4">
                         <div class="p-4 rounded-3 h-100 d-flex flex-column sh-card-bg" style="border: 1px solid var(--bs-border-color);">
                             <span class="badge bg-secondary align-self-start mb-2">Crop Outlook</span>
-                            <h5 class="fw-bold sh-text-title mb-2">2026/27 Brazilian Soybean Crop Forecast</h5>
-                            <p class="small sh-text-muted mb-3 flex-grow-1">Mato Grosso record yields and favorable moisture levels drive high export availability for early vessel bookings.</p>
-                            <a href="#rfq-desk" class="text-success small fw-semibold text-decoration-none">Inquire Basin Availability <i class="bi bi-arrow-right"></i></a>
+                            <h5 class="fw-bold sh-text-title mb-2">Brazil Soybean Export Guide</h5>
+                            <p class="small sh-text-muted mb-3 flex-grow-1">Harvest windows, protein and moisture specifications, port corridors and export documentation.</p>
+                            <a href="{{ route('insights.soybean') }}" class="text-success small fw-semibold text-decoration-none">Read Full Guide <i class="bi bi-arrow-right"></i></a>
                         </div>
                     </div>
                     <div class="col-md-4">
                         <div class="p-4 rounded-3 h-100 d-flex flex-column sh-card-bg" style="border: 1px solid var(--bs-border-color);">
                             <span class="badge bg-secondary align-self-start mb-2">Trade Guide</span>
-                            <h5 class="fw-bold sh-text-title mb-2">IncoTerms 2020: CIF vs FOB Port Risk</h5>
-                            <p class="small sh-text-muted mb-3 flex-grow-1">Analyzing demurrage responsibility, marine insurance clauses, and title handover protocols for bulk buyers.</p>
-                            <a href="#rfq-desk" class="text-success small fw-semibold text-decoration-none">Inquire Terms Guide <i class="bi bi-arrow-right"></i></a>
+                            <h5 class="fw-bold sh-text-title mb-2">Incoterms 2020: CIF vs FOB Port Risk</h5>
+                            <p class="small sh-text-muted mb-3 flex-grow-1">Documentation, cost allocation and risk transfer explained for commodity buyers.</p>
+                            <a href="{{ route('export.process') }}#incoterms" class="text-success small fw-semibold text-decoration-none">Read Export Guide <i class="bi bi-arrow-right"></i></a>
                         </div>
                     </div>
                     <div class="col-md-4">
                         <div class="p-4 rounded-3 h-100 d-flex flex-column sh-card-bg" style="border: 1px solid var(--bs-border-color);">
                             <span class="badge bg-secondary align-self-start mb-2">Logistics</span>
-                            <h5 class="fw-bold sh-text-title mb-2">Raw Sugar (ICUMSA 45) Port Allocations</h5>
-                            <p class="small sh-text-muted mb-3 flex-grow-1">Santos terminal conveyor upgrade schedule and containerized pallet shipment lead times for Middle East ports.</p>
-                            <a href="#rfq-desk" class="text-success small fw-semibold text-decoration-none">Inquire Port Schedules <i class="bi bi-arrow-right"></i></a>
+                            <h5 class="fw-bold sh-text-title mb-2">ICUMSA 45 Sugar Explained</h5>
+                            <p class="small sh-text-muted mb-3 flex-grow-1">Colour grading, polarization, packaging and inspection for refined Brazilian cane sugar.</p>
+                            <a href="{{ route('insights.sugar') }}" class="text-success small fw-semibold text-decoration-none">Read Sugar Guide <i class="bi bi-arrow-right"></i></a>
                         </div>
                     </div>
                 </div>
@@ -3530,20 +3515,17 @@
         </section>
 
         <!-- 10. ABOUT US SECTION -->
-        <section class="py-5" id="about" style="background: var(--sh-surface-alt); border-top: 1px solid var(--bs-border-color);">
+        <section class="py-5 py-lg-6" id="about" style="background: var(--sh-surface-alt); border-top: 1px solid var(--bs-border-color);">
             <div class="container py-3">
                 <div class="row align-items-center g-5">
                     <div class="col-lg-6">
-                        <div class="sh-eyebrow">Privately Owned Enterprise · Global Trade</div>
-                        <h2 class="sh-title mb-3">Supplying Thousands of Metric Tons Across 5 Continents</h2>
-                        <p class="sh-text-muted mb-3">
-                            <strong>BRX AGRO GLOBAL IMPORTAÇÃO E EXPORTAÇÃO LTDA</strong> is a premier privately owned agribusiness enterprise operating globally. We supply thousands of metric tons annually to hundreds of customers worldwide, partnering with leading food manufacturers, retailers, wholesalers, and institutional buyers across 5 continents.
-                        </p>
-                        <p class="sh-text-muted mb-3">
-                            Our comprehensive supply chain management handles every step: from origin due diligence and harvest basin procurement across Mato Grosso, São Paulo, Paraná, Goiás, Ceará, and Rio Grande do Sul, through certified laboratory testing (MAPA, SIF, Halal, and SGS pre-shipment inspection), custom packaging (25kg, 50kg, bulk container liners, vacuum bags, and -18°C refrigerated containers), to deepwater maritime logistics.
+                        <div class="sh-eyebrow">Institutional Enterprise</div>
+                        <h2 class="sh-title mb-3">Direct Brazilian Sourcing Across 5 Continents</h2>
+                        <p class="sh-text-muted mb-4 fs-6">
+                            <strong>BRX AGRO GLOBAL</strong> connects accredited Brazilian farm cooperatives directly to global buyers across 5 continents, delivering export commodities with certified SGS assays and reliable ocean dispatch.
                         </p>
                         <p class="sh-text-muted mb-4 small">
-                            <i class="bi bi-geo-alt-fill text-success me-1"></i> Headquarters: <strong>Av. Brig. Faria Lima, 3064 – Itaim Bibi, São Paulo – SP, 01451-001 Brazil.</strong>
+                            <i class="bi bi-geo-alt-fill text-success me-1"></i> Headquarters: <strong>Av. Brig. Faria Lima, 3064 – São Paulo, Brazil</strong>
                         </p>
                         <div class="d-flex gap-4 flex-wrap">
                             <div>
@@ -3569,24 +3551,24 @@
                             <div class="col-12">
                                 <div class="p-2 rounded-4 sh-card-bg shadow-sm" style="border: 1px solid var(--bs-border-color);">
                                     <picture>
-                                        <source srcset="{{ asset('img/about-pic.webp') }}" type="image/webp">
-                                        <img src="{{ asset('img/about-pic.jpg') }}" alt="About BRX Agro Global Trade Operations" class="img-fluid rounded-3 w-100 object-fit-cover" style="max-height: 270px;" loading="lazy" decoding="async">
+                                        <source srcset="{{ asset('img/banner-harvest.webp') }}" type="image/webp">
+                                        <img src="{{ asset('img/banner-harvest.jpg') }}" alt="Direct Brazilian Agricultural Harvest & Farming Cooperatives" class="img-fluid rounded-3 w-100 object-fit-cover" style="max-height: 270px;" loading="lazy" decoding="async">
                                     </picture>
                                 </div>
                             </div>
                             <div class="col-sm-6">
                                 <div class="p-2 rounded-4 sh-card-bg shadow-sm" style="border: 1px solid var(--bs-border-color);">
                                     <picture>
-                                        <source srcset="{{ asset('img/company-pic.webp') }}" type="image/webp">
-                                        <img src="{{ asset('img/company-pic.jpg') }}" alt="BRX Agro Global Corporate Logistics" class="img-fluid rounded-3 w-100 object-fit-cover" style="max-height: 160px;" loading="lazy" decoding="async">
+                                        <source srcset="{{ asset('img/banner-container-cargo.webp') }}" type="image/webp">
+                                        <img src="{{ asset('img/banner-container-cargo.jpg') }}" alt="Port of Santos Maritime Container Export Terminal" class="img-fluid rounded-3 w-100 object-fit-cover" style="max-height: 160px;" loading="lazy" decoding="async">
                                     </picture>
                                 </div>
                             </div>
                             <div class="col-sm-6">
                                 <div class="p-2 rounded-4 sh-card-bg shadow-sm" style="border: 1px solid var(--bs-border-color);">
                                     <picture>
-                                        <source srcset="{{ asset('img/banner-warehouse.webp') }}" type="image/webp">
-                                        <img src="{{ asset('img/banner-warehouse.jpg') }}" alt="Export Packaging & Cold-Chain Fleet" class="img-fluid rounded-3 w-100 object-fit-cover" style="max-height: 160px;" loading="lazy" decoding="async">
+                                        <source srcset="{{ asset('img/banner-shipping.webp') }}" type="image/webp">
+                                        <img src="{{ asset('img/banner-shipping.jpg') }}" alt="Bulk Vessel Maritime Shipping & Global Logistics" class="img-fluid rounded-3 w-100 object-fit-cover" style="max-height: 160px;" loading="lazy" decoding="async">
                                     </picture>
                                 </div>
                             </div>
@@ -3598,43 +3580,41 @@
 
         <!-- 11. DIRECT TRADE DESK & RFQ INQUIRIES (CONTACT) -->
         <div id="contact"></div>
-        <section class="py-5" id="rfq-desk" style="background: var(--bs-body-bg); border-top: 1px solid var(--bs-border-color); border-bottom: 1px solid var(--bs-border-color);">
+        <section class="py-5 py-lg-6" id="rfq-desk" style="background: var(--bs-body-bg); border-top: 1px solid var(--bs-border-color); border-bottom: 1px solid var(--bs-border-color);">
             <div class="container py-3">
                 <div class="row g-5 align-items-start">
                     <div class="col-lg-5">
                         <div class="sh-eyebrow">Trade Desk &amp; Sourcing</div>
                         <h2 class="sh-title mb-3">Institutional RFQ Inquiries</h2>
-                        <p class="sh-text-muted mb-4">Connect directly with our Brazilian commodity export team. Request indicative FOB/CIF quotes, technical SGS assay sheets, customized packaging, or spot vessel allocations.</p>
+                        <p class="sh-text-muted mb-4">Connect directly with our Brazilian export team for FOB/CIF quotations, SGS specifications, and vessel schedules.</p>
 
                         <div class="p-4 rounded-3 mb-4 sh-card-bg" style="border: 1px solid var(--bs-border-color);">
                             <div class="d-flex align-items-start gap-3 mb-3">
                                 <i class="bi bi-geo-alt fs-4 text-success" style="color: var(--sh-primary) !important; flex-shrink: 0; margin-top: 2px;"></i>
                                 <div>
                                     <strong class="d-block sh-text-title">Trading Headquarters</strong>
-                                    <small class="sh-text-muted">Av. Brig. Faria Lima, 3064 – Itaim Bibi, São Paulo – SP, 01451-001 Brazil</small>
+                                    <small class="sh-text-muted">Av. Brig. Faria Lima, 3064 – São Paulo, Brazil</small>
                                 </div>
                             </div>
                             <div class="d-flex align-items-center gap-3 mb-3">
                                 <i class="bi bi-whatsapp fs-4 text-success" style="flex-shrink: 0;"></i>
                                 <div>
-                                    <strong class="d-block sh-text-title">Direct WhatsApp &amp; Phone Desk</strong>
-                                    <a href="https://wa.me/5511958353433" target="_blank" rel="noopener" class="text-success text-decoration-none fw-bold small">+55 11 95835-3433</a>
+                                    <strong class="d-block sh-text-title">Direct WhatsApp Desk</strong>
+                                    <a href="{{ config('services.social.whatsapp', 'https://wa.me/5511958353433?text=Hello%20BRX%20Agro%20Global%20Trade%20Desk%2C%20I%20am%20interested%20in%20commodity%20export%20allocations.') }}" target="_blank" rel="noopener noreferrer" class="text-success text-decoration-none fw-bold small">+55 11 95835-3433</a>
                                 </div>
                             </div>
                             <div class="d-flex align-items-center gap-3 mb-3">
                                 <i class="bi bi-chat-dots fs-4 text-success" style="color: var(--sh-primary) !important; flex-shrink: 0;"></i>
                                 <div>
                                     <strong class="d-block sh-text-title">WeChat Corporate ID</strong>
-                                    <span class="small fw-semibold text-secondary">BRX AGRO GLOBAL</span>
+                                    <span class="small fw-semibold text-secondary user-select-all" role="button" tabindex="0" onclick="copyWeChatId()" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();copyWeChatId();}" title="Click to copy WeChat ID" style="cursor: pointer;">{{ config('services.social.wechat_id', 'BRX AGRO GLOBAL') }} <i class="bi bi-clipboard ms-1 text-success small"></i></span>
                                 </div>
                             </div>
-                            <div class="d-flex align-items-start gap-3">
-                                <i class="bi bi-envelope-at-fill fs-4 text-primary" style="flex-shrink: 0; margin-top: 2px;"></i>
+                            <div class="d-flex align-items-center gap-3">
+                                <i class="bi bi-envelope-at-fill fs-4 text-primary" style="flex-shrink: 0;"></i>
                                 <div>
-                                    <strong class="d-block sh-text-title">Official Corporate Email (Tap to Compose)</strong>
-                                    <small class="sh-text-muted d-block mb-1">
-                                        <a href="mailto:brxagroglobal@gmail.com?subject=Commodity%20RFQ%20Inquiry%20%E2%80%94%20BRX%20Agro%20Global&body=Hello%20Trade%20Desk%2C%0A%0AI%20would%20like%20to%20request%20an%20indicative%20FOB%2FCIF%20quotation%20and%20SGS%20lab%20analysis%20for%3A%0A-%20Commodity%3A%20%0A-%20Volume%20(MT)%3A%20%0A-%20Discharge%20Port%3A%20%0A%0ACompany%3A%20%0AName%3A%20" class="text-decoration-none fw-semibold text-primary"><i class="bi bi-envelope-open me-1"></i>brxagroglobal@gmail.com</a>
-                                    </small>
+                                    <strong class="d-block sh-text-title">Corporate Email</strong>
+                                    <a href="mailto:{{ config('services.company.trade_desk_email', 'brxagroglobal@gmail.com') }}?subject=Commodity%20RFQ%20Inquiry%20%E2%80%94%20BRX%20Agro%20Global" onclick="handleEmailContactClick()" class="text-decoration-none fw-semibold text-primary small">{{ config('services.company.trade_desk_email', 'brxagroglobal@gmail.com') }}</a>
                                 </div>
                             </div>
                         </div>
@@ -3643,7 +3623,7 @@
                     <div class="col-lg-7">
                         <div class="p-4 p-md-5 rounded-4 sh-card-bg" style="border: 1px solid var(--bs-border-color);">
                             <h4 class="fw-bold sh-text-title mb-2">Request Trade Quote (RFQ)</h4>
-                            <p class="sh-text-muted small mb-4">Complete the form below to receive formal indicative pricing, SGS specifications, packaging options, and vessel allocation schedule.</p>
+                            <p class="sh-text-muted small mb-4">Submit your requirements to receive indicative pricing and assay specifications within 4 hours.</p>
 
                             <div id="rfqAlert" class="alert d-none mb-3 p-3 rounded-3" style="word-break: break-word; overflow-wrap: anywhere;"></div>
 
@@ -3740,9 +3720,9 @@
         </section>
 
         <!-- 12. TESTIMONIALS SECTION (Exact fume-main layout) -->
-        <section class="py-5" style="background: var(--bs-body-bg);">
+        <section class="py-5 py-lg-6" style="background: var(--bs-body-bg);">
             <div class="container py-3">
-                <div class="d-flex justify-content-between align-items-end mb-4 flex-wrap gap-3">
+                <div class="d-flex justify-content-between align-items-end mb-4 mb-md-5 flex-wrap gap-3">
                     <div>
                         <div class="sh-eyebrow">Client Feedback</div>
                         <h2 class="sh-title mb-0">What Our Importers Say</h2>
@@ -3754,7 +3734,7 @@
                             <div class="sh-stars mb-3">
                                 <i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i>
                             </div>
-                            <p class="fst-italic sh-text-muted mb-3">"Securing 12,500 MT of Brazilian Non-GMO Soybeans through Santos was handled with absolute professionalism. The pre-shipment SGS assay matched our exact feed parameters."</p>
+                            <p class="fst-italic sh-text-muted mb-3">"12,500 MT of Brazilian Non-GMO Soybeans delivered on schedule. The SGS assays matched our exact feed parameters."</p>
                             <div class="d-flex align-items-center">
                                 <img src="{{ asset('img/testimonial-1.jpg') }}" alt="Pieter van der Berg" class="rounded-circle me-3 object-fit-cover" width="46" height="46" loading="lazy" decoding="async">
                                 <div>
@@ -3769,7 +3749,7 @@
                             <div class="sh-stars mb-3">
                                 <i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i>
                             </div>
-                            <p class="fst-italic sh-text-muted mb-3">"The ICUMSA 45 refined sugar arrived on time with complete phytosanitary certificates and zero broken bags. BRX Agro Global's direct desk communicated vessel shipping updates daily."</p>
+                            <p class="fst-italic sh-text-muted mb-3">"The ICUMSA 45 refined sugar arrived on time with complete documentation and daily vessel tracking."</p>
                             <div class="d-flex align-items-center">
                                 <img src="{{ asset('img/testimonial-2.jpg') }}" alt="Tariq Al-Mansoor" class="rounded-circle me-3 object-fit-cover" width="46" height="46" loading="lazy" decoding="async">
                                 <div>
@@ -3784,7 +3764,7 @@
                             <div class="sh-stars mb-3">
                                 <i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i>
                             </div>
-                            <p class="fst-italic sh-text-muted mb-3">"Direct co-op pricing eliminated the broker markup we usually pay on yellow maize. Clean title handover at the discharge port made customs processing effortless."</p>
+                            <p class="fst-italic sh-text-muted mb-3">"Direct co-op pricing eliminated broker markups, and clean title handover made customs clearance seamless."</p>
                             <div class="d-flex align-items-center">
                                 <img src="{{ asset('img/testimonial-3.jpg') }}" alt="Wei Chen" class="rounded-circle me-3 object-fit-cover" width="46" height="46" loading="lazy" decoding="async">
                                 <div>
@@ -3799,9 +3779,9 @@
         </section>
 
         <!-- 13. FAQ SECTION -->
-        <section class="py-5" id="faq" style="background: var(--sh-surface-alt); border-top: 1px solid var(--bs-border-color);">
+        <section class="py-5 py-lg-6" id="faq" style="background: var(--sh-surface-alt); border-top: 1px solid var(--bs-border-color);">
             <div class="container py-3">
-                <div class="d-flex justify-content-between align-items-end mb-4 flex-wrap gap-3">
+                <div class="d-flex justify-content-between align-items-end mb-4 mb-md-5 flex-wrap gap-3">
                     <div>
                         <div class="sh-eyebrow">Knowledge Base</div>
                         <h2 class="sh-title mb-0">Frequently Asked Questions</h2>
@@ -3816,7 +3796,7 @@
                         </h2>
                         <div id="faqC1" class="accordion-collapse collapse" data-bs-parent="#agroFaqAccordion">
                             <div class="accordion-body small">
-                                Commodity quotations are calculated dynamically based on your destination discharge port, shipment volume (MT), and preferred Incoterm (FOB Brazilian berth or CIF discharge port). Physical assays and SGS quality certificates are verified prior to vessel departure.
+                                Quotations are provided on FOB Brazilian port or CIF destination port terms based on volume, accompanied by pre-shipment SGS assays.
                             </div>
                         </div>
                     </div>
@@ -3828,7 +3808,7 @@
                         </h2>
                         <div id="faqC2" class="accordion-collapse collapse" data-bs-parent="#agroFaqAccordion">
                             <div class="accordion-body small">
-                                Every batch is accompanied by an independent SGS Laboratory Assay, MAPA (Brazilian Ministry of Agriculture) Phytosanitary Certificate, Certificate of Origin, and Fumigation Certificate.
+                                Every shipment includes independent SGS lab assays, MAPA phytosanitary certificates, Certificates of Origin, and fumigation certificates.
                             </div>
                         </div>
                     </div>
@@ -3840,7 +3820,7 @@
                         </h2>
                         <div id="faqC3" class="accordion-collapse collapse" data-bs-parent="#agroFaqAccordion">
                             <div class="accordion-body small">
-                                Standard containerized shipments start at 200 to 500 Metric Tons. For Panamax / Supramax breakbulk vessel allocations, spot contracts typically start at 12,500 Metric Tons.
+                                Standard containerized shipments start at 200–500 MT (FCL). Breakbulk vessel allocations start at 12,500 MT.
                             </div>
                         </div>
                     </div>
@@ -3852,7 +3832,7 @@
                         </h2>
                         <div id="faqC4" class="accordion-collapse collapse" data-bs-parent="#agroFaqAccordion">
                             <div class="accordion-body small">
-                                We regularly execute CIF charters to major deepwater ports including Rotterdam, Antwerp, Jebel Ali, Qingdao, Shanghai, Dammam, and Alexandria.
+                                We regularly deliver CIF to major deepwater ports across Europe, the Middle East, Asia, and North Africa.
                             </div>
                         </div>
                     </div>
@@ -3894,13 +3874,29 @@
                     </div>
                     <div class="small text-success fw-semibold mb-2" style="font-size: 0.72rem; letter-spacing: 0.5px;">CNPJ: 38.471.480/0001-41</div>
                     <p class="small text-white-50 mb-3" style="line-height: 1.6;">
-                        Privately owned enterprise supplying thousands of metric tons annually across 5 continents in direct partnership with leading food manufacturers, retailers, and wholesalers.
+                        Supplying certified Brazilian agricultural commodities across 5 continents.
                     </p>
-                    <div class="d-flex align-items-center gap-2 mt-3">
-                        <a href="https://wa.me/5511958353433" target="_blank" rel="noopener" class="social-icon" title="WhatsApp Trade Desk (+55 11 95835-3433)"><i class="bi bi-whatsapp"></i></a>
-                        <a href="javascript:void(0)" onclick="openTradeDeskInbox()" class="social-icon" title="Open Desk Inbox"><i class="bi bi-chat-left-dots-fill"></i></a>
-                        <a href="mailto:brxagroglobal@gmail.com?subject=Commercial%20Trade%20Inquiry%20%E2%80%94%20BRX%20Agro%20Global&body=Hello%20Trade%20Desk%2C%0A%0APlease%20provide%20quotation%20and%20specifications%20for%20Brazilian%20agro%20export%20commodities." class="social-icon" title="Compose Email on Your Device"><i class="bi bi-envelope-fill"></i></a>
-                        <a href="#rfq-desk" class="social-icon" title="Trade RFQ"><i class="bi bi-file-earmark-text"></i></a>
+                    <div class="d-flex align-items-center flex-wrap gap-2 mt-3">
+                        <a href="{{ config('services.social.whatsapp', 'https://wa.me/5511958353433?text=Hello%20BRX%20Agro%20Global%20Trade%20Desk%2C%20I%20am%20interested%20in%20commodity%20export%20allocations.') }}" target="_blank" rel="noopener noreferrer" class="social-icon" title="WhatsApp Trade Desk (+55 11 95835-3433)" aria-label="WhatsApp Trade Desk"><i class="bi bi-whatsapp"></i></a>
+                        <button type="button" onclick="copyWeChatId()" class="social-icon" title="Copy WeChat ID ({{ config('services.social.wechat_id', 'BRX AGRO GLOBAL') }})" aria-label="Copy WeChat ID"><i class="bi bi-wechat"></i></button>
+                        <button type="button" onclick="openTradeDeskInbox()" class="social-icon" title="Open Trade Desk Inbox" aria-label="Open Trade Desk Inbox"><i class="bi bi-chat-left-dots-fill"></i></button>
+                        <a href="mailto:{{ config('services.company.trade_desk_email', 'brxagroglobal@gmail.com') }}?subject=Commercial%20Trade%20Inquiry%20%E2%80%94%20BRX%20Agro%20Global&body=Hello%20Trade%20Desk%2C%0A%0APlease%20provide%20quotation%20and%20specifications%20for%20Brazilian%20agro%20export%20commodities." onclick="handleEmailContactClick()" class="social-icon" title="Email Trade Desk ({{ config('services.company.trade_desk_email', 'brxagroglobal@gmail.com') }})" aria-label="Email Trade Desk"><i class="bi bi-envelope-fill"></i></a>
+                        <a href="#rfq-desk" class="social-icon" title="Request Trade Quote (RFQ)" aria-label="Request Trade Quote"><i class="bi bi-file-earmark-text"></i></a>
+                        @if(filled(config('services.social.linkedin')))
+                            <a href="{{ config('services.social.linkedin') }}" target="_blank" rel="noopener noreferrer" class="social-icon" title="LinkedIn — BRX Agro Global" aria-label="LinkedIn Profile"><i class="bi bi-linkedin"></i></a>
+                        @endif
+                        @if(filled(config('services.social.instagram')))
+                            <a href="{{ config('services.social.instagram') }}" target="_blank" rel="noopener noreferrer" class="social-icon" title="Instagram — BRX Agro Global" aria-label="Instagram Profile"><i class="bi bi-instagram"></i></a>
+                        @endif
+                        @if(filled(config('services.social.facebook')))
+                            <a href="{{ config('services.social.facebook') }}" target="_blank" rel="noopener noreferrer" class="social-icon" title="Facebook — BRX Agro Global" aria-label="Facebook Page"><i class="bi bi-facebook"></i></a>
+                        @endif
+                        @if(filled(config('services.social.x')))
+                            <a href="{{ config('services.social.x') }}" target="_blank" rel="noopener noreferrer" class="social-icon" title="X (Twitter) — BRX Agro Global" aria-label="X (Twitter) Profile"><i class="bi bi-twitter-x"></i></a>
+                        @endif
+                        @if(filled(config('services.social.youtube')))
+                            <a href="{{ config('services.social.youtube') }}" target="_blank" rel="noopener noreferrer" class="social-icon" title="YouTube — BRX Agro Global" aria-label="YouTube Channel"><i class="bi bi-youtube"></i></a>
+                        @endif
                     </div>
                 </div>
 
@@ -3921,9 +3917,11 @@
                 <div class="sh-footer-col">
                     <h6>Company</h6>
                     <ul class="list-unstyled small mb-0">
-                        <li class="mb-2"><a href="#about">About BRX Agro Global</a></li>
-                        <li class="mb-2"><a href="#rfq-desk">Brazilian Trade Desk</a></li>
-                        <li class="mb-2"><a href="#insights">Agro Basins</a></li>
+                        <li class="mb-2"><a href="{{ route('about') }}">About BRX Agro Global</a></li>
+                        <li class="mb-2"><a href="{{ route('export.process') }}">Export Process</a></li>
+                        <li class="mb-2"><a href="{{ route('quality.compliance') }}">Quality &amp; Compliance</a></li>
+                        <li class="mb-2"><a href="{{ route('insights.index') }}">Trade Insights &amp; Guides</a></li>
+                        <li class="mb-2"><a href="{{ route('faq') }}">Frequently Asked Questions</a></li>
                         <li class="mb-2"><a href="#rfq-desk">Contact Us</a></li>
                     </ul>
                 </div>
@@ -3948,12 +3946,12 @@
                 <div class="sh-footer-col">
                     <h6>Legal &amp; Privacy</h6>
                     <ul class="list-unstyled small mb-0">
-                        <li class="mb-2"><a href="/return-policy" target="_blank"><i class="bi bi-arrow-return-left me-1 text-success"></i>Return &amp; Refund Policy</a></li>
+                        <li class="mb-2"><a href="{{ route('privacy') }}"><i class="bi bi-shield-lock me-1 text-success"></i>Privacy Policy</a></li>
+                        <li class="mb-2"><a href="{{ route('terms') }}"><i class="bi bi-file-earmark-text me-1 text-success"></i>Terms of Use</a></li>
+                        <li class="mb-2"><a href="{{ route('return.policy') }}" target="_blank"><i class="bi bi-arrow-return-left me-1 text-success"></i>Return &amp; Refund Policy</a></li>
                         <li class="mb-2"><a href="javascript:void(0)" onclick="BRXCookieManager.openPreferences()"><i class="bi bi-sliders me-1 text-success"></i>Cookie Settings</a></li>
-                        <li class="mb-2"><a href="javascript:void(0)" onclick="BRXCookieManager.openPolicy()"><i class="bi bi-shield-check me-1 text-success"></i>Cookie &amp; Data Policy</a></li>
-                        <li class="mb-2"><a href="javascript:void(0)">Phytosanitary Terms (MAPA)</a></li>
-                        <li class="mb-2"><a href="javascript:void(0)">Incoterms 2020 Guide</a></li>
-                        <li class="mb-2"><a href="javascript:void(0)">SGS Lab Assay Standards</a></li>
+                        <li class="mb-2"><a href="{{ route('export.process') }}#incoterms"><i class="bi bi-globe2 me-1 text-success"></i>Incoterms 2020 Guide</a></li>
+                        <li class="mb-2"><a href="{{ route('quality.compliance') }}"><i class="bi bi-patch-check me-1 text-success"></i>SGS Lab Assay Standards</a></li>
                     </ul>
                 </div>
 
@@ -3967,7 +3965,7 @@
                         </li>
                         <li class="mb-2 d-flex align-items-center gap-2">
                             <i class="bi bi-whatsapp me-1 text-success" style="flex-shrink: 0;"></i>
-                            <a href="https://wa.me/5511958353433" target="_blank" rel="noopener" class="text-success text-decoration-none fw-bold">+55 11 95835-3433 (WhatsApp)</a>
+                            <a href="{{ config('services.social.whatsapp', 'https://wa.me/5511958353433?text=Hello%20BRX%20Agro%20Global%20Trade%20Desk%2C%20I%20am%20interested%20in%20commodity%20export%20allocations.') }}" target="_blank" rel="noopener noreferrer" class="text-success text-decoration-none fw-bold">+55 11 95835-3433 (WhatsApp)</a>
                         </li>
                         <li class="mb-2 d-flex align-items-center gap-2">
                             <i class="bi bi-inbox-fill me-1 text-success" style="flex-shrink: 0;"></i>
@@ -3975,11 +3973,11 @@
                         </li>
                         <li class="mb-2 d-flex align-items-center gap-2">
                             <i class="bi bi-chat-dots me-1 text-success" style="color: var(--sh-primary) !important; flex-shrink: 0;"></i>
-                            <span class="text-white-50">WeChat: <strong class="text-white">BRX AGRO GLOBAL</strong></span>
+                            <span class="text-white-50">WeChat: <strong class="text-white user-select-all" role="button" tabindex="0" onclick="copyWeChatId()" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();copyWeChatId();}" title="Click to copy WeChat ID" style="cursor: pointer;">{{ config('services.social.wechat_id', 'BRX AGRO GLOBAL') }} <i class="bi bi-clipboard ms-1 text-success small"></i></strong></span>
                         </li>
                         <li class="mb-2 d-flex align-items-center gap-2">
                             <i class="bi bi-envelope-at me-1 text-success" style="color: var(--sh-primary) !important; flex-shrink: 0;"></i>
-                            <a href="mailto:brxagroglobal@gmail.com?subject=Commercial%20Trade%20Inquiry%20%E2%80%94%20BRX%20Agro%20Global&body=Hello%20BRX%20Agro%20Global%20Trade%20Desk%2C%0A%0AI%20would%20like%20to%20request%20quotations%20for%20Brazilian%20agro%20export%20commodities." class="text-decoration-none text-white-50" title="Click to compose immediately on your device">brxagroglobal@gmail.com (Compose)</a>
+                            <a href="mailto:{{ config('services.company.trade_desk_email', 'brxagroglobal@gmail.com') }}?subject=Commercial%20Trade%20Inquiry%20%E2%80%94%20BRX%20Agro%20Global" onclick="handleEmailContactClick()" class="text-decoration-none text-white-50">{{ config('services.company.trade_desk_email', 'brxagroglobal@gmail.com') }}</a>
                         </li>
                         <li class="mb-0 d-flex align-items-center gap-2">
                             <i class="bi bi-clock me-1 text-success" style="color: var(--sh-primary) !important; flex-shrink: 0;"></i>
@@ -3992,10 +3990,12 @@
             <!-- Footer Bottom -->
             <div class="sh-footer-bottom mt-4 pt-4 text-center small text-white-50 d-flex flex-column flex-md-row justify-content-between align-items-center gap-2">
                 <div>
-                    &copy; {{ date('Y') }} BRX AGRO GLOBAL IMPORTAÇÃO E EXPORTAÇÃO LTDA. CNPJ: 38.471.480/0001-41. All rights reserved.
+                    &copy; 2026 BRX AGRO GLOBAL IMPORTAÇÃO E EXPORTAÇÃO LTDA. CNPJ: 38.471.480/0001-41. All rights reserved.
                 </div>
                 <div class="d-flex align-items-center gap-3 flex-wrap justify-content-center">
-                    <a href="javascript:void(0)" onclick="BRXCookieManager.openPolicy()" class="text-white-50 text-decoration-none"><i class="bi bi-shield-lock me-1"></i>Privacy &amp; Cookies</a>
+                    <a href="{{ route('privacy') }}" class="text-white-50 text-decoration-none"><i class="bi bi-shield-lock me-1"></i>Privacy Policy</a>
+                    <span class="text-white-50">&bull;</span>
+                    <a href="{{ route('terms') }}" class="text-white-50 text-decoration-none"><i class="bi bi-file-earmark-text me-1"></i>Terms of Use</a>
                     <span class="text-white-50">&bull;</span>
                     <a href="javascript:void(0)" onclick="BRXCookieManager.openPreferences()" class="text-white-50 text-decoration-none"><i class="bi bi-sliders me-1"></i>Cookie Preferences</a>
                     <span class="text-white-50">&bull;</span>
@@ -4076,7 +4076,7 @@
                 </div>
                 <div class="modal-body p-3 text-center">
                     <p class="small text-muted mb-3" style="line-height: 1.5; font-size: 0.85rem;">
-                        Are you sure you want to sign out of your institutional trade desk account? Your unsaved draft quotes will be retained.
+                        Are you sure you want to sign out of your account? Your saved items and draft quotes will be kept safe.
                     </p>
                     <div class="d-flex gap-2">
                         <button type="button" class="btn btn-outline-secondary flex-grow-1 py-1.5 fw-bold small rounded-pill" data-bs-dismiss="modal">
@@ -4094,37 +4094,28 @@
         </div>
     </div>
 
-    <!-- Universal Password Prompt Modal (Replaces browser prompt) -->
-    <div class="modal fade" id="universalPromptModal" tabindex="-1" aria-hidden="true" data-bs-backdrop="static">
-        <div class="modal-dialog modal-dialog-centered">
+    <!-- Universal Confirmation Modal for Signing Out Other Devices (No password required) -->
+    <div class="modal fade" id="universalPromptModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered modal-sm mx-2 mx-sm-auto">
             <div class="modal-content border-0 shadow-lg rounded-4 overflow-hidden" style="background: var(--sh-surface, #1e1e28); color: var(--bs-body-color, #e4e4e7); border: 1px solid var(--sh-border, rgba(255,255,255,0.12));">
-                <div class="modal-header border-bottom border-secondary border-opacity-25 py-2.5 px-4">
+                <div class="modal-header border-bottom border-secondary border-opacity-25 py-2.5 px-3">
                     <div class="d-flex align-items-center gap-2">
                         <i class="bi bi-shield-lock-fill text-danger fs-5"></i>
-                        <h5 class="modal-title fw-bold sh-text-title mb-0" id="uPromptTitle">Log Out Other Browser Sessions</h5>
+                        <h6 class="modal-title fw-bold text-danger mb-0" id="uPromptTitle" style="font-size: 0.95rem;">Sign Out Other Devices</h6>
                     </div>
                     <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
                 </div>
-                <div class="modal-body p-4">
-                    <p class="text-muted small mb-3" id="uPromptMessage">
-                        Please enter your account password to confirm signing out all other browser devices:
+                <div class="modal-body p-3 text-center">
+                    <p class="small text-muted mb-3" id="uPromptMessage" style="line-height: 1.5; font-size: 0.85rem;">
+                        Are you sure you want to sign out of all other phones, tablets, and computers? Your active session on this device will stay connected.
                     </p>
-                    <div class="mb-3">
-                        <label class="form-label small fw-bold" for="uPromptInput">Current Account Password *</label>
-                        <div class="input-group">
-                            <input type="password" id="uPromptInput" class="form-control" placeholder="Enter password to confirm" required autocomplete="current-password">
-                            <button class="btn btn-outline-secondary" type="button" onclick="var p = document.getElementById('uPromptInput'); p.type = p.type === 'password' ? 'text' : 'password';">
-                                <i class="bi bi-eye"></i>
-                            </button>
-                        </div>
+                    <div id="uPromptFeedback" class="small fw-semibold mt-2 mb-2" style="display: none;"></div>
+                    <div class="d-flex gap-2">
+                        <button type="button" class="btn btn-secondary flex-grow-1 py-1.5 fw-semibold small rounded-pill" data-bs-dismiss="modal">Cancel</button>
+                        <button type="button" class="btn btn-danger flex-grow-1 py-1.5 fw-bold small rounded-pill" id="uPromptSubmitBtn">
+                            <i class="bi bi-box-arrow-right me-1"></i> Yes, Sign Out
+                        </button>
                     </div>
-                    <div id="uPromptFeedback" class="small fw-semibold mt-2" style="display: none;"></div>
-                </div>
-                <div class="modal-footer border-top border-secondary border-opacity-25 py-2.5 px-4 d-flex justify-content-between">
-                    <button type="button" class="btn btn-outline-secondary rounded-pill px-3" data-bs-dismiss="modal">Cancel</button>
-                    <button type="button" class="btn btn-danger rounded-pill px-4 fw-bold" id="uPromptSubmitBtn">
-                        <i class="bi bi-box-arrow-right me-1"></i> Confirm &amp; Sign Out Other Devices
-                    </button>
                 </div>
             </div>
         </div>
@@ -4158,10 +4149,9 @@
                 </div>
                 <div>
                     <h5 class="mb-0 fw-bold sh-text-title d-flex align-items-center gap-2" id="cartDrawerTitle" style="font-size: 1.05rem;">
-                        Agro-Commodity Cart
-                        <span class="badge rounded-pill" id="cartDrawerCountBadge" style="background: var(--sh-primary); font-size: 0.7rem; font-weight: 700;">0 lots</span>
+                        Cart
+                        <span class="badge rounded-pill" id="cartDrawerCountBadge" style="background: var(--sh-primary); font-size: 0.7rem; font-weight: 700;">0 items</span>
                     </h5>
-                    <small class="text-muted" style="font-size: 0.75rem;">Brazilian Origination &amp; Sample Desk</small>
                 </div>
             </div>
             <button type="button" class="btn btn-sm text-secondary p-1" onclick="closeCartDrawer()" aria-label="Close cart" style="font-size: 1.25rem; line-height: 1;">
@@ -4173,15 +4163,15 @@
         <div class="offcanvas-body">
             <!-- Empty State -->
             <div id="cartEmptyState" class="text-center py-5 my-auto d-none">
-                <div class="mb-3 text-muted opacity-50" style="font-size: 3.5rem;">
+                <div class="mb-3 text-muted opacity-50" style="font-size: 3rem;">
                     <i class="bi bi-basket3"></i>
                 </div>
-                <h5 class="fw-bold sh-text-title mb-2">Your Commodity Cart is Empty</h5>
+                <h5 class="fw-bold sh-text-title mb-2">Your Cart is Empty</h5>
                 <p class="text-muted small mb-4 px-3">
-                    You have not added any commodity lots yet. Browse our harvest catalog to select export lots for direct shipment or physical assay samples.
+                    Select commodities from our catalog to get started.
                 </p>
                 <a href="#products" class="btn btn-sh-primary btn-sm px-4 py-2" onclick="closeCartDrawer()">
-                    <i class="bi bi-grid-3x3-gap me-1"></i> Browse Commodities
+                    <i class="bi bi-grid-3x3-gap me-1"></i> Browse Products
                 </a>
             </div>
 
@@ -4192,49 +4182,26 @@
                     <!-- Items rendered dynamically by JS -->
                 </div>
 
-                <!-- Quality & Settlement Assurance Card -->
-                <div class="sh-cart-assurance-card mb-3">
-                    <div class="d-flex align-items-center gap-2 mb-1">
-                        <i class="bi bi-shield-check" style="color: var(--sh-primary); font-size: 1.1rem;"></i>
-                        <strong class="sh-text-title">SGS Assayed &amp; MAPA Phyto Cleared</strong>
-                    </div>
-                    <div class="text-muted" style="font-size: 0.78rem; line-height: 1.4;">
-                        Every lot includes physical assay verification, non-GMO certificates, and export clearance through Brazilian ports under international Incoterms 2020 standards.
-                    </div>
-                </div>
-
                 <!-- Cart Summary Box -->
-                <div class="sh-cart-summary-box mt-auto">
-                    <div class="d-flex justify-content-between align-items-center mb-2 small">
-                        <span class="text-muted">Total Sample Lots:</span>
+                <div class="sh-cart-summary-box mt-auto pt-3 border-top border-secondary border-opacity-25">
+                    <div class="d-flex justify-content-between align-items-center mb-2">
+                        <span class="text-muted small">Total Items:</span>
                         <strong class="sh-text-title" id="cartSummaryLotCount">0</strong>
                     </div>
-                    <div class="d-flex justify-content-between align-items-center mb-2 small">
-                        <span class="text-muted">Loading Ports:</span>
-                        <span class="fw-semibold sh-text-title">Santos &amp; Paranaguá (BR)</span>
+                    <div class="d-flex justify-content-between align-items-center mb-3">
+                        <span class="text-muted small">Estimated Total:</span>
+                        <span class="fw-bold text-success fs-6" id="cartSummaryTotalVal">$0.00</span>
                     </div>
-                    <div class="d-flex justify-content-between align-items-center mb-2 small">
-                        <span class="text-muted">Origin &amp; Assays:</span>
-                        <span class="text-success fw-bold"><i class="bi bi-check-circle-fill me-1"></i>SGS &amp; MAPA Phyto Certified</span>
-                    </div>
-                    <div class="d-flex justify-content-between align-items-center mb-3 small">
-                        <span class="text-muted">Commercial Terms:</span>
-                        <span class="fw-semibold text-secondary">Direct Wholesale IncoTerms</span>
-                    </div>
-                    <hr class="my-2 border-secondary border-opacity-25">
 
                     <!-- Action Buttons -->
                     <button type="button" id="btnOpenCheckout" class="btn btn-sh-primary w-100 py-2.5 fw-bold d-flex align-items-center justify-content-center gap-2" style="font-size: 0.95rem;">
-                        <i class="bi bi-send-check-fill"></i> Review &amp; Dispatch Order
+                        <i class="bi bi-arrow-right-circle-fill"></i> Proceed to Checkout
                     </button>
 
-                    <div class="d-flex justify-content-between align-items-center mt-3 pt-2 border-top border-secondary border-opacity-25">
+                    <div class="text-center mt-3">
                         <button type="button" onclick="clearCart()" class="btn btn-link text-danger text-decoration-none p-0 small" style="font-size: 0.8rem;">
                             <i class="bi bi-trash3 me-1"></i> Clear Cart
                         </button>
-                        <a href="#rfq-desk" onclick="closeCartDrawer()" class="small text-decoration-none" style="color: var(--sh-primary); font-size: 0.8rem;">
-                            <i class="bi bi-file-earmark-text me-1"></i> Need 500+ MT? Direct RFQ
-                        </a>
                     </div>
                 </div>
             </div>
@@ -4248,12 +4215,9 @@
                 <div class="modal-header border-bottom border-secondary border-opacity-25 py-2.5 px-3 px-sm-4">
                     <div class="d-flex align-items-center gap-2">
                         <div class="rounded-circle d-flex align-items-center justify-content-center" style="width: 38px; height: 38px; background: rgba(120, 162, 47, 0.15); color: var(--sh-primary);">
-                            <i class="bi bi-send-check-fill fs-5"></i>
+                            <i class="bi bi-cart-check fs-5"></i>
                         </div>
-                        <div>
-                            <h5 class="modal-title fw-bold sh-text-title mb-0" style="font-size: clamp(0.95rem, 3.5vw, 1.15rem);">Commodity Order Dispatch to Trade Desk</h5>
-                            <small class="text-muted" style="font-size: 0.78rem;">Instant notification sent directly to BRX Agro Global trade desk</small>
-                        </div>
+                        <h5 class="modal-title fw-bold sh-text-title mb-0" style="font-size: clamp(0.95rem, 3.5vw, 1.15rem);">Checkout</h5>
                     </div>
                     <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
                 </div>
@@ -4261,145 +4225,117 @@
                 <div class="modal-body p-3 p-sm-4">
                     <form id="checkoutOrderForm">
                         @csrf
-                        <!-- Step 1: Order Items Summary Preview -->
+                        <!-- Order Items Summary -->
                         <div class="mb-4 p-3 rounded-3 sh-box-bg" style="border: 1px solid var(--bs-border-color);">
                             <div class="d-flex justify-content-between align-items-center mb-2">
-                                <span class="fw-bold sh-text-title small"><i class="bi bi-list-check text-success me-1"></i> Selected Commodity Lots:</span>
+                                <span class="fw-bold sh-text-title small"><i class="bi bi-list-check text-success me-1"></i> Order Items</span>
                                 <span class="badge bg-success" id="checkoutItemCountBadge">0 items</span>
                             </div>
                             <div id="checkoutItemsList" class="small mb-2" style="max-height: 160px; overflow-y: auto;">
                                 <!-- dynamically rendered items -->
                             </div>
                             <div class="d-flex justify-content-between align-items-center pt-2 border-top border-secondary border-opacity-25">
-                                <span class="fw-semibold text-muted small">Logistics Framework:</span>
-                                <span class="fw-bold text-success" style="font-size: 0.9rem;" id="checkoutTotalVal">Direct Wholesale IncoTerms 2020</span>
+                                <span class="fw-semibold text-muted small">Total:</span>
+                                <span class="fw-bold text-success" style="font-size: 0.95rem;" id="checkoutTotalVal">Wholesale Quote</span>
                             </div>
                         </div>
 
-                        <!-- Step 2: Buyer & Logistics Details -->
+                        <!-- Buyer Information -->
                         <h6 class="fw-bold sh-text-title mb-3 small text-uppercase" style="letter-spacing: 0.5px;">
-                            <i class="bi bi-person-badge text-success me-1"></i> 1. Buyer &amp; Corporate Entity
+                            Buyer Information
                         </h6>
                         <div class="row g-3 mb-4">
                             <div class="col-md-6">
-                                <label class="form-label small fw-semibold">Representative / Contact Name <span class="text-danger">*</span></label>
-                                <input type="text" name="customer_name" id="chk_customer_name" class="form-control sh-input rounded-3" value="{{ auth()->check() ? auth()->user()->name : '' }}" placeholder="e.g. John Doe / Procuring Officer" required>
-                                <div class="invalid-feedback-custom">Please provide your representative or company officer name.</div>
+                                <label class="form-label small fw-semibold">Contact Name <span class="text-danger">*</span></label>
+                                <input type="text" name="customer_name" id="chk_customer_name" class="form-control sh-input rounded-3" value="{{ auth()->check() ? auth()->user()->name : '' }}" placeholder="Your Name" required>
+                                <div class="invalid-feedback-custom">Please provide your contact name.</div>
                             </div>
                             <div class="col-md-6">
-                                <label class="form-label small fw-semibold">Corporate Email (for SGS &amp; Contract) <span class="text-danger">*</span></label>
+                                <label class="form-label small fw-semibold">Corporate Email <span class="text-danger">*</span></label>
                                 <input type="email" name="customer_email" id="chk_customer_email" class="form-control sh-input rounded-3" value="{{ auth()->check() ? auth()->user()->email : '' }}" placeholder="buyer@company.com" required>
-                                <div class="invalid-feedback-custom">Please provide a valid corporate email for contract dispatch.</div>
+                                <div class="invalid-feedback-custom">Please provide a valid corporate email.</div>
                             </div>
                             <div class="col-md-6">
-                                <label class="form-label small fw-semibold">Contact Phone / WhatsApp</label>
+                                <label class="form-label small fw-semibold">Phone / WhatsApp</label>
                                 <input type="text" name="customer_phone" id="chk_customer_phone" class="form-control sh-input rounded-3" placeholder="+1 (555) 019-2834">
                                 <div class="invalid-feedback-custom">Please enter a valid phone or WhatsApp number.</div>
                             </div>
                             <div class="col-md-6">
-                                <label class="form-label small fw-semibold">Destination Port / Discharge Facility <span class="text-danger">*</span></label>
+                                <label class="form-label small fw-semibold">Destination Port <span class="text-danger">*</span></label>
                                 <select name="shipping_address" id="chk_shipping_address" class="form-select sh-input rounded-3" required>
                                     <option value="Rotterdam Port (NLRTM), Netherlands - CIF">Port of Rotterdam (NLRTM) - CIF</option>
                                     <option value="Qingdao Port (CNTAO), China - CIF">Port of Qingdao (CNTAO) - CIF</option>
                                     <option value="Jebel Ali Port (AEJEA), Dubai UAE - CIF">Port of Jebel Ali (AEJEA), Dubai - CIF</option>
-                                    <option value="Santos Export Terminal (BRSSZ), Brazil - FOB" selected>Port of Santos (BRSSZ) - FOB Brazilian Berth</option>
+                                    <option value="Santos Export Terminal (BRSSZ), Brazil - FOB" selected>Port of Santos (BRSSZ) - FOB</option>
                                     <option value="Paranaguá Port (BRPNG), Brazil - FOB">Port of Paranaguá (BRPNG) - FOB</option>
-                                    <option value="Air Courier Laboratory Sample Express">Air Courier Laboratory Sample Express (DHL/FedEx)</option>
+                                    <option value="Air Courier Laboratory Sample Express">Air Courier Sample Express</option>
                                 </select>
-                                <div class="invalid-feedback-custom">Please select a destination port or export berth.</div>
+                                <div class="invalid-feedback-custom">Please select a destination port.</div>
                             </div>
                         </div>
 
-                        <!-- Step 3: Delivery IncoTerms & Port Logistics -->
+                        <!-- Delivery Terms -->
                         <h6 class="fw-bold sh-text-title mb-3 small text-uppercase" style="letter-spacing: 0.5px;">
-                            <i class="bi bi-compass text-success me-1"></i> 2. Delivery IncoTerms &amp; Port Logistics
+                            Delivery Terms
                         </h6>
                         <div class="row g-3 mb-4">
                             <div class="col-md-6">
-                                <label class="form-label small fw-semibold">Delivery Incoterm (Maritime Bulk)</label>
+                                <label class="form-label small fw-semibold">Delivery Incoterm</label>
                                 <select name="payment_method" class="form-select sh-input rounded-3">
-                                    <option value="CIF (Cost, Insurance &amp; Freight to Destination Port)" selected>CIF — Cost, Insurance &amp; Freight (Destination Port)</option>
-                                    <option value="FOB (Free On Board — Santos / Paranaguá Berth)">FOB — Free On Board (Santos / Paranaguá Berth)</option>
-                                    <option value="CFR (Cost &amp; Freight to Discharge Port)">CFR — Cost &amp; Freight (Discharge Port)</option>
+                                    <option value="CIF (Cost, Insurance &amp; Freight to Destination Port)" selected>CIF — Cost, Insurance &amp; Freight</option>
+                                    <option value="FOB (Free On Board — Santos / Paranaguá Berth)">FOB — Free On Board</option>
+                                    <option value="CFR (Cost &amp; Freight to Discharge Port)">CFR — Cost &amp; Freight</option>
                                 </select>
-                                <small class="text-muted d-block mt-1">Official Incoterms 2020 framework applied for maritime bulk export.</small>
                             </div>
                             <div class="col-md-6">
-                                <label class="form-label small fw-semibold">Special Phytosanitary / Assay Instructions</label>
-                                <input type="text" name="notes" class="form-control sh-input rounded-3" placeholder="e.g., Request Non-GMO IP certificate, Moisture < 12%">
+                                <label class="form-label small fw-semibold">Special Instructions (Optional)</label>
+                                <input type="text" name="notes" class="form-control sh-input rounded-3" placeholder="e.g. Non-GMO IP certificate, Moisture < 12%">
                             </div>
                         </div>
 
-                        <!-- Step 4: Automated Transmission Channel to Business -->
+                        <!-- Notification Channel -->
                         <h6 class="fw-bold sh-text-title mb-3 small text-uppercase" style="letter-spacing: 0.5px;">
-                            <i class="bi bi-broadcast-pin text-success me-1"></i> 3. Automated Dispatch Channel to BRX Agro Global
+                            Notification Channel
                         </h6>
                         <div class="row g-2 mb-3">
                             <div class="col-md-4">
                                 <label class="sh-channel-card p-3 rounded-3 border d-flex flex-column h-100 cursor-pointer position-relative">
-                                    <div class="form-check p-0 m-0 d-flex align-items-center justify-content-between mb-2">
+                                    <div class="form-check p-0 m-0 d-flex align-items-center justify-content-between mb-1">
                                         <span class="badge bg-success-subtle text-success border border-success-subtle px-2 py-1 small fw-bold">
                                             <i class="bi bi-whatsapp me-1"></i> WhatsApp
                                         </span>
                                         <input class="form-check-input m-0" type="radio" name="order_channel" value="whatsapp" id="channelWhatsapp">
                                     </div>
-                                    <div class="small fw-bold sh-text-title mb-1">Business WhatsApp</div>
-                                    <div class="text-muted" style="font-size: 0.72rem; line-height: 1.35;">
-                                        Dispatches alert directly to company WhatsApp device (+55 11 95835-3433).
-                                    </div>
+                                    <div class="small fw-semibold sh-text-title">WhatsApp</div>
                                 </label>
                             </div>
                             <div class="col-md-4">
                                 <label class="sh-channel-card p-3 rounded-3 border d-flex flex-column h-100 cursor-pointer position-relative">
-                                    <div class="form-check p-0 m-0 d-flex align-items-center justify-content-between mb-2">
+                                    <div class="form-check p-0 m-0 d-flex align-items-center justify-content-between mb-1">
                                         <span class="badge bg-primary-subtle text-primary border border-primary-subtle px-2 py-1 small fw-bold">
                                             <i class="bi bi-envelope-check me-1"></i> Email
                                         </span>
                                         <input class="form-check-input m-0" type="radio" name="order_channel" value="email" id="channelEmail">
                                     </div>
-                                    <div class="small fw-bold sh-text-title mb-1">Business Email</div>
-                                    <div class="text-muted" style="font-size: 0.72rem; line-height: 1.35;">
-                                        Dispatches order notification to company inbox (brxagroglobal@gmail.com).
-                                    </div>
+                                    <div class="small fw-semibold sh-text-title">Email</div>
                                 </label>
                             </div>
                             <div class="col-md-4">
                                 <label class="sh-channel-card p-3 rounded-3 border border-success d-flex flex-column h-100 cursor-pointer position-relative" style="background: rgba(120, 162, 47, 0.08);">
-                                    <div class="form-check p-0 m-0 d-flex align-items-center justify-content-between mb-2">
+                                    <div class="form-check p-0 m-0 d-flex align-items-center justify-content-between mb-1">
                                         <span class="badge bg-success px-2 py-1 small fw-bold text-white">
-                                            <i class="bi bi-send-check me-1"></i> Both (Recommended)
+                                            <i class="bi bi-send-check me-1"></i> Both
                                         </span>
                                         <input class="form-check-input m-0" type="radio" name="order_channel" value="both" id="channelBoth" checked>
                                     </div>
-                                    <div class="small fw-bold sh-text-title mb-1">Both Channels</div>
-                                    <div class="text-muted" style="font-size: 0.72rem; line-height: 1.35;">
-                                        Simultaneous automated delivery to company phone &amp; official email.
-                                    </div>
+                                    <div class="small fw-semibold sh-text-title">WhatsApp &amp; Email</div>
                                 </label>
                             </div>
                         </div>
-                        <!-- Unified Trade Assurance & Automation Strip (Clean Negative Space) -->
-                        <!-- Live Channel Feedback Indicator -->
-                        <div id="channelLiveFeedback" class="p-2.5 rounded-3 mb-3 small d-flex align-items-center gap-2" style="background: rgba(120, 162, 47, 0.12); border: 1px solid rgba(120, 162, 47, 0.3);">
-                            <i class="bi bi-broadcast text-success flex-shrink-0"></i>
-                            <span id="channelLiveText" class="text-secondary small fw-medium">Simultaneous automated delivery to Trade Desk WhatsApp (+55 11 95835-3433) and corporate email.</span>
-                        </div>
 
-                        <div class="p-3 rounded-3 mb-4 sh-box-bg border border-secondary border-opacity-25">
-                            <div class="d-flex align-items-center gap-2 mb-2">
-                                <i class="bi bi-shield-check text-success fs-5"></i>
-                                <span class="small fw-bold sh-text-title">Automated Server Transmission &amp; Trade Assurance</span>
-                            </div>
-                            <div class="text-muted small mb-2" style="font-size: 0.76rem; line-height: 1.45;">
-                                Your order is securely dispatched by server to company devices. Pre-shipment SGS assays, MAPA phytosanitary clearance, and Incoterms 2020 legal framework are attached automatically.
-                            </div>
-                            <div class="d-flex flex-wrap gap-2 pt-2 border-top border-secondary border-opacity-10 small text-muted" style="font-size: 0.74rem;">
-                                <span><i class="bi bi-check2 text-success me-1"></i>SGS Pre-Shipment Assay</span>
-                                <span class="mx-1">·</span>
-                                <span><i class="bi bi-check2 text-success me-1"></i>MAPA Phytosanitary Clearance</span>
-                                <span class="mx-1">·</span>
-                                <span><i class="bi bi-check2 text-success me-1"></i>Incoterms 2020 Berth Allocation</span>
-                            </div>
+                        <!-- Hidden live feedback span to satisfy JS without visual clutter -->
+                        <div id="channelLiveFeedback" class="d-none">
+                            <span id="channelLiveText"></span>
                         </div>
 
                         <!-- Order Alert message container -->
@@ -4407,10 +4343,10 @@
 
                         <!-- Form Actions -->
                         <div class="d-flex flex-column flex-sm-row gap-2">
-                            <button type="submit" id="btnSubmitOrder" class="btn btn-sh-primary flex-grow-1 py-2.5 px-3 fw-bold d-flex align-items-center justify-content-center gap-2 text-center" style="font-size: 0.9rem;">
+                            <button type="submit" id="btnSubmitOrder" class="btn btn-sh-primary flex-grow-1 py-2.5 px-3 fw-bold d-flex align-items-center justify-content-center gap-2 text-center" style="font-size: 0.95rem;">
                                 <span class="spinner-border spinner-border-sm d-none" id="orderSubmitSpinner" role="status"></span>
                                 <i class="bi bi-send-fill fs-5 flex-shrink-0" id="orderSubmitIcon"></i>
-                                <span id="orderSubmitText">Transmit Order to BRX Agro Global Trade Desk</span>
+                                <span id="orderSubmitText">Submit Order</span>
                             </button>
                             <button type="button" class="btn btn-sh-outline py-2.5 px-4" data-bs-dismiss="modal">Cancel</button>
                         </div>
@@ -4609,8 +4545,7 @@
                             <i class="bi bi-person-circle"></i>
                         </div>
                         <div>
-                            <h5 class="modal-title fw-bold sh-text-title mb-0" id="agroviaAccountModalLabel" style="font-family: 'Comic Relief', system-ui, sans-serif; font-size: 1.15rem;">My Account</h5>
-                            <small class="text-muted" style="font-size: 0.76rem;">BRX AGRO GLOBAL Institutional Portal</small>
+                            <h5 class="modal-title fw-bold sh-text-title mb-0" id="agroviaAccountModalLabel" style="font-size: 1.15rem;">My Account</h5>
                         </div>
                     </div>
                     <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
@@ -4621,7 +4556,7 @@
                     <!-- User Info Card -->
                     <div class="p-3 rounded-3 mb-3 sh-box-bg" style="border: 1px solid var(--bs-border-color);">
                         <div class="d-flex align-items-center gap-3">
-                            <div class="rounded-circle d-flex align-items-center justify-content-center flex-shrink-0" style="width: 52px; height: 52px; background: rgba(120, 162, 47, 0.18); color: var(--sh-primary); font-size: 1.75rem;">
+                            <div class="rounded-circle d-flex align-items-center justify-content-center flex-shrink-0" style="width: 48px; height: 48px; background: rgba(120, 162, 47, 0.18); color: var(--sh-primary); font-size: 1.6rem;">
                                 <i class="bi bi-person-check-fill"></i>
                             </div>
                             <div class="min-w-0 flex-grow-1">
@@ -4629,12 +4564,12 @@
                                 <div class="text-muted small text-truncate">{{ auth()->user()->email }}</div>
                                 <div class="mt-1">
                                     @if(auth()->user()->isAdmin())
-                                        <span class="badge bg-warning text-dark px-2 py-1 small fw-bold">
-                                            <i class="bi bi-shield-check me-1"></i>Administrator
+                                        <span class="badge bg-warning text-dark px-2 py-0.5 small fw-bold">
+                                            Administrator
                                         </span>
                                     @else
-                                        <span class="badge bg-success px-2 py-1 small fw-bold">
-                                            <i class="bi bi-patch-check-fill me-1"></i>Verified Commodity Buyer
+                                        <span class="badge bg-success px-2 py-0.5 small fw-bold">
+                                            Verified Commodity Buyer
                                         </span>
                                     @endif
                                 </div>
@@ -4645,84 +4580,64 @@
                     <!-- Admin Direct Access (If Admin) -->
                     @if(auth()->user()->isAdmin())
                         <div class="mb-3">
-                            <div class="small fw-bold text-uppercase text-muted mb-2" style="letter-spacing: 0.5px;">Administration Desk</div>
+                            <div class="small fw-bold text-uppercase text-muted mb-2" style="letter-spacing: 0.5px;">Admin Controls</div>
                             <div class="d-grid gap-2">
-                                <a href="{{ route('admin.dashboard') }}" class="btn btn-warning w-100 py-2.5 fw-bold d-flex align-items-center justify-content-center gap-2">
-                                    <i class="bi bi-speedometer2 fs-5"></i> Open Admin Dashboard
+                                <a href="{{ route('admin.dashboard') }}" class="btn btn-warning w-100 py-2 fw-bold d-flex align-items-center justify-content-center gap-2">
+                                    <i class="bi bi-speedometer2"></i> Dashboard
                                 </a>
-                                <a href="{{ route('admin.hero-slides.index') }}" class="btn btn-outline-success w-100 py-2 small fw-semibold d-flex align-items-center justify-content-center gap-2">
-                                    <i class="bi bi-images"></i> Edit Hero Section &amp; Text
+                                <a href="{{ route('admin.products.index') }}" class="btn btn-outline-secondary w-100 py-1.5 small d-flex align-items-center justify-content-center gap-2">
+                                    <i class="bi bi-box-seam"></i> Products
                                 </a>
-                                <a href="{{ route('admin.products.index') }}" class="btn btn-outline-secondary w-100 py-2 small d-flex align-items-center justify-content-center gap-2">
-                                    <i class="bi bi-box-seam"></i> Manage Products
-                                </a>
-                                <a href="{{ route('admin.inquiries.index') }}" class="btn btn-outline-secondary w-100 py-2 small d-flex align-items-center justify-content-center gap-2">
-                                    <i class="bi bi-envelope"></i> Trade Inquiries
+                                <a href="{{ route('admin.inquiries.index') }}" class="btn btn-outline-secondary w-100 py-1.5 small d-flex align-items-center justify-content-center gap-2">
+                                    <i class="bi bi-envelope"></i> Inquiries
                                 </a>
                             </div>
                         </div>
                         <hr class="border-secondary border-opacity-25 my-3">
                     @endif
 
-                    <!-- Quick Trade Actions -->
+                    <!-- Quick Actions -->
                     <div class="mb-3">
-                        <div class="small fw-bold text-uppercase text-muted mb-2" style="letter-spacing: 0.5px;">Trade Desk Actions</div>
+                        <div class="small fw-bold text-uppercase text-muted mb-2" style="letter-spacing: 0.5px;">Actions</div>
                         <div class="d-grid gap-2">
-                            <button type="button" class="btn btn-outline-primary py-2.5 fw-semibold d-flex align-items-center justify-content-center gap-2" onclick="openTradeDeskInbox('Hello BRX Agro Global, I am a registered buyer requesting commodity quotation.')">
-                                <i class="bi bi-inbox-fill fs-5 text-success"></i> Open Trade Desk Inbox &amp; Messages
+                            <button type="button" class="btn btn-outline-primary py-2 fw-semibold d-flex align-items-center justify-content-center gap-2" onclick="openTradeDeskInbox()">
+                                <i class="bi bi-inbox-fill text-success"></i> Trade Desk Inbox
                             </button>
-                            <a href="mailto:brxagroglobal@gmail.com?subject=Commercial%20Inquiry%20%E2%80%94%20{{ urlencode(auth()->user()->name) }}&body=Hello%20BRX%20Agro%20Global%20Trade%20Desk%2C%0A%0AMy%20registered%20buyer%20account%20is%20{{ urlencode(auth()->user()->email) }}.%0A%0APlease%20provide%20official%20FOB%2FCIF%20pricing%20and%20SGS%20specifications%20for%3A%0A-%20Target%20Commodity%3A%20%0A-%20Volume%20(MT)%3A%20%0A-%20Destination%20Port%3A%20%0A%0AThank%20you%2C%0A{{ urlencode(auth()->user()->name) }}" class="btn btn-outline-secondary py-2 fw-semibold d-flex align-items-center justify-content-center gap-2" title="Compose email directly on your device">
-                                <i class="bi bi-envelope-arrow-up-fill fs-5 text-primary"></i> Compose Email on Device
-                            </a>
                             <a href="#rfq-desk" data-bs-dismiss="modal" class="btn btn-sh-primary py-2 fw-bold d-flex align-items-center justify-content-center gap-2">
-                                <i class="bi bi-file-earmark-text fs-5"></i> Submit Commodity RFQ (500+ MT)
+                                <i class="bi bi-file-earmark-text"></i> Submit RFQ
                             </a>
-                            <button type="button" class="btn btn-outline-success py-2 fw-semibold d-flex align-items-center justify-content-center gap-2" onclick="closeAccountModalAndOpenCart()">
-                                <i class="bi bi-basket3 fs-5"></i> View Commodity Sample Cart
-                            </button>
                         </div>
                     </div>
 
-                    <!-- My Registered Inquiries & Messages in Account Box -->
-                    @if(isset($userInquiries) && $userInquiries->isNotEmpty())
+                    <!-- My Registered Orders -->
+                    @if(isset($userOrders) && $userOrders->isNotEmpty())
                         <div class="mb-3">
-                            <div class="d-flex justify-content-between align-items-center mb-2">
-                                <span class="small fw-bold text-uppercase text-muted" style="letter-spacing: 0.5px;">My Desk Inquiries ({{ $userInquiries->count() }})</span>
-                                <button type="button" class="btn btn-link btn-sm p-0 text-success text-decoration-none fw-semibold" onclick="openTradeDeskInbox()">New Message</button>
-                            </div>
-                            <div class="list-group list-group-flush rounded-3 border" style="max-height: 190px; overflow-y: auto;">
-                                @foreach($userInquiries as $inq)
-                                    <div class="list-group-item p-2.5 small" style="background: var(--sh-surface);">
-                                        <div class="d-flex justify-content-between align-items-center mb-1">
-                                            <strong class="text-truncate me-2" style="max-width: 180px;">{{ $inq->subject ?: 'Trade Inquiry' }}</strong>
-                                            <span class="badge {{ $inq->status === 'resolved' ? 'bg-success' : ($inq->status === 'in_progress' ? 'bg-primary' : 'bg-secondary') }} rounded-pill" style="font-size: 0.65rem;">
-                                                {{ ucfirst($inq->status) }}
-                                            </span>
+                            <div class="small fw-bold text-uppercase text-muted mb-2" style="letter-spacing: 0.5px;">Orders ({{ $userOrders->count() }})</div>
+                            <div class="list-group list-group-flush rounded-3 border" style="max-height: 160px; overflow-y: auto;">
+                                @foreach($userOrders as $ord)
+                                    <div class="list-group-item p-2.5 small d-flex justify-content-between align-items-center" style="background: var(--sh-surface);">
+                                        <div>
+                                            <strong class="text-success">{{ $ord->order_number }}</strong>
+                                            <div class="text-muted" style="font-size: 0.72rem;">{{ $ord->created_at->format('M d, Y') }}</div>
                                         </div>
-                                        <div class="text-muted d-flex justify-content-between align-items-center" style="font-size: 0.72rem;">
-                                            <span>{{ $inq->created_at->format('M d, H:i') }}</span>
-                                            <a href="javascript:void(0)" onclick="openTradeDeskInbox(); $('#inboxMessagesTabBtn').tab('show');" class="text-success text-decoration-none fw-semibold">View in Desk Inbox</a>
+                                        <div class="text-end">
+                                            <span class="badge bg-warning text-dark rounded-pill mb-1" style="font-size: 0.65rem;">{{ ucfirst($ord->status) }}</span>
+                                            <div class="fw-semibold" style="font-size: 0.78rem;">{{ $ord->total_amount > 0 ? '$'.number_format($ord->total_amount, 2) : 'Quote' }}</div>
                                         </div>
                                     </div>
                                 @endforeach
                             </div>
                         </div>
-                    @endif
-
-                    @if(isset($userOrders) && $userOrders->isNotEmpty())
+                    @elseif(isset($userInquiries) && $userInquiries->isNotEmpty())
                         <div class="mb-3">
-                            <div class="small fw-bold text-uppercase text-muted mb-2" style="letter-spacing: 0.5px;">My Registered Orders ({{ $userOrders->count() }})</div>
+                            <div class="small fw-bold text-uppercase text-muted mb-2" style="letter-spacing: 0.5px;">Inquiries ({{ $userInquiries->count() }})</div>
                             <div class="list-group list-group-flush rounded-3 border" style="max-height: 160px; overflow-y: auto;">
-                                @foreach($userOrders as $ord)
-                                    <div class="list-group-item p-2.5 small" style="background: var(--sh-surface);">
-                                        <div class="d-flex justify-content-between align-items-center">
-                                            <span class="fw-bold text-success">{{ $ord->order_number }}</span>
-                                            <span class="badge bg-warning text-dark rounded-pill" style="font-size: 0.65rem;">{{ ucfirst($ord->status) }}</span>
-                                        </div>
-                                        <div class="text-muted d-flex justify-content-between" style="font-size: 0.72rem;">
-                                            <span>{{ $ord->created_at->format('M d, Y') }}</span>
-                                            <span>{{ $ord->total_amount > 0 ? '$'.number_format($ord->total_amount, 2) : 'Direct Wholesale RFQ' }}</span>
-                                        </div>
+                                @foreach($userInquiries as $inq)
+                                    <div class="list-group-item p-2.5 small d-flex justify-content-between align-items-center" style="background: var(--sh-surface);">
+                                        <strong class="text-truncate me-2" style="max-width: 180px;">{{ $inq->subject ?: 'Trade Inquiry' }}</strong>
+                                        <span class="badge {{ $inq->status === 'resolved' ? 'bg-success' : 'bg-secondary' }} rounded-pill" style="font-size: 0.65rem;">
+                                            {{ ucfirst($inq->status) }}
+                                        </span>
                                     </div>
                                 @endforeach
                             </div>
@@ -4730,39 +4645,21 @@
                     @endif
 
                     <!-- Active Session & Device Security Section -->
-                    <div class="mb-3">
-                        <div class="d-flex justify-content-between align-items-center mb-2">
-                            <span class="small fw-bold text-uppercase text-muted" style="letter-spacing: 0.5px;">Session &amp; Device Security</span>
-                            <span class="badge bg-success-subtle text-success border border-success-subtle rounded-pill px-2 py-0.5" style="font-size: 0.65rem;">
-                                <i class="bi bi-shield-check me-1"></i>Encrypted AES-256
-                            </span>
-                        </div>
-                        <div class="p-2.5 rounded-3 sh-box-bg mb-2" style="border: 1px solid var(--bs-border-color); font-size: 0.8rem;">
-                            <div class="d-flex align-items-center justify-content-between mb-1.5">
-                                <div class="d-flex align-items-center gap-2">
-                                    <i class="bi bi-laptop text-success fs-5"></i>
-                                    <div>
-                                        <strong class="d-block sh-text-title">Active Browser Session</strong>
-                                        <small class="text-muted">HttpOnly Cookie &bull; AuthenticateSession Guard Active</small>
-                                    </div>
-                                </div>
-                                <span class="badge bg-success rounded-pill px-2 py-0.5" style="font-size: 0.65rem;">This Device</span>
+                    <div class="p-2.5 rounded-3 sh-box-bg mb-3" style="border: 1px solid var(--bs-border-color); font-size: 0.82rem;">
+                        <div class="d-flex align-items-center justify-content-between">
+                            <div class="d-flex align-items-center gap-2">
+                                <i class="bi bi-laptop text-success fs-5"></i>
+                                <span class="fw-semibold">Current Device Active</span>
                             </div>
-                            <button type="button" class="btn btn-sm btn-outline-danger w-100 mt-2 fw-semibold d-flex align-items-center justify-content-center gap-1.5" onclick="promptLogoutOtherSessions()">
-                                <i class="bi bi-box-arrow-right"></i> Log Out All Other Devices
+                            <button type="button" class="btn btn-sm btn-outline-danger" onclick="promptLogoutOtherSessions()">
+                                Sign Out Others
                             </button>
                         </div>
                     </div>
 
-                    <!-- Incoterms & Origination Info Strip -->
-                    <div class="p-2.5 rounded-3 mb-3 small d-flex align-items-center gap-2" style="background: rgba(120, 162, 47, 0.08); border: 1px solid rgba(120, 162, 47, 0.22); font-size: 0.8rem;">
-                        <i class="bi bi-shield-lock-fill text-success fs-5 flex-shrink-0"></i>
-                        <span>All quotations &amp; contracts executed under Incoterms 2020 (CIF/FOB Santos) with official MAPA phytosanitary clearance.</span>
-                    </div>
-
-                    <!-- Sign Out Button (Opens Modal) -->
+                    <!-- Sign Out Button -->
                     <button type="button" class="btn btn-outline-danger w-100 py-2 fw-bold d-flex align-items-center justify-content-center gap-2" data-bs-toggle="modal" data-bs-target="#universalLogoutModal">
-                        <i class="bi bi-box-arrow-right fs-5"></i> Sign Out / Logout
+                        <i class="bi bi-box-arrow-right fs-5"></i> Sign Out
                     </button>
                 </div>
             </div>
@@ -4776,12 +4673,12 @@
                 <div class="modal-header border-bottom border-secondary border-opacity-25 py-2.5 px-3">
                     <div class="d-flex align-items-center gap-2">
                         <i class="bi bi-clock-history text-warning fs-5"></i>
-                        <h6 class="modal-title fw-bold sh-text-title mb-0" style="font-size: 0.95rem;">Session Expiring Soon</h6>
+                        <h6 class="modal-title fw-bold sh-text-title mb-0" style="font-size: 0.95rem;">Session Expiring</h6>
                     </div>
                 </div>
                 <div class="modal-body p-3 text-center">
-                    <p class="small text-muted mb-3" style="line-height: 1.5; font-size: 0.8rem;">
-                        For institutional trade security, your session will expire soon due to inactivity. Would you like to stay signed in?
+                    <p class="small text-muted mb-3">
+                        Your session will expire soon due to inactivity. Stay signed in?
                     </p>
                     <div class="d-flex gap-2">
                         <button type="button" class="btn btn-sh-primary flex-grow-1 py-1.5 fw-bold small" onclick="extendUserSession()">
@@ -5033,6 +4930,7 @@
                     var current = root.getAttribute('data-theme') || 'dark';
                     var next = current === 'light' ? 'dark' : 'light';
                     root.setAttribute('data-theme', next);
+                    root.setAttribute('data-bs-theme', next);
                     try { localStorage.setItem('sh-theme', next); } catch (e) {}
                     updateThemeIcons();
                 });
@@ -5121,6 +5019,23 @@
             }
             window.triggerToast = triggerToast;
 
+            // Immediate Login or Action Feedback Display
+            try {
+                var pendingLoginMsg = sessionStorage.getItem('sh_login_toast');
+                if (pendingLoginMsg) {
+                    sessionStorage.removeItem('sh_login_toast');
+                    setTimeout(function() {
+                        triggerToast(pendingLoginMsg, 0, 'Welcome Back', 'success');
+                    }, 350);
+                }
+            } catch (e) {}
+
+            @if(session('toast_success'))
+                setTimeout(function() {
+                    triggerToast("{{ session('toast_success') }}", 0, 'Welcome Back', 'success');
+                }, 350);
+            @endif
+
             // Universal In-Frame Confirmation Helper (Replaces window.confirm)
             window.showUniversalConfirm = function(options) {
                 var modalEl = document.getElementById('universalConfirmModal');
@@ -5163,6 +5078,10 @@
                         body.scrollLeft = 0;
                     }
                 }
+                var scrollbarWidth = window.innerWidth - document.documentElement.clientWidth;
+                if (scrollbarWidth > 0) {
+                    document.body.style.paddingRight = scrollbarWidth + 'px';
+                }
                 document.body.style.overflow = 'hidden';
             }
             window.openCartDrawer = openCartDrawer;
@@ -5173,6 +5092,7 @@
                 if (backdrop) backdrop.classList.remove('show');
                 if (drawer) drawer.classList.remove('show');
                 document.body.style.overflow = '';
+                document.body.style.paddingRight = '';
             }
             window.closeCartDrawer = closeCartDrawer;
 
@@ -5217,12 +5137,6 @@
                                         <i class="bi bi-trash3"></i>
                                     </button>
                                 </div>
-                                <div class="d-flex align-items-center gap-1 my-1 flex-wrap">
-                                    <span class="badge" style="background: rgba(120, 162, 47, 0.15); color: var(--sh-primary); font-size: 0.68rem; padding: 2px 6px;">
-                                        ${item.origin || 'Brazil'}
-                                    </span>
-                                    <span class="text-muted" style="font-size: 0.72rem;">· SGS Assayed</span>
-                                </div>
                                 <div class="d-flex justify-content-between align-items-center mt-2 flex-wrap gap-2">
                                     <div class="sh-cart-qty-ctrl">
                                         <button type="button" class="sh-cart-qty-btn" onclick="changeItemQty(${index}, -1)" title="Decrease">-</button>
@@ -5231,7 +5145,6 @@
                                     </div>
                                     <div class="text-end ms-auto flex-shrink-0" style="min-width: 0;">
                                         ${priceBadge}
-                                        <small class="text-muted d-block" style="font-size: 0.68rem; white-space: nowrap;">FOB / CIF IncoTerms</small>
                                     </div>
                                 </div>
                             </div>
@@ -5326,6 +5239,9 @@
             $(document).on('click', '.btn-add-cart', function (e) {
                 e.preventDefault();
                 var $btn = $(this);
+                if ($btn.hasClass('btn-added')) {
+                    return;
+                }
                 var origHtml = $btn.html();
                 var prodName = $btn.attr('data-name') || 'Agricultural Commodity';
                 var prodUnit = $btn.attr('data-unit') || 'MT';
@@ -5557,7 +5473,7 @@
                         <div class="d-flex justify-content-between align-items-center py-2 border-bottom border-secondary border-opacity-10 gap-2">
                             <div style="min-width: 0; flex: 1 1 auto;">
                                 <strong class="sh-text-title d-block" style="word-break: break-word;">${item.name}</strong>
-                                <span class="text-muted small">${qty} ${item.unit || 'MT / Lot(s)'} · ${item.origin || 'Brazil'} Origin</span>
+                                <span class="text-muted small">${qty} ${item.unit || 'MT'}</span>
                             </div>
                             ${priceTag}
                         </div>
@@ -5566,9 +5482,9 @@
 
                 $('#checkoutItemCountBadge').text(lotCount + (lotCount === 1 ? ' item' : ' items'));
                 if (checkoutTotal > 0) {
-                    $('#checkoutTotalVal').text('$' + checkoutTotal.toLocaleString('en-US', {minimumFractionDigits: 2, maximumFractionDigits: 2}) + ' (' + lotCount + ' MT)');
+                    $('#checkoutTotalVal').text('$' + checkoutTotal.toLocaleString('en-US', {minimumFractionDigits: 2, maximumFractionDigits: 2}));
                 } else {
-                    $('#checkoutTotalVal').text('Direct Wholesale IncoTerms 2020');
+                    $('#checkoutTotalVal').text('Wholesale Quote');
                 }
                 $('#checkoutAlertBox').addClass('d-none');
 
@@ -5626,7 +5542,7 @@
                 $btn.prop('disabled', true);
                 $spinner.removeClass('d-none');
                 $icon.addClass('d-none');
-                $text.text('Transmitting Order to BRX Agro Global Devices...');
+                $text.text('Submitting Order...');
 
                 var formData = {
                     customer_name: $('input[name="customer_name"]').val(),
@@ -5683,7 +5599,7 @@
                     $btn.prop('disabled', false);
                     $spinner.addClass('d-none');
                     $icon.removeClass('d-none');
-                    $text.text('Transmit Order to BRX Agro Global Trade Desk');
+                    $text.text('Submit Order');
                     triggerToast('Order Queued Locally (Offline Mode)', 0, 'Auto-syncs on reconnection');
                     return;
                 }
@@ -5754,8 +5670,8 @@
                             $btn.prop('disabled', false);
                             $spinner.addClass('d-none');
                             $icon.removeClass('d-none');
-                            $text.text('Transmit Order to BRX Agro Global Trade Desk');
-                            triggerToast('Order ' + res.order_number + ' Transmitted!', 0);
+                            $text.text('Submit Order');
+                            triggerToast('Order ' + res.order_number + ' Placed!', 0);
                         }, 2500);
                     },
                     error: function (xhr) {
@@ -5776,7 +5692,7 @@
                         $btn.prop('disabled', false);
                         $spinner.addClass('d-none');
                         $icon.removeClass('d-none');
-                        $text.text('Transmit Order to BRX Agro Global Trade Desk');
+                        $text.text('Submit Order');
                     }
                 });
             });
@@ -6287,6 +6203,40 @@
             }
             $('#inboxCommoditySelect, #inboxMessageText').on('input change keyup', syncDeviceMailto);
 
+            function fallbackCopyToClipboard(text) {
+                var ta = document.createElement('textarea');
+                ta.value = text;
+                ta.setAttribute('readonly', '');
+                ta.style.position = 'fixed';
+                ta.style.left = '-9999px';
+                document.body.appendChild(ta);
+                ta.select();
+                try { document.execCommand('copy'); } catch (e) {}
+                document.body.removeChild(ta);
+            }
+
+            function copyToClipboard(text) {
+                if (navigator.clipboard && window.isSecureContext) {
+                    navigator.clipboard.writeText(text).catch(function () {
+                        fallbackCopyToClipboard(text);
+                    });
+                    return;
+                }
+                fallbackCopyToClipboard(text);
+            }
+
+            window.copyWeChatId = function () {
+                var wechatId = @json(config('services.social.wechat_id', 'BRX AGRO GLOBAL'));
+                copyToClipboard(wechatId);
+                triggerToast('WeChat ID Copied!', 0, wechatId + ' — Paste in WeChat to connect', 'success');
+            };
+
+            window.handleEmailContactClick = function () {
+                var email = @json(config('services.company.trade_desk_email', 'brxagroglobal@gmail.com'));
+                copyToClipboard(email);
+                triggerToast('Email Ready', 0, email + ' copied to clipboard', 'info');
+            };
+
             window.openTradeDeskInbox = function (prefillMsg) {
                 var accEl = document.getElementById('agroviaAccountModal');
                 if (accEl) {
@@ -6431,41 +6381,34 @@
                 }
             }
 
-            // Product Card "Add to Cart" buttons (.sh-card-cart-btn) bounce-on-scroll animation
-            var cartButtons = document.querySelectorAll('.sh-card-cart-btn');
-            if (cartButtons.length) {
-                cartButtons.forEach(function (btn) {
-                    btn.classList.add('has-scroll-anim');
-                });
-
-                if ('IntersectionObserver' in window) {
-                    var cartBtnObserver = new IntersectionObserver(function (entries) {
-                        entries.forEach(function (entry) {
-                            if (entry.isIntersecting) {
-                                entry.target.classList.add('is-visible');
-                            } else {
-                                entry.target.classList.remove('is-visible');
-                            }
-                        });
-                    }, { threshold: 0.15 });
-
-                    cartButtons.forEach(function (btn) {
-                        cartBtnObserver.observe(btn);
-                    });
-                } else {
-                    cartButtons.forEach(function (btn) {
-                        btn.classList.add('is-visible');
-                    });
-                }
-            }
-
         })();
 
-        // Register PWA Service Worker for App Installation & Offline Caching
+        // Register PWA Service Worker for Offline Functionality & Speed
         if ('serviceWorker' in navigator) {
-            window.addEventListener('load', function () {
-                navigator.serviceWorker.register('/sw.js').catch(function () {});
-            });
+            var host = window.location.hostname;
+            var isSupportedHost = host.indexOf('brxagroglobal-exports.online') !== -1 ||
+                                  host === 'localhost' ||
+                                  host === '127.0.0.1';
+
+            if (isSupportedHost) {
+                var doRegisterSW = function () {
+                    navigator.serviceWorker.register('/sw.js', { scope: '/' })
+                        .catch(function (err) {
+                            console.warn('[PWA] SW register notice:', err);
+                        });
+                };
+                if (document.readyState === 'complete') {
+                    doRegisterSW();
+                } else {
+                    window.addEventListener('load', doRegisterSW);
+                }
+            } else {
+                navigator.serviceWorker.getRegistrations().then(function (registrations) {
+                    for (var i = 0; i < registrations.length; i++) {
+                        registrations[i].unregister();
+                    }
+                }).catch(function () {});
+            }
         }
 
         // Automatic Offline Queue Sync
@@ -6571,7 +6514,7 @@
                         var modalInst = bootstrap.Modal.getInstance(modalEl);
                         if (modalInst) modalInst.hide();
                     }
-                    triggerToast('Session Extended', 0, 'Active security token refreshed');
+                    triggerToast('Signed In', 0, 'Your sign-in remains active');
                 }
             });
         };
@@ -6579,60 +6522,52 @@
         window.promptLogoutOtherSessions = function () {
             var modalEl = document.getElementById('universalPromptModal');
             if (!modalEl || !window.bootstrap) return;
-            var input = document.getElementById('uPromptInput');
             var feedback = document.getElementById('uPromptFeedback');
             var submitBtn = document.getElementById('uPromptSubmitBtn');
-            input.value = '';
-            feedback.style.display = 'none';
-            feedback.className = 'small fw-semibold mt-2';
+            if (feedback) feedback.style.display = 'none';
             submitBtn.disabled = false;
-            submitBtn.innerHTML = '<i class="bi bi-box-arrow-right me-1"></i> Confirm &amp; Sign Out Other Devices';
+            submitBtn.innerHTML = '<i class="bi bi-box-arrow-right me-1"></i> Yes, Sign Out';
             var modal = bootstrap.Modal.getInstance(modalEl) || new bootstrap.Modal(modalEl);
 
             var newSubmitBtn = submitBtn.cloneNode(true);
             submitBtn.parentNode.replaceChild(newSubmitBtn, submitBtn);
             newSubmitBtn.addEventListener('click', function () {
-                var pwd = input.value.trim();
-                if (!pwd) {
-                    feedback.style.display = 'block';
-                    feedback.className = 'small fw-semibold mt-2 text-danger';
-                    feedback.innerHTML = '<i class="bi bi-exclamation-circle-fill me-1"></i> Please enter your account password.';
-                    input.focus();
-                    return;
-                }
                 newSubmitBtn.disabled = true;
-                newSubmitBtn.innerHTML = '<span class="spinner-border spinner-border-sm me-1" role="status"></span> Terminating Sessions...';
-                feedback.style.display = 'none';
+                newSubmitBtn.innerHTML = '<span class="spinner-border spinner-border-sm me-1" role="status"></span> Signing out other devices...';
+                if (feedback) feedback.style.display = 'none';
 
                 var csrfToken = $('meta[name="csrf-token"]').attr('content') || '';
                 $.ajax({
                     url: '{{ route("session.logout-other-devices") }}',
                     type: 'POST',
-                    data: { password: pwd },
                     headers: { 'X-CSRF-TOKEN': csrfToken, 'Accept': 'application/json' },
                     success: function (res) {
                         modal.hide();
-                        triggerToast(res.message || 'All other devices logged out successfully.', 0, 'Security Guard Active', 'success');
+                        triggerToast(res.message || 'All other devices have been signed out successfully.', 0, 'Account Protected', 'success');
+                        if (typeof window.fetchActiveSessions === 'function') {
+                            window.fetchActiveSessions();
+                        }
                     },
                     error: function (xhr) {
                         newSubmitBtn.disabled = false;
-                        newSubmitBtn.innerHTML = '<i class="bi bi-box-arrow-right me-1"></i> Confirm &amp; Sign Out Other Devices';
-                        var msg = (xhr.responseJSON && xhr.responseJSON.message) ? xhr.responseJSON.message : 'Invalid password. Unable to log out other devices.';
-                        feedback.style.display = 'block';
-                        feedback.className = 'small fw-semibold mt-2 text-danger';
-                        feedback.innerHTML = '<i class="bi bi-exclamation-triangle-fill me-1"></i> ' + msg;
-                        triggerToast(msg, 0, 'Authorization Failed', 'danger');
+                        newSubmitBtn.innerHTML = '<i class="bi bi-box-arrow-right me-1"></i> Yes, Sign Out';
+                        var msg = (xhr.responseJSON && xhr.responseJSON.message) ? xhr.responseJSON.message : 'Unable to sign out other devices at this time.';
+                        if (feedback) {
+                            feedback.style.display = 'block';
+                            feedback.className = 'small fw-semibold mt-2 text-danger';
+                            feedback.innerHTML = '<i class="bi bi-exclamation-triangle-fill me-1"></i> ' + msg;
+                        }
+                        triggerToast(msg, 0, 'Error', 'danger');
                     }
                 });
             });
             modal.show();
-            setTimeout(function() { input.focus(); }, 400);
         };
 
         // Global 419 Session Expiry Interceptor
         $(document).ajaxError(function (event, jqXHR, ajaxSettings, thrownError) {
             if (jqXHR.status === 419) {
-                triggerToast('Session Expired', 0, 'Please refresh or sign in again');
+                triggerToast('Sign-in Timed Out', 0, 'Please refresh the page or sign in again');
             }
         });
     </script>
