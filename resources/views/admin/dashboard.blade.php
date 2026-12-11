@@ -226,6 +226,51 @@
     </div>
 </div>
 
+<!-- Google Analytics 4 (GA4) Status & Integration Card -->
+@php
+    $gaId = trim((string) config('services.analytics.measurement_id'));
+    $gaOn = (bool) config('services.analytics.enabled', true);
+@endphp
+<div class="card admin-card mb-4 border-0 shadow-sm">
+    <div class="card-body p-4">
+        <div class="d-flex align-items-center justify-content-between flex-wrap gap-3">
+            <div class="d-flex align-items-center gap-3">
+                <div class="rounded-circle p-2 bg-warning text-dark d-flex align-items-center justify-content-center shadow-sm" style="width: 48px; height: 48px;">
+                    <i class="bi bi-bar-chart-line-fill fs-4"></i>
+                </div>
+                <div>
+                    <h5 class="fw-bold mb-1 text-dark">Google Analytics 4 (GA4)</h5>
+                    <div class="small text-muted d-flex flex-wrap align-items-center gap-3">
+                        <span>
+                            <strong>Status:</strong>
+                            @if($gaOn && $gaId !== '')
+                                <span class="badge bg-success text-white px-2 py-0.5"><i class="bi bi-check-circle-fill me-1"></i>Connected</span>
+                            @elseif(!$gaOn)
+                                <span class="badge bg-secondary text-white px-2 py-0.5">Disabled</span>
+                            @else
+                                <span class="badge bg-warning text-dark px-2 py-0.5"><i class="bi bi-exclamation-circle-fill me-1"></i>Awaiting Measurement ID</span>
+                            @endif
+                        </span>
+                        <span>
+                            <strong>Measurement ID:</strong>
+                            <code class="bg-light px-2 py-0.5 rounded border text-dark">{{ $gaId !== '' ? $gaId : 'Set GOOGLE_ANALYTICS_MEASUREMENT_ID' }}</code>
+                        </span>
+                        <span>
+                            <strong>Consent Mode v2:</strong>
+                            <span class="text-success fw-semibold"><i class="bi bi-shield-check me-1"></i>Synced with Cookie Banner</span>
+                        </span>
+                    </div>
+                </div>
+            </div>
+            <div class="d-flex align-items-center gap-2">
+                <a href="https://analytics.google.com/" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-matro rounded-pill px-3 shadow-sm">
+                    <i class="bi bi-graph-up-arrow me-1"></i>Open Google Analytics
+                </a>
+            </div>
+        </div>
+    </div>
+</div>
+
 <!-- Google AdSense Monetization Status & Setup Card -->
 <div class="card admin-card mb-4 border-0 shadow-sm" style="background: linear-gradient(135deg, #f8fafc 0%, #e2e8f0 100%);">
     <div class="card-body p-4">

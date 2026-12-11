@@ -38,7 +38,7 @@ return [
     'google' => [
         'client_id' => env('GOOGLE_CLIENT_ID'),
         'client_secret' => env('GOOGLE_CLIENT_SECRET'),
-        'redirect' => env('GOOGLE_REDIRECT_URI', env('APP_URL', 'http://localhost') . '/auth/google/callback'),
+        'redirect' => env('GOOGLE_REDIRECT_URI', env('APP_URL', 'http://localhost').'/auth/google/callback'),
         'site_verification' => env('GOOGLE_SITE_VERIFICATION', '3cxhqQ5SqG9YYE-tJcZo9FSWTRymvtjtsf038n0zXQk'),
     ],
 
@@ -69,6 +69,11 @@ return [
         'slot_top' => env('GOOGLE_ADSENSE_SLOT_TOP'),
         'slot_mid' => env('GOOGLE_ADSENSE_SLOT_MID'),
         'slot_footer' => env('GOOGLE_ADSENSE_SLOT_FOOTER'),
+    ],
+
+    'analytics' => [
+        'measurement_id' => env('GOOGLE_ANALYTICS_MEASUREMENT_ID'),
+        'enabled' => env('GOOGLE_ANALYTICS_ENABLED', true),
     ],
 
     'social' => [

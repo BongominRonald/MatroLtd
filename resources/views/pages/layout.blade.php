@@ -8,6 +8,7 @@
     <meta name="robots" content="@yield('robots', 'index, follow')">
     <link rel="canonical" href="@yield('canonical', url()->current())">
     <meta name="google-adsense-account" content="{{ config('services.adsense.client_id', 'ca-pub-2252067205687343') }}">
+    @include('partials.google-analytics')
     @if(config('services.adsense.enabled', true) && !empty(config('services.adsense.client_id')))
         <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client={{ config('services.adsense.client_id', 'ca-pub-2252067205687343') }}" crossorigin="anonymous"></script>
     @endif

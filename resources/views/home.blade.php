@@ -20,6 +20,7 @@
     @if(!empty(config('services.google.site_verification')))
         <meta name="google-site-verification" content="{{ config('services.google.site_verification') }}">
     @endif
+    @include('partials.google-analytics')
     <link rel="canonical" href="{{ ($initialMode ?? 'login') === 'register' ? route('register') : route('login') }}">
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="BRX AGRO GLOBAL IMPORTAÇÃO E EXPORTAÇÃO LTDA">

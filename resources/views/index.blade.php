@@ -190,6 +190,7 @@
 
     <!-- Google AdSense Account Verification Meta Tag & Script -->
     <meta name="google-adsense-account" content="{{ config('services.adsense.client_id', 'ca-pub-2252067205687343') }}">
+    @include('partials.google-analytics')
     @if(config('services.adsense.enabled', true) && !empty(config('services.adsense.client_id')))
         <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client={{ config('services.adsense.client_id') }}"
              crossorigin="anonymous"></script>
@@ -5943,6 +5944,12 @@
                     },
                     success: function (res) {
                         var ref = res.reference || ('AGRO-INQ-' + Math.random().toString(36).substring(2, 8).toUpperCase());
+                        if (typeof window.gtag === 'function') {
+                            window.gtag('event', 'generate_lead', {
+                                event_category: 'rfq',
+                                event_label: ($('#rfq_buyer_detail').val() || 'Commodity RFQ')
+                            });
+                        }
                         $('#rfqAlert').removeClass('d-none alert-danger').addClass('alert alert-success').html(
                             '<strong>Inquiry Received!</strong> Reference Code: <code>' + ref + '</code>. Our São Paulo trade desk will contact your company within 4 business hours.'
                         );
@@ -6001,6 +6008,9 @@
                 e.preventDefault();
                 var q = $('#quickSearchInput').val();
                 applyQuickSearch(q);
+                if (q && q.trim() && typeof window.gtag === 'function') {
+                    window.gtag('event', 'search', { search_term: q.trim() });
+                }
                 var prodSec = document.getElementById('products');
                 if (prodSec) {
                     prodSec.scrollIntoView({ behavior: 'smooth' });
