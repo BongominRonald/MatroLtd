@@ -20,6 +20,7 @@ return [
 
     'resend' => [
         'key' => env('RESEND_API_KEY'),
+        'from' => env('RESEND_FROM_EMAIL', 'onboarding@resend.dev'),
     ],
 
     'ses' => [
@@ -61,6 +62,7 @@ return [
         'disable_trade_desk_dispatch' => env('DISABLE_TRADE_DESK_DISPATCH', false),
         'disable_live_dispatch' => env('DISABLE_LIVE_DISPATCH', false),
         'notification_webhook' => env('ORDER_NOTIFICATION_WEBHOOK_URL'),
+        'portal_url' => env('COMPANY_PORTAL_URL', 'https://www.brxagroglobal-exports.online'),
     ],
 
     'adsense' => [

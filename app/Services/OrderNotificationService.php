@@ -25,6 +25,63 @@ class OrderNotificationService
     }
 
     /**
+     * Resolve the public-facing portal URL used in emails and notifications.
+     */
+    public function portalUrl(string $path = ''): string
+    {
+        $base = (string) (config('services.company.portal_url') ?: 'https://www.brxagroglobal-exports.online');
+        $base = rtrim($base, '/');
+
+        if ($base === '' || str_contains($base, 'localhost') || str_contains($base, '127.0.0.1')) {
+            $base = 'https://www.brxagroglobal-exports.online';
+        }
+
+        return $base . ($path !== '' ? '/' . ltrim($path, '/') : '');
+    }
+
+    protected function resendKey(): ?string
+    {
+        $key = config('services.resend.key') ?: env('RESEND_API_KEY');
+        $key = is_string($key) ? trim($key) : '';
+
+        return $key !== '' ? $key : null;
+    }
+
+    protected function sendViaResend(string $recipient, string $subject, string $html): bool
+    {
+        $key = $this->resendKey();
+        if (! $key) {
+            return false;
+        }
+
+        $fromAddress = config('services.resend.from') ?: env('RESEND_FROM_EMAIL', 'onboarding@resend.dev');
+        $fromName = config('mail.from.name', 'BRX AGRO GLOBAL');
+
+        try {
+            $response = Http::timeout(8)
+                ->withToken($key)
+                ->post('https://api.resend.com/emails', [
+                    'from' => "{$fromName} <{$fromAddress}>",
+                    'to' => [$recipient],
+                    'subject' => $subject,
+                    'html' => $html,
+                ]);
+
+            if ($response->successful()) {
+                Log::info("Email dispatched via Resend to {$recipient}.", ['subject' => $subject]);
+
+                return true;
+            }
+
+            Log::warning("Resend dispatch to {$recipient} returned: " . $response->body(), ['subject' => $subject]);
+        } catch (\Throwable $e) {
+            Log::warning('Resend API direct dispatch failed: ' . $e->getMessage(), ['recipient' => $recipient, 'subject' => $subject]);
+        }
+
+        return false;
+    }
+
+    /**
      * Dispatch all notifications for a newly created commodity order.
      * Supports channels: 'whatsapp', 'email', 'both'.
      */
@@ -47,12 +104,23 @@ class OrderNotificationService
         if ($channel === 'email' || $channel === 'both') {
             // Customer Confirmation Mail
             if (! empty($order->customer_email)) {
-                try {
-                    Mail::to($order->customer_email)->send(new OrderConfirmationMail($order));
-                    $results['customer_email'] = true;
-                } catch (\Throwable $e) {
-                    Log::warning('Customer order confirmation email failed: ' . $e->getMessage(), ['order' => $order->order_number]);
+                $customerConfirmationSent = false;
+                if ($this->resendKey()) {
+                    $customerConfirmationSent = $this->sendViaResend(
+                        $order->customer_email,
+                        'BRX AGRO GLOBAL - Order Confirmation #' . $order->order_number,
+                        view('emails.order-confirmation', ['order' => $order, 'items' => $order->items])->render()
+                    );
                 }
+                if (! $customerConfirmationSent) {
+                    try {
+                        Mail::to($order->customer_email)->send(new OrderConfirmationMail($order));
+                        $customerConfirmationSent = true;
+                    } catch (\Throwable $e) {
+                        Log::warning('Customer order confirmation email failed: ' . $e->getMessage(), ['order' => $order->order_number]);
+                    }
+                }
+                $results['customer_email'] = $customerConfirmationSent;
             }
 
             // Company & Trade Desk Alert Mail
@@ -61,42 +129,30 @@ class OrderNotificationService
                 if ($this->isTradeDeskLiveDispatchDisabled()) {
                     Log::info('Company order alert email suppressed to prevent false alerts during test/disabled mode.', ['order' => $order->order_number]);
                 } else {
-                    $emailSent = false;
-                    try {
-                        Mail::to($recipients)->send(new AdminOrderAlertMail($order));
-                        $results['company_emails'] = $recipients;
-                        $emailSent = true;
-                    } catch (\Throwable $e) {
-                        Log::warning('Company order alert email failed via default mailer: ' . $e->getMessage(), ['order' => $order->order_number]);
-                    }
-
-                    // If default mailer is 'log' or failed, check for Resend API direct delivery
-                    $resendKey = config('services.resend.key') ?: env('RESEND_API_KEY');
-                    if (! empty($resendKey) && (! $emailSent || config('mail.default') === 'log')) {
-                        $fromAddress = config('services.resend.from') ?: env('RESEND_FROM_EMAIL', 'onboarding@resend.dev');
-                        $fromName = config('mail.from.name', 'BRX AGRO GLOBAL');
-
+                    // Prefer Resend when configured: Brevo SMTP rewrites all <a href> links
+                    // through sendibt3.com tracking URLs, which can fail with "link unavailable".
+                    $remainingRecipients = $recipients;
+                    $adminAlertSubject = '[TRADE DESK ALERT] New Commodity Order #' . $order->order_number . ' — ' . $order->customer_name;
+                    if ($this->resendKey()) {
+                        $adminAlertHtml = view('emails.admin-order-alert', ['order' => $order, 'items' => $order->items])->render();
+                        $sentViaResend = [];
                         foreach ($recipients as $recipient) {
-                            try {
-                                $resendResponse = Http::timeout(8)
-                                    ->withToken($resendKey)
-                                    ->post('https://api.resend.com/emails', [
-                                        'from' => "{$fromName} <{$fromAddress}>",
-                                        'to' => [$recipient],
-                                        'subject' => '[TRADE DESK ALERT] New Commodity Order #' . $order->order_number . ' — ' . $order->customer_name,
-                                        'html' => view('emails.admin-order-alert', ['order' => $order, 'items' => $order->items])->render(),
-                                    ]);
-                                if ($resendResponse->successful()) {
-                                    $results['company_emails'][] = $recipient;
-                                    Log::info("Company order alert email dispatched via Resend to {$recipient}.", ['order' => $order->order_number]);
-                                } else {
-                                    Log::warning("Resend dispatch to {$recipient} returned: " . $resendResponse->body());
-                                }
-                            } catch (\Throwable $e) {
-                                Log::warning('Resend API direct dispatch failed: ' . $e->getMessage(), ['order' => $order->order_number]);
+                            if ($this->sendViaResend($recipient, $adminAlertSubject, $adminAlertHtml)) {
+                                $sentViaResend[] = $recipient;
                             }
                         }
-                        $results['company_emails'] = array_values(array_unique($results['company_emails']));
+                        $results['company_emails'] = array_values(array_unique($sentViaResend));
+                        $remainingRecipients = array_values(array_diff($recipients, $sentViaResend));
+                    }
+
+                    // Fall back to the default mailer only for recipients Resend did not deliver to.
+                    if (! empty($remainingRecipients)) {
+                        try {
+                            Mail::to($remainingRecipients)->send(new AdminOrderAlertMail($order));
+                            $results['company_emails'] = array_values(array_unique(array_merge($results['company_emails'], $remainingRecipients)));
+                        } catch (\Throwable $e) {
+                            Log::warning('Company order alert email failed via default mailer: ' . $e->getMessage(), ['order' => $order->order_number]);
+                        }
                     }
                 }
             }
@@ -230,7 +286,7 @@ class OrderNotificationService
             . "{$notesText}\n\n"
             . "━━━━━━━━━━━━━━━━━━━━━━\n"
             . "⚡ *Action Required:* Trade Desk Officer to contact buyer to confirm vessel schedule and issue draft contract.\n"
-            . "🌐 *Admin Portal:* " . url('/admin/orders/' . $order->id);
+            . "🌐 *Admin Portal:* " . $this->portalUrl('/admin/orders/' . $order->id);
     }
 
     /**
@@ -439,7 +495,7 @@ class OrderNotificationService
                 'qty' => $item->quantity,
             ])->toArray(),
             'notes' => $order->notes,
-            'admin_url' => url('/admin/orders/' . $order->id),
+            'admin_url' => $this->portalUrl('/admin/orders/' . $order->id),
         ];
 
         // Format for Slack if webhook URL looks like slack.com/services
@@ -449,7 +505,7 @@ class OrderNotificationService
                 . "• Destination: `{$order->shipping_address}`\n"
                 . "• IncoTerms: `{$order->payment_method}`\n"
                 . "• Email: <mailto:{$order->customer_email}|{$order->customer_email}>\n"
-                . "• Portal: <" . url('/admin/orders/' . $order->id) . "|View in Admin Portal>";
+                . "• Portal: <" . $this->portalUrl('/admin/orders/' . $order->id) . "|View in Admin Portal>";
             Http::timeout(5)->post($url, ['text' => $slackText]);
             return;
         }

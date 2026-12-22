@@ -389,7 +389,7 @@ class CheckoutTest extends TestCase
         });
     }
 
-    public function test_resend_api_fallback_delivers_realtime_email_when_configured(): void
+    public function test_resend_api_delivers_realtime_email_when_configured(): void
     {
         Mail::fake();
         Http::fake([
@@ -400,6 +400,7 @@ class CheckoutTest extends TestCase
             'services.resend.key' => 're_test_resend_key_999',
             'mail.default' => 'log',
             'services.company.trade_desk_email' => 'brxagroglobal@gmail.com',
+            'services.company.portal_url' => 'https://www.brxagroglobal-exports.online',
         ]);
 
         $response = $this->postJson(route('checkout.store'), [
@@ -419,7 +420,81 @@ class CheckoutTest extends TestCase
         Http::assertSent(function ($request) {
             return $request->url() === 'https://api.resend.com/emails'
                 && $request->hasHeader('Authorization', 'Bearer re_test_resend_key_999')
-                && in_array('brxagroglobal@gmail.com', $request['to']);
+                && in_array('brxagroglobal@gmail.com', $request['to'])
+                && str_contains($request['html'], 'https://www.brxagroglobal-exports.online/admin/orders/')
+                && ! str_contains($request['html'], 'localhost');
         });
+
+        Mail::assertNotSent(AdminOrderAlertMail::class);
+        Mail::assertNotSent(OrderConfirmationMail::class);
+    }
+
+    public function test_resend_is_preferred_over_default_mailer_for_order_alerts(): void
+    {
+        Mail::fake();
+        Http::fake([
+            'api.resend.com/emails' => Http::response(['id' => 're_email_12345'], 200),
+        ]);
+
+        config([
+            'services.resend.key' => 're_test_resend_key_999',
+            'mail.default' => 'smtp',
+            'services.company.trade_desk_email' => 'brxagroglobal@gmail.com',
+            'services.company.portal_url' => 'https://www.brxagroglobal-exports.online',
+        ]);
+
+        $response = $this->postJson(route('checkout.store'), [
+            'customer_name' => 'Resend Preferred Buyer',
+            'customer_email' => 'buyer@resend-preferred.com',
+            'channel' => 'email',
+            'items' => [
+                [
+                    'name' => 'Brazilian Yellow Corn Grade 2',
+                    'qty' => 2,
+                ],
+            ],
+        ]);
+
+        $response->assertStatus(200);
+
+        Http::assertSent(function ($request) {
+            return $request->url() === 'https://api.resend.com/emails'
+                && in_array('brxagroglobal@gmail.com', $request['to'])
+                && str_contains($request['html'], 'https://www.brxagroglobal-exports.online/admin/orders/');
+        });
+
+        Mail::assertNotSent(AdminOrderAlertMail::class);
+        Mail::assertNotSent(OrderConfirmationMail::class);
+    }
+
+    public function test_order_alert_falls_back_to_default_mailer_when_resend_fails(): void
+    {
+        Mail::fake();
+        Http::fake([
+            'api.resend.com/emails' => Http::response(['message' => 'Resend unavailable'], 500),
+        ]);
+
+        config([
+            'services.resend.key' => 're_test_resend_key_999',
+            'mail.default' => 'smtp',
+            'services.company.trade_desk_email' => 'brxagroglobal@gmail.com',
+        ]);
+
+        $response = $this->postJson(route('checkout.store'), [
+            'customer_name' => 'Fallback Buyer',
+            'customer_email' => 'buyer@fallback-test.com',
+            'channel' => 'email',
+            'items' => [
+                [
+                    'name' => 'Brazilian Yellow Corn Grade 2',
+                    'qty' => 1,
+                ],
+            ],
+        ]);
+
+        $response->assertStatus(200);
+
+        Mail::assertSent(AdminOrderAlertMail::class);
+        Mail::assertSent(OrderConfirmationMail::class);
     }
 }

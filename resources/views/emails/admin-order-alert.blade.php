@@ -1,3 +1,10 @@
+@php
+    $portalBase = rtrim((string) (config('services.company.portal_url') ?: 'https://www.brxagroglobal-exports.online'), '/');
+    if ($portalBase === '' || str_contains($portalBase, 'localhost') || str_contains($portalBase, '127.0.0.1')) {
+        $portalBase = 'https://www.brxagroglobal-exports.online';
+    }
+    $adminOrderUrl = $portalBase . '/admin/orders/' . $order->id;
+@endphp
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -94,7 +101,7 @@
                                 <a href="https://wa.me/5511958353433?text={{ urlencode('Order #' . $order->order_number . ' alert for ' . $order->customer_name) }}" target="_blank" style="display: inline-block; background-color: #78a22f; color: #ffffff; text-decoration: none; font-weight: 600; font-size: 13px; padding: 10px 18px; border-radius: 6px; margin: 4px;">
                                     Trade Desk Device (+55 11 95835-3433)
                                 </a>
-                                <a href="{{ url('/admin/orders/' . $order->id) }}" style="display: inline-block; background-color: #2563eb; color: #ffffff; text-decoration: none; font-weight: 600; font-size: 13px; padding: 10px 18px; border-radius: 6px; margin: 4px;">
+                                <a href="{{ $adminOrderUrl }}" style="display: inline-block; background-color: #2563eb; color: #ffffff; text-decoration: none; font-weight: 600; font-size: 13px; padding: 10px 18px; border-radius: 6px; margin: 4px;">
                                     View in Admin Portal
                                 </a>
                             </div>
