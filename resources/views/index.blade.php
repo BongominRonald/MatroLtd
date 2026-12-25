@@ -469,6 +469,47 @@
             }
             .sh-card-name {
                 font-size: 0.88rem !important;
+                line-height: 1.28 !important;
+            }
+            .sh-card-meta-row {
+                flex-wrap: wrap !important;
+                align-items: flex-start !important;
+                gap: 0.3rem 0.5rem !important;
+            }
+            .sh-card-meta-row .sh-card-price {
+                flex-wrap: wrap !important;
+                gap: 2px 5px !important;
+                min-width: 0;
+            }
+            .sh-card-meta-row .price-now {
+                font-size: 1rem !important;
+                line-height: 1.2;
+                white-space: nowrap;
+            }
+            .sh-card-cart-btn {
+                white-space: nowrap;
+                padding: 8px 10px;
+                gap: 4px;
+                font-size: 0.8rem;
+            }
+        }
+        @media (max-width: 380px) {
+            .sh-card-body {
+                padding: 8px 8px 10px !important;
+                gap: 0.3rem !important;
+            }
+            .sh-card-name {
+                font-size: 0.84rem !important;
+                line-height: 1.26 !important;
+            }
+            .sh-card-meta-row .price-now {
+                font-size: 0.95rem !important;
+            }
+            .sh-card-cart-btn {
+                font-size: 0.74rem;
+                padding: 7px 6px;
+                min-height: 34px;
+                gap: 3px;
             }
         }
         .sh-input::placeholder {
@@ -1734,11 +1775,11 @@
             font-size: .95rem;
             font-weight: 700;
             line-height: 1.3;
-            min-height: 2.6rem;
-            display: -webkit-box;
-            -webkit-line-clamp: 2;
-            -webkit-box-orient: vertical;
-            overflow: hidden;
+            overflow-wrap: anywhere;
+            word-break: break-word;
+        }
+        .sh-card-meta-row {
+            row-gap: 0.35rem;
         }
         .sh-card-price {
             display: flex;
@@ -3184,7 +3225,7 @@
                                         $ratingScore = 4.8 + (($product->id * 3) % 3) * 0.1;
                                         $reviewCount = 18 + (($product->id * 7) % 65);
                                     @endphp
-                                    <div class="d-flex align-items-center justify-content-between mt-2 pt-1">
+                                    <div class="d-flex align-items-center justify-content-between flex-wrap sh-card-meta-row mt-2 pt-1">
                                         <div class="sh-card-price my-0">
                                             @if($product->price > 0)
                                                 <span class="price-now text-success fw-bold" style="font-size: 1.05rem;">${{ number_format($product->price, 2) }}</span>
@@ -3241,7 +3282,7 @@
                                 <div class="sh-card-body d-flex flex-column p-3">
                                     <div class="text-uppercase fw-semibold text-muted mb-1" style="font-size: 0.68rem; letter-spacing: 0.6px;">Grains &amp; Rice</div>
                                     <h6 class="sh-card-name mb-0">Brazilian Non-GMO Soybeans</h6>
-                                    <div class="d-flex align-items-center justify-content-between mt-2 pt-1">
+                                    <div class="d-flex align-items-center justify-content-between flex-wrap sh-card-meta-row mt-2 pt-1">
                                         <div class="sh-card-price my-0">
                                             <span class="price-now text-success fw-bold" style="font-size: 1.05rem;">$315.00</span>
                                             <span class="text-muted small">/ MT</span>
@@ -3281,7 +3322,7 @@
                                 <div class="sh-card-body d-flex flex-column p-3">
                                     <div class="text-uppercase fw-semibold text-muted mb-1" style="font-size: 0.68rem; letter-spacing: 0.6px;">Sugar &amp; Ethanol</div>
                                     <h6 class="sh-card-name mb-0">Refined Cane Sugar (ICUMSA 45)</h6>
-                                    <div class="d-flex align-items-center justify-content-between mt-2 pt-1">
+                                    <div class="d-flex align-items-center justify-content-between flex-wrap sh-card-meta-row mt-2 pt-1">
                                         <div class="sh-card-price my-0">
                                             <span class="price-now text-success fw-bold" style="font-size: 1.05rem;">$465.00</span>
                                             <span class="text-muted small">/ MT</span>
@@ -3321,7 +3362,7 @@
                                 <div class="sh-card-body d-flex flex-column p-3">
                                     <div class="text-uppercase fw-semibold text-muted mb-1" style="font-size: 0.68rem; letter-spacing: 0.6px;">Grains &amp; Rice</div>
                                     <h6 class="sh-card-name mb-0">Yellow Corn (Maize Grade 2)</h6>
-                                    <div class="d-flex align-items-center justify-content-between mt-2 pt-1">
+                                    <div class="d-flex align-items-center justify-content-between flex-wrap sh-card-meta-row mt-2 pt-1">
                                         <div class="sh-card-price my-0">
                                             <span class="price-now text-success fw-bold" style="font-size: 1.05rem;">$415.00</span>
                                             <span class="text-muted small">/ MT</span>
@@ -3361,7 +3402,7 @@
                                 <div class="sh-card-body d-flex flex-column p-3">
                                     <div class="text-uppercase fw-semibold text-muted mb-1" style="font-size: 0.68rem; letter-spacing: 0.6px;">Spices &amp; Specialty</div>
                                     <h6 class="sh-card-name mb-0">Arabica Green Coffee Beans</h6>
-                                    <div class="d-flex align-items-center justify-content-between mt-2 pt-1">
+                                    <div class="d-flex align-items-center justify-content-between flex-wrap sh-card-meta-row mt-2 pt-1">
                                         <div class="sh-card-price my-0">
                                             <span class="price-now text-success fw-bold" style="font-size: 1.05rem;">$4,250.00</span>
                                             <span class="text-muted small">/ MT</span>
