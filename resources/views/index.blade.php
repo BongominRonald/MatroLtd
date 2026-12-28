@@ -948,9 +948,6 @@
         html[data-theme="light"] .sh-mega-footer a.text-success {
             color: #166534 !important;
         }
-        html[data-theme="light"] .sh-mega-footer a.text-primary {
-            color: #1d4ed8 !important;
-        }
         html[data-theme="light"] .sh-mega-footer a:hover {
             background: rgba(22, 101, 52, 0.1) !important;
         }
@@ -993,9 +990,6 @@
         }
         html[data-theme="dark"] .sh-mega-footer a.text-success {
             color: #4ade80 !important;
-        }
-        html[data-theme="dark"] .sh-mega-footer a.text-primary {
-            color: #60a5fa !important;
         }
         html[data-theme="dark"] .sh-mega-footer a:hover {
             background: rgba(74, 222, 128, 0.18) !important;
@@ -2727,7 +2721,7 @@
                                 <a class="dropdown-item fw-bold text-success d-inline-flex align-items-center gap-1.5 py-1 px-2.5 rounded-2 w-auto" href="#products">
                                     <i class="bi bi-grid-fill"></i> Shop All Products
                                 </a>
-                                <a class="dropdown-item fw-semibold text-primary d-inline-flex align-items-center gap-1.5 py-1 px-2.5 rounded-2 w-auto" href="#rfq-desk">
+                                <a class="dropdown-item fw-bold text-success d-inline-flex align-items-center gap-1.5 py-1 px-2.5 rounded-2 w-auto" href="#rfq-desk">
                                     <i class="bi bi-file-earmark-text-fill"></i> Direct RFQ Desk
                                 </a>
                                 <a class="dropdown-item fw-semibold d-inline-flex align-items-center gap-1.5 py-1 px-2.5 rounded-2 w-auto" href="javascript:void(0)" onclick="document.getElementById('cartTriggerBtn').click()">
